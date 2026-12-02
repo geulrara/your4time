@@ -1,4 +1,4 @@
-/* 공통 레이아웃과 컴포넌트 스타일 | 연결: index.html, figma_study/figma_study_p1.html, ai_study/youtube_bgm_p1.html, figma_plugin/plugin_guide.html */
+/* 공통 레이아웃과 컴포넌트 스타일 | 연결: index.html, figma_study/figma_study_p1.html, ai_study/youtube_bgm_p1.html, figma_plugin/text_layer_selector.html */
 @font-face{font-family:Pretendard;src:url(https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2) format("woff2-variations");font-weight:45 920}
 :root{--ink:#15162b;--soft:#4b4c66;--paper:#faf9f6;--line:#e7e5ef;--ind:#4f46e5;--teal:#0ea5b7;--green:#0f9d63;--red:#d64545;--ind-s:#eef0fd;--teal-s:#e6fbfd;--green-s:#e7f9ee;--red-s:#fdecec;--tint:#f5f4fe;--gray:#f2f1fb;--sh:0 1px 2px rgba(21,22,43,.04),0 10px 30px -12px rgba(21,22,43,.14)}
 *{box-sizing:border-box;margin:0}
@@ -88,4 +88,4 @@ h1+.lede{font-size:clamp(18px,1.9vw,26px);margin:26px 0 34px}
 .chips+.btns{margin-top:22px}
 .reading-cta{margin-top:20px}
 /* 작은 화면에서 단일 열로 재배치 */
-@media(max-width:980px){.g2,.g3,.g4,.g5,.sched,.two,.ba,.phones{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.slide{overflow-y:auto;justify-content:flex-start}.ab{display:none}.ft{display:none}}
+@media(max-width:980px){.g2,.g3,.g4,.g5,.sched,.two,.ba,.phones{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}.slide{overflow-y:auto;justify-content:flex-start}.ab{display:none}.ft{display:none}.brand-mark{left:clamp(24px,7vw,110px);right:auto}}
