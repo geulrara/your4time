@@ -16,3 +16,5 @@ kbd{font:700 12px/1 Pretendard,sans-serif;background:var(--gray);border:1px soli
 .card.ln p .email-link{color:inherit;font:inherit;text-decoration:none}
 .card.ln p .email-link:hover{text-decoration:underline}
 .card.ln p .email-link:focus-visible{outline:2px solid var(--ind);outline-offset:2px}
+
+.note .ex > span:last-child{margin-left:auto;text-align:right}
