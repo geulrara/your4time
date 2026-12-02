@@ -1,7 +1,7 @@
 /* 키보드 키 표시 */
 kbd{font:700 12px/1 Pretendard,sans-serif;background:var(--gray);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 7px;color:var(--ink)}
 /* 예시 변환 표시: 이전 → 이후 */
-.ex{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.ex{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;font-size:inherit;color:inherit;text-align:inherit}
 .ex b{margin:0}
 .ex code{font:700 14px Pretendard,sans-serif;background:var(--ind-s);color:var(--ind);border-radius:8px;padding:6px 12px}
 /* 경고 안내 박스 */
