@@ -29,10 +29,10 @@
 
 ## 페이지
 
-- [`index.html`](./index.html): 소중한네시간 모임 소개와 모임별 안내
-- [`ai_study/youtube_bgm_p1.html`](./ai_study/youtube_bgm_p1.html): AI 도구를 활용한 반주 음원·영상 제작 가이드
-- [`figma_study/figma_study_p1.html`](./figma_study/figma_study_p1.html): Figma와 AI를 활용한 UI/UX 기획·디자인 스터디 자료
-- [`figma_plugin/text_layer_selector.html`](./figma_plugin/text_layer_selector.html): Text & Layer Selector 플러그인 사용 가이드와 문의 정보
+- [소중한네시간 모임 소개와 안내](https://geulrara.github.io/your4time/)
+- [반주 음원·영상 제작 가이드](https://geulrara.github.io/your4time/ai_study/youtube_bgm_p1.html)
+- [Figma·AI UI/UX 기획·디자인 스터디](https://geulrara.github.io/your4time/figma_study/figma_study_p1.html)
+- [Text & Layer Selector 플러그인 가이드와 문의](https://geulrara.github.io/your4time/figma_plugin/text_layer_selector.html)
 
 ## 공통 리소스
 
