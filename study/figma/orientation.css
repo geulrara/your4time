@@ -30,6 +30,7 @@
 }
 .ph .confirmation-study { display: flex; justify-content: center; align-items: center; gap: 7px; color: var(--soft); font-size: 12px; }
 .ph .confirmation-study-name { color: var(--ink); }
+.ph .confirmation-group { display: flex; flex-direction: column; justify-content: center; gap: 9px; flex-grow: 1; }
 .ph .payment-note { width: 100%; padding: 9px 12px; border-radius: 0; background: transparent; color: var(--ink); font-size: 12px; line-height: 1.6; text-align: left; }
 .ph .payment-note b { display: block; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--line); }
 .ph .payment-note p { color: var(--soft); line-height: 1.7; }
