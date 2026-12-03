@@ -1,2 +1,62 @@
-/* 피그마 스터디 페이지 전용 강조 텍스트 스타일 | 연결: orientation.html */ /* 예제 문제와 핵심 정보의 강조 */ .card h3.problem-statement{font-size:clamp(20px,2.3vw,32px)} .kv .kv-value{color:var(--ink)} /* 화면 목업의 부가 설명과 마무리 여백 */ .ph .details{color:var(--soft);line-height:1.6} .ph .muted{color:var(--soft)} .closing-cap{margin-top:36px}
-/* 스터디 목록 아코디언과 상세 화면 정보 */ .phones>.arrow{pointer-events:none} .ph details.bx{padding:0;overflow:hidden} .ph details.bx summary{list-style:none;position:relative;padding:9px 34px 9px 11px;font-weight:700;cursor:pointer} .ph details.bx summary::-webkit-details-marker{display:none} .ph details.bx summary::after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:500} .ph details.bx[open] summary::after{content:"−"} .ph details.bx p{padding:0 11px 10px;line-height:1.5} .ph .join-button{width:calc(100% - 22px);margin:0 11px 11px;padding:11px;font-size:12.5px;font-family:inherit;border:0;border-radius:10px;justify-content:center;box-shadow:none;cursor:pointer} .ph .join-button:hover{transform:none;box-shadow:none} .ph .study-title{font-size:15px;line-height:1.35} .ph .study-info{padding:7px 0;border-bottom:1px solid var(--line);background:transparent} .ph .study-info b{display:flex;align-items:center;gap:7px;margin-bottom:3px;color:var(--ink)} .ph .study-info b i,.ph .payment-note i{width:15px;color:var(--ind);text-align:center} .ph .study-info p{color:var(--soft);line-height:1.45} .ph .payment-info{background:transparent} .ph .study-apply{width:100%;font:inherit;font-weight:800;border:0;cursor:pointer} .ph .confirmation-study{display:flex;justify-content:center;align-items:center;gap:7px;color:var(--soft);font-size:12px} .ph .confirmation-study-name{color:var(--ink)} .ph .payment-note{width:100%;padding:9px 12px;border-radius:0;background:transparent;color:var(--ink);font-size:12px;line-height:1.6;text-align:left} .ph .payment-note b{display:block;padding-bottom:7px;margin-bottom:7px;border-bottom:1px solid var(--line)} .ph .payment-note p{color:var(--soft);line-height:1.7} .ph .payment-note small{color:var(--soft);font-size:10px;line-height:1.4} .ph .back-to-list{width:100%;font:inherit;font-weight:800;border:0;cursor:pointer}
+/* 피그마 스터디 페이지 전용 강조 텍스트 스타일 | 연결: orientation.html */ /* 예제 문제와 핵심 정보의 강조 */
+/* prettier-ignore */
+.card h3.problem-statement { font-size: clamp(20px, 2.3vw, 32px); }
+/* prettier-ignore */
+.kv .kv-value { color: var(--ink); }
+
+/* 화면 목업의 부가 설명과 마무리 여백 */
+/* prettier-ignore */
+.ph .details { color: var(--soft); line-height: 1.6; }
+/* prettier-ignore */
+.ph .muted { color: var(--soft); }
+/* prettier-ignore */
+.closing-cap { margin-top: 36px; }
+/* 스터디 목록 아코디언과 상세 화면 정보 */
+/* prettier-ignore */
+.phones > .arrow { pointer-events: none; }
+/* prettier-ignore */
+.ph details.bx { padding: 0; overflow: hidden; }
+/* prettier-ignore */
+.ph details.bx summary { list-style: none; position: relative; padding: 9px 34px 9px 11px; font-weight: 700; cursor: pointer; }
+/* prettier-ignore */
+.ph details.bx summary::-webkit-details-marker { display: none; }
+/* prettier-ignore */
+.ph details.bx summary::after { content: "+"; position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 17px; font-weight: 500; }
+/* prettier-ignore */
+.ph details.bx[open] summary::after { content: "−"; }
+/* prettier-ignore */
+.ph details.bx p { padding: 0 11px 10px; line-height: 1.5; }
+/* prettier-ignore */
+.ph .join-button { width: calc(100% - 22px); margin: 0 11px 11px; padding: 11px; font-size: 12.5px; font-family: inherit; border: 0; border-radius: 10px; justify-content: center; box-shadow: none; cursor: pointer; }
+/* prettier-ignore */
+.ph .join-button:hover { transform: none; box-shadow: none; }
+/* prettier-ignore */
+.ph .study-title { font-size: 15px; line-height: 1.35; }
+/* prettier-ignore */
+.ph .study-info { padding: 7px 0; border-bottom: 1px solid var(--line); background: transparent; }
+/* prettier-ignore */
+.ph .study-info b { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; color: var(--ink); }
+.ph .study-info b i,
+.ph .payment-note i {
+  width: 15px;
+  color: var(--ind);
+  text-align: center;
+}
+/* prettier-ignore */
+.ph .study-info p { color: var(--soft); line-height: 1.45; }
+/* prettier-ignore */
+.ph .study-apply { width: 100%; font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+/* prettier-ignore */
+.ph .confirmation-study { display: flex; justify-content: center; align-items: center; gap: 7px; color: var(--soft); font-size: 12px; }
+/* prettier-ignore */
+.ph .confirmation-study-name { color: var(--ink); }
+/* prettier-ignore */
+.ph .payment-note { width: 100%; padding: 9px 12px; border-radius: 0; background: transparent; color: var(--ink); font-size: 12px; line-height: 1.6; text-align: left; }
+/* prettier-ignore */
+.ph .payment-note b { display: block; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--line); }
+/* prettier-ignore */
+.ph .payment-note p { color: var(--soft); line-height: 1.7; }
+/* prettier-ignore */
+.ph .payment-note small { color: var(--soft); font-size: 10px; line-height: 1.4; }
+/* prettier-ignore */
+.ph .back-to-list { width: 100%; font: inherit; font-weight: 800; border: 0; cursor: pointer; }
