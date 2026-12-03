@@ -17,22 +17,24 @@
 │   │   └── logo_symbol.png
 │   └── js/
 │       └── slides.js
-├── ai_study/
-│   └── youtube_bgm_p1.html
-├── figma_plugin/
+├── plugin/
 │   ├── text_layer_selector.html
 │   └── text_layer_selector.css
-└── figma_study/
-    ├── orientation.html
-    └── orientation.css
+└── study/
+    ├── ai/
+    │   └── youtube_bgm_p1.html
+    └── figma/
+        ├── orientation.html
+        ├── orientation.css
+        └── orientation.js
 ```
 
 ## 페이지
 
 - [소중한네시간 모임 소개와 안내](https://geulrara.github.io/your4time/)
-- [반주 음원·영상 제작 가이드](https://geulrara.github.io/your4time/ai_study/youtube_bgm_p1.html)
-- [Figma·AI UI/UX 기획·디자인 스터디](https://geulrara.github.io/your4time/figma_study/orientation.html)
-- [Text & Layer Selector 플러그인 가이드와 문의](https://geulrara.github.io/your4time/figma_plugin/text_layer_selector.html)
+- [반주 음원·영상 제작 가이드](https://geulrara.github.io/your4time/study/ai/youtube_bgm_p1.html)
+- [Figma·AI UI/UX 기획·디자인 스터디](https://geulrara.github.io/your4time/study/figma/orientation.html)
+- [Text & Layer Selector 플러그인 가이드와 문의](https://geulrara.github.io/your4time/plugin/text_layer_selector.html)
 
 ## 공통 리소스
 
@@ -40,7 +42,7 @@
 - `assets/js/slides.js`: 슬라이드 이동, 진행 표시, 키보드·터치 입력 및 전환 애니메이션
 - `assets/img/logo.svg`: 페이지 브랜드 로고
 - `assets/img/logo_symbol.png`: 페이지 파비콘
-- `figma_study/orientation.css`, `figma_plugin/text_layer_selector.css`: 각 가이드 페이지 전용 스타일
+- `study/figma/orientation.css`, `plugin/text_layer_selector.css`: 각 가이드 페이지 전용 스타일
 
 각 HTML 페이지는 공통 슬라이드 스크립트보다 먼저 GSAP를 CDN에서 불러옵니다. 공통 글꼴인 Pretendard도 CDN에서 제공됩니다.
 
