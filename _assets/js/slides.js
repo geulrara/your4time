@@ -1,4 +1,4 @@
-// 공통 슬라이드 전환과 애니메이션 | 연결: index.html, figma_study/figma_study_p1.html, ai_study/youtube_bgm_p1.html, figma_plugin/plugin_guide.html
+// 공통 슬라이드 전환과 애니메이션 | 연결: index.html, figma_study/orientation.html, ai_study/youtube_bgm_p1.html, figma_plugin/plugin_guide.html
 // GSAP 스크립트가 각 HTML에서 먼저 로드되어야 합니다.
 (() => {
   // 슬라이드와 화면 이동 컨트롤을 찾아 초기화합니다.

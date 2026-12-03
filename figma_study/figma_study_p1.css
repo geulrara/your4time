@@ -1,1 +1,0 @@
-/* 피그마 스터디 페이지 전용 강조 텍스트 스타일 | 연결: figma_study_p1.html */ /* 예제 문제와 핵심 정보의 강조 */ .card h3.problem-statement{font-size:clamp(20px,2.3vw,32px)} .kv .kv-value{color:var(--ink)} /* 화면 목업의 부가 설명과 마무리 여백 */ .ph .details{color:var(--soft);line-height:1.6} .ph .muted{color:var(--soft)} .closing-cap{margin-top:36px}
