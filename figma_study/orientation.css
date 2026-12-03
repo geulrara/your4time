@@ -19,18 +19,25 @@
 .ph .study-title { font-size: 15px; line-height: 1.35; }
 .ph .study-info { padding: 7px 0; border-bottom: 1px solid var(--line); background: transparent; }
 .ph .study-info b { display: flex; align-items: center; gap: 7px; margin-bottom: 3px; color: var(--ink); }
-.ph .study-info b i,
-.ph .payment-note i {
-  width: 15px;
-  color: var(--ind);
-  text-align: center;
-}
+.ph .study-info b i, .ph .payment-note i { width: 15px; color: var(--ind); text-align: center; }
 .ph .study-info p { color: var(--soft); line-height: 1.45; }
-.ph .study-apply { width: 100%; font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+.ph .study-apply {
+  width: 100%;
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  cursor: pointer;
+}
 .ph .confirmation-study { display: flex; justify-content: center; align-items: center; gap: 7px; color: var(--soft); font-size: 12px; }
 .ph .confirmation-study-name { color: var(--ink); }
 .ph .payment-note { width: 100%; padding: 9px 12px; border-radius: 0; background: transparent; color: var(--ink); font-size: 12px; line-height: 1.6; text-align: left; }
 .ph .payment-note b { display: block; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--line); }
 .ph .payment-note p { color: var(--soft); line-height: 1.7; }
 .ph .payment-note small { color: var(--soft); font-size: 10px; line-height: 1.4; }
-.ph .back-to-list { width: 100%; font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+.ph .back-to-list {
+  width: 100%;
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  cursor: pointer;
+}

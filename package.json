@@ -1,0 +1,8 @@
+{
+  "name": "your4time",
+  "version": "1.0.0",
+  "private": true,
+  "devDependencies": {
+    "prettier": "3.10.2"
+  }
+}

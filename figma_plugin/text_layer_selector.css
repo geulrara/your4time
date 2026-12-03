@@ -1,8 +1,6 @@
 /* 키보드 키 표시 */
 kbd {
-  font:
-    700 12px/1 Pretendard,
-    sans-serif;
+  font: 700 12px/1 Pretendard, sans-serif;
   background: var(--gray);
   border: 1px solid var(--line);
   border-bottom-width: 2px;
