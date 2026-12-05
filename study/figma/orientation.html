@@ -3,11 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>AI × 피그마 UI/UX 기획·디자인 스터디 — Session 01</title>
+    <title>피그마 디자인 스터디 오리엔테이션 | 소중한네시간</title>
+    <meta
+      name="description"
+      content="AI와 Figma를 활용해 아이디어 기획부터 UI/UX 디자인까지 실습하는 스터디입니다. 진행 방식, 모임 안내와 참여 정보를 확인하세요." />
+    <meta
+      name="keywords"
+      content="소중한네시간, 피그마, 플러그인, 피그마플러그인, 피그마플러그인제작, 피그마 플러그인 제작, Figma 플러그인 개발, 피그마 디자인 스터디, UI/UX 디자인, AI 디자인 실습, 부천 피그마 모임" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <meta name="application-name" content="소중한네시간" />
+    <meta name="apple-mobile-web-app-title" content="소중한네시간" />
+    <link rel="canonical" href="https://geulrara.github.io/your4time/study/figma/orientation.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="소중한네시간" />
+    <meta property="og:title" content="피그마 디자인 스터디 오리엔테이션 | 소중한네시간" />
+    <meta
+      property="og:description"
+      content="AI와 Figma를 활용해 아이디어 기획부터 UI/UX 디자인까지 실습하는 스터디입니다. 진행 방식, 모임 안내와 참여 정보를 확인하세요." />
+    <meta property="og:url" content="https://geulrara.github.io/your4time/study/figma/orientation.html" />
+    <meta property="og:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <meta property="og:image:width" content="406" />
+    <meta property="og:image:height" content="432" />
+    <meta property="og:image:alt" content="소중한네시간 로고 심볼" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="피그마 디자인 스터디 오리엔테이션 | 소중한네시간" />
+    <meta
+      name="twitter:description"
+      content="AI와 Figma로 아이디어 기획부터 UI/UX 디자인까지 함께 실습하는 스터디입니다." />
+    <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
     <link rel="stylesheet" href="../../assets/css/style.css" />
     <link rel="stylesheet" href="orientation.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="icon" type="image/png" href="../../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/logo_symbol.png" />
   </head>
   <body>
     <div class="bar"></div>
@@ -354,15 +384,15 @@
             </div>
             <div class="arrow">→</div>
             <div class="ph">
-              <span class="tag g">03 접수 완료</span>
-              <div class="hd">소중한 스터디</div>
+              <span class="tag g">03 신청 결과</span>
+              <div class="hd">신청 진행 상태</div>
               <div class="confirmation-group">
-                <div class="big c">신청 접수 완료</div>
+                <div class="big c application-confirmation-title">신청 정보를 제출해 주세요</div>
                 <div class="confirmation-study" aria-live="polite">
-                  <span>신청 모임</span><b class="confirmation-study-name">피그마 디자인</b>
+                  <span>신청 모임</span><b class="confirmation-study-name">신청 전</b>
                 </div>
-                <div class="ok">✓</div>
-                <div class="c muted">입금 확인 후<br />참여가 확정됩니다.</div>
+                <div class="ok application-confirmation-icon" aria-hidden="true">…</div>
+                <div class="c muted">신청 정보가 정상적으로 전송되면<br />접수 완료로 표시됩니다.</div>
               </div>
               <div class="payment-note">
                 <b><i class="fa-solid fa-building-columns" aria-hidden="true"></i> 입금 계좌 안내 (예시)</b>
@@ -372,7 +402,10 @@
               <button class="bt back-to-list" type="button">모임 목록으로</button>
             </div>
           </div>
-          <div class="note"><b>사용자 행동</b>모임 선택 → 정보 확인 → 신청 접수 / 실제 결제는 구현하지 않습니다.</div>
+          <div class="note">
+            <b>사용자 행동</b>모임 선택 → 정보 확인 → 신청 정보 입력 → 이메일 접수(서버 설정 후) / 실제 결제는 구현하지
+            않습니다.
+          </div>
         </div>
       </section>
       <!-- [END] 10 사용자 흐름 -->
@@ -730,6 +763,87 @@
       </section>
       <!-- [END] 21 체크리스트와 참고 자료 -->
     </main>
+
+    <dialog class="application-dialog" aria-labelledby="application-dialog-title">
+      <div class="application-modal">
+        <div class="application-modal-heading">
+          <div>
+            <p class="application-eyebrow">STUDY APPLICATION</p>
+            <h2 id="application-dialog-title">참여 신청 정보</h2>
+          </div>
+          <button class="application-close" type="button" aria-label="신청창 닫기">×</button>
+        </div>
+        <p class="application-study">신청 모임 <b class="application-study-name"></b></p>
+        <p class="application-status" role="status" aria-live="polite"></p>
+        <form class="application-form" data-api-url="">
+          <fieldset class="application-fields">
+            <div class="application-field">
+              <label for="applicant-name">신청인</label>
+              <input id="applicant-name" name="name" type="text" autocomplete="name" maxlength="50" required />
+            </div>
+            <div class="application-field">
+              <span id="applicant-phone-label">연락처</span>
+              <div class="application-phone" role="group" aria-labelledby="applicant-phone-label">
+                <input class="phone-part" type="text" value="010" aria-label="휴대전화 첫째 자리" readonly />
+                <span aria-hidden="true">-</span>
+                <input
+                  class="phone-part"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  maxlength="4"
+                  pattern="[0-9]{4}"
+                  aria-label="휴대전화 가운데 네 자리"
+                  required />
+                <span aria-hidden="true">-</span>
+                <input
+                  class="phone-part"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="4"
+                  pattern="[0-9]{4}"
+                  aria-label="휴대전화 마지막 네 자리"
+                  required />
+              </div>
+              <small>숫자만 입력해 주세요.</small>
+            </div>
+            <div class="application-field">
+              <span id="applicant-email-label">이메일</span>
+              <div class="application-email" role="group" aria-labelledby="applicant-email-label">
+                <input
+                  id="applicant-email-id"
+                  type="text"
+                  autocomplete="username"
+                  maxlength="64"
+                  aria-label="이메일 아이디"
+                  required />
+                <span aria-hidden="true">@</span>
+                <select id="applicant-email-domain" aria-label="이메일 도메인">
+                  <option value="gmail.com">gmail.com</option>
+                  <option value="kakao.com">kakao.com</option>
+                  <option value="naver.com">naver.com</option>
+                  <option value="daum.net">daum.net</option>
+                  <option value="outlook.com">outlook.com</option>
+                  <option value="custom">직접 입력</option>
+                </select>
+                <input
+                  class="application-custom-domain"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="도메인 입력"
+                  aria-label="직접 입력할 이메일 도메인"
+                  hidden />
+              </div>
+            </div>
+            <label class="application-consent">
+              <input name="privacyConsent" type="checkbox" required />
+              <span>신청 정보가 접수 및 연락을 위해 geulrara@kakao.com으로 전송되는 것에 동의합니다.</span>
+            </label>
+            <button class="bt p application-submit" type="submit">신청 정보 보내기</button>
+          </fieldset>
+        </form>
+      </div>
+    </dialog>
 
     <button class="ab p" aria-label="이전 슬라이드">←</button>
     <button class="ab n" aria-label="다음 슬라이드">→</button>

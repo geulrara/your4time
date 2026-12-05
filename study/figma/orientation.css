@@ -31,6 +31,8 @@
 .ph .confirmation-study { display: flex; justify-content: center; align-items: center; gap: 7px; color: var(--soft); font-size: 12px; }
 .ph .confirmation-study-name { color: var(--ink); }
 .ph .confirmation-group { display: flex; flex-direction: column; justify-content: center; gap: 9px; flex-grow: 1; }
+.ph .application-confirmation-icon { background: var(--gray); color: var(--soft); }
+.ph .application-confirmation-icon.is-complete { background: var(--green-s); color: var(--green); }
 .ph .payment-note { width: 100%; padding: 9px 12px; border-radius: 0; background: transparent; color: var(--ink); font-size: 12px; line-height: 1.6; text-align: left; }
 .ph .payment-note b { display: block; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--line); }
 .ph .payment-note p { color: var(--soft); line-height: 1.7; }
@@ -41,4 +43,69 @@
   font-weight: 800;
   border: 0;
   cursor: pointer;
+}
+.application-dialog { width: min(440px, calc(100vw - 28px)); max-width: none; max-height: calc(100dvh - 28px); padding: 0; border: 0; border-radius: 20px; color: var(--ink); box-shadow: 0 24px 80px rgba(15, 23, 42, 0.3); }
+.application-dialog::backdrop { background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(3px); }
+.application-modal { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
+.application-modal-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.application-eyebrow { margin: 0 0 5px; color: var(--ind); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; }
+.application-modal-heading h2 { margin: 0; font-size: 22px; line-height: 1.3; }
+.application-close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gray);
+  color: var(--ink);
+  font: inherit;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.application-study { margin: 0; padding: 11px 13px; border-radius: 10px; background: var(--ind-s); color: var(--soft); font-size: 13px; }
+.application-study b { margin-left: 6px; color: var(--ink); }
+.application-status { margin: 0; color: var(--soft); font-size: 12px; line-height: 1.5; }
+.application-status.is-error { color: #b42318; }
+.application-status:empty { display: none; }
+.application-fields { display: grid; gap: 15px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.application-fields:disabled { opacity: 0.55; }
+.application-field { display: grid; gap: 7px; min-width: 0; font-size: 13px; font-weight: 700; }
+.application-field input, .application-field select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+.application-field input:focus, .application-field select:focus { outline: 2px solid var(--ind); outline-offset: 1px; }
+.application-phone { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 7px; }
+.application-phone input { text-align: center; }
+.application-phone input[readonly] { background: var(--gray); }
+.application-phone span { color: var(--soft); }
+.application-field small { color: var(--soft); font-size: 11px; font-weight: 400; }
+.application-email { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); align-items: center; gap: 7px; }
+.application-email > span { color: var(--soft); }
+.application-custom-domain { grid-column: 1 / -1; }
+.application-custom-domain[hidden] { display: none; }
+.application-consent { display: flex; align-items: flex-start; gap: 8px; color: var(--soft); font-size: 11px; line-height: 1.5; }
+.application-consent input { flex: 0 0 auto; margin: 2px 0 0; accent-color: var(--ind); }
+.application-submit {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.application-submit:disabled { cursor: not-allowed; opacity: 0.6; }
+@media (max-width: 420px) {
+  .application-modal { padding: 20px; }
+  .application-email { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.05fr); gap: 5px; }
+  .application-field input, .application-field select { padding-inline: 8px; }
 }

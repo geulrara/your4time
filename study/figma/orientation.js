@@ -65,12 +65,140 @@
   const title = detail.querySelector(".study-title");
   const list = detail.querySelector(".study-info-list");
   const confirmationName = document.querySelector(".confirmation-study-name");
+  const confirmationTitle = document.querySelector(".application-confirmation-title");
+  const confirmationIcon = document.querySelector(".application-confirmation-icon");
   const listCard = document.querySelector(".phones > .ph");
+  const applicationDialog = document.querySelector(".application-dialog");
+  const applicationForm = document.querySelector(".application-form");
+  const applicationFields = document.querySelector(".application-fields");
+  const applicationStatus = document.querySelector(".application-status");
+  const applicationButton = applicationForm.querySelector(".application-submit");
+  const applicantName = applicationForm.querySelector("#applicant-name");
+  const phoneParts = [...applicationForm.querySelectorAll(".phone-part")];
+  const emailId = applicationForm.querySelector("#applicant-email-id");
+  const emailDomain = applicationForm.querySelector("#applicant-email-domain");
+  const customEmailDomain = applicationForm.querySelector(".application-custom-domain");
+  const selectedStudyName = applicationDialog.querySelector(".application-study-name");
+  const applyButton = detail.querySelector(".study-apply");
+  const applicationApiUrl = applicationForm.dataset.apiUrl.trim();
+  const apiUrlIsValid = (() => {
+    try {
+      const url = new URL(applicationApiUrl);
+      return (
+        url.pathname.endsWith("/api/applications") &&
+        (url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname)))
+      );
+    } catch {
+      return false;
+    }
+  })();
 
-  detail.querySelector(".study-apply").addEventListener("click", () => {
+  function setApplicationStatus(message, isError = false) {
+    applicationStatus.textContent = message;
+    applicationStatus.classList.toggle("is-error", isError);
+  }
+
+  function updateCustomEmailDomain() {
+    const usesCustomDomain = emailDomain.value === "custom";
+    customEmailDomain.hidden = !usesCustomDomain;
+    customEmailDomain.disabled = !usesCustomDomain;
+    customEmailDomain.required = usesCustomDomain;
+  }
+
+  updateCustomEmailDomain();
+  applicationFields.disabled = !apiUrlIsValid;
+  applicationButton.disabled = !apiUrlIsValid;
+  if (!applicationApiUrl) {
+    setApplicationStatus("신청 서버 설정이 완료되기 전까지 접수 기능을 사용할 수 없습니다.");
+  } else if (!apiUrlIsValid) {
+    setApplicationStatus("신청 서버 주소가 올바르지 않습니다.", true);
+  }
+
+  applyButton.addEventListener("click", () => {
     const study = studies[detail.dataset.study];
     if (!study) throw new Error(`Unknown study: ${detail.dataset.study}`);
-    confirmationName.textContent = study.name;
+    selectedStudyName.textContent = study.name;
+    setApplicationStatus(apiUrlIsValid ? "" : "신청 서버 설정이 완료되기 전까지 접수 기능을 사용할 수 없습니다.");
+    applicationDialog.showModal();
+    if (apiUrlIsValid) applicantName.focus();
+    else applicationDialog.querySelector(".application-close").focus();
+  });
+
+  applicationDialog.querySelector(".application-close").addEventListener("click", () => {
+    applicationDialog.close();
+  });
+  applicationDialog.addEventListener("close", () => {
+    applyButton.focus({ preventScroll: true });
+  });
+  emailDomain.addEventListener("change", updateCustomEmailDomain);
+  applicationForm.querySelectorAll(".phone-part:not([readonly])").forEach((input) => {
+    input.addEventListener("input", () => {
+      input.value = input.value.replace(/\D/g, "").slice(0, 4);
+    });
+  });
+
+  applicationForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!apiUrlIsValid || !applicationForm.reportValidity()) return;
+
+    const studyId = detail.dataset.study;
+    const study = studies[studyId];
+    if (!study) throw new Error(`Unknown study: ${studyId}`);
+
+    const emailName = emailId.value.trim();
+    const domain = emailDomain.value === "custom" ? customEmailDomain.value.trim() : emailDomain.value;
+    const email = `${emailName}@${domain}`;
+    if (!/^[^\s@]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email) || email.length > 254) {
+      setApplicationStatus("올바른 이메일 주소를 입력해 주세요.", true);
+      (emailDomain.value === "custom" ? customEmailDomain : emailId).focus();
+      return;
+    }
+
+    const phone = phoneParts.map((input) => input.value).join("");
+    setApplicationStatus("신청 정보를 보내고 있습니다.");
+    applicationButton.disabled = true;
+
+    try {
+      const response = await fetch(applicationApiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studyId,
+          name: applicantName.value.trim(),
+          phone,
+          email,
+        }),
+      });
+      let result = {};
+      try {
+        result = await response.json();
+      } catch {
+        result = {};
+      }
+      if (!response.ok || result.success !== true) {
+        setApplicationStatus(
+          typeof result.error === "string" ? result.error : "신청 접수에 실패했습니다. 잠시 후 다시 시도해 주세요.",
+          true,
+        );
+        return;
+      }
+
+      confirmationName.textContent = study.name;
+      confirmationTitle.textContent = "신청 접수 완료";
+      confirmationIcon.textContent = "✓";
+      confirmationIcon.classList.add("is-complete");
+      applicationForm.reset();
+      updateCustomEmailDomain();
+      applicationDialog.close();
+      document.querySelector(".phones > .ph:last-child").scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "center",
+      });
+    } catch {
+      setApplicationStatus("신청 접수 여부를 확인할 수 없습니다. 중복 신청 전 운영자에게 문의해 주세요.", true);
+    } finally {
+      applicationButton.disabled = false;
+    }
   });
 
   document.querySelector(".back-to-list").addEventListener("click", () => {
