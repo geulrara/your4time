@@ -30,7 +30,7 @@
     dots.forEach((d, i) => d.classList.toggle("on", i === cur));
     document.querySelector(".ab.p").style.visibility = cur ? "visible" : "hidden";
     document.querySelector(".ab.n").style.visibility = cur < slides.length - 1 ? "visible" : "hidden";
-    pg.textContent = `${String(cur + 1).padStart(2, "0")} / ${slides.length}`;
+    pg.textContent = `${String(cur + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}`;
     document.querySelector(".ft").style.display = cur === 0 ? "none" : "";
     gsap.to(bar, { scaleX: (cur + 1) / slides.length, duration: reduce ? 0 : 0.6, ease: "power3.out" });
   }

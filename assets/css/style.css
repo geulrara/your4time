@@ -71,6 +71,7 @@ h1 + .lede { font-size: clamp(18px, 1.9vw, 26px); margin: 26px 0 34px; }
 .ck li { list-style: none; display: flex; gap: 12px; align-items: center; }
 .ck { padding: 0 !important; }
 .ck li::before { content: ""; width: 18px; height: 18px; border: 1.8px solid var(--ind); border-radius: 5px; flex: none; }
+.ln .link-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
 .ln a { color: var(--ind); font-weight: 700; text-decoration: none; font-size: 16px; }
 .ln a:hover { text-decoration: underline; }
 .cap { font-size: 13px; color: var(--soft); margin-top: 18px; }
