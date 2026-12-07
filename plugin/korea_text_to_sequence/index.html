@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Korea Text to Sequence 사용 가이드 | 소중한네시간</title>
+    <meta
+      name="description"
+      content="Figma Korea Text to Sequence 플러그인 사용법을 안내합니다. 선택한 텍스트 레이어에 가나다, 원문자, 숫자 또는 사용자 지정 시퀀스를 적용해 보세요." />
+    <meta
+      name="keywords"
+      content="소중한네시간, 피그마, 플러그인, 피그마플러그인, 피그마플러그인제작, 피그마 플러그인 제작, Figma 플러그인 개발, Korea Text to Sequence, 피그마 텍스트 순서, 가나다 순번 플러그인, 플러그인 사용 가이드" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <meta name="application-name" content="소중한네시간" />
+    <meta name="apple-mobile-web-app-title" content="소중한네시간" />
+    <link rel="canonical" href="https://geulrara.github.io/your4time/plugin/korea_text_to_sequence/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="소중한네시간" />
+    <meta property="og:title" content="Korea Text to Sequence 사용 가이드 | 소중한네시간" />
+    <meta
+      property="og:description"
+      content="Figma Korea Text to Sequence 플러그인 사용법을 안내합니다. 선택한 텍스트 레이어에 가나다, 원문자, 숫자 또는 사용자 지정 시퀀스를 적용해 보세요." />
+    <meta property="og:url" content="https://geulrara.github.io/your4time/plugin/korea_text_to_sequence/" />
+    <meta property="og:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <meta property="og:image:width" content="406" />
+    <meta property="og:image:height" content="432" />
+    <meta property="og:image:alt" content="소중한네시간 로고 심볼" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Korea Text to Sequence 사용 가이드 | 소중한네시간" />
+    <meta
+      name="twitter:description"
+      content="Figma 텍스트 레이어에 순서와 사용자 지정 시퀀스를 적용하는 방법을 확인하세요." />
+    <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="../korea_text_to_sequence.css" />
+    <link rel="icon" type="image/png" href="../../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/logo_symbol.png" />
+  </head>
+  <body>
+    <div class="bar"></div>
+    <a class="brand-mark" href="../../index.html" aria-label="소중한네시간 홈"
+      ><img src="../assets/img/logo.svg" alt=""
+    /></a>
+    <main class="deck">
+      <!-- [START] 01 표지: 플러그인 소개와 가이드 목차 -->
+      <section class="slide on">
+        <div class="in">
+          <p class="eb">KOREA TEXT TO SEQUENCE / PLUGIN GUIDE</p>
+          <h1>선택한 텍스트에<br /><em>순서를 매기세요.</em></h1>
+          <p class="lede">가나다, 원문자, 숫자 또는 직접 입력한 목록을 텍스트 레이어에 순서대로 적용하세요.</p>
+          <div class="chips">
+            <span class="chip"><i>01</i>시작하기</span><span class="chip"><i>02</i>시퀀스 선택</span
+            ><span class="chip"><i>03</i>적용 방식</span><span class="chip"><i>04</i>적용 순서</span
+            ><span class="chip"><i>05</i>사용 팁</span>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 01 표지 -->
+
+      <!-- [START] 02 시작하기: 텍스트 선택과 기본 흐름 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 01 / 시작하기</p>
+          <h2>적용할 텍스트를 선택하세요</h2>
+          <p class="lede">선택한 텍스트 레이어가 순서를 적용할 대상입니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>플러그인 실행</h3>
+              <p>Figma에서 플러그인을 실행하고, 캔버스의 <b>텍스트 레이어</b>를 선택합니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>선택 개수 확인</h3>
+              <p>상단에 표시되는 <b>선택 개수</b>를 확인합니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>설정 후 미리보기</h3>
+              <p><b>시퀀스</b>와 <b>적용 방식</b>을 고른 뒤 <b>미리보기</b>를 확인합니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 시작하기 -->
+
+      <!-- [START] 03 시퀀스 선택: 시퀀스 종류와 시작값 설정 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 02 / 시퀀스 선택</p>
+          <h2>시퀀스와 시작값을 설정하기</h2>
+          <p class="lede">어떤 값을, 어디서부터, 어떤 간격으로 붙일지 정합니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="tag">시퀀스</span>
+              <h3>값의 종류 선택</h3>
+              <ul>
+                <li>가나다</li>
+                <li>자음 · 모음</li>
+                <li>전체 한글 음절</li>
+                <li>원문자 · 숫자</li>
+                <li>사용자 지정 목록</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag t">사용자 지정</span>
+              <h3>직접 입력한 목록</h3>
+              <p>목록은 <b>쉼표 또는 줄바꿈</b>으로 구분해 입력합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag g">세부 설정</span>
+              <h3>시작 · 증가 · 앞뒤 문자</h3>
+              <p>
+                <b>시작</b>과 <b>증가</b>를 설정하고, 각 값 앞뒤에 붙일 문자는 <b>접두사</b>와 <b>접미사</b>에
+                입력하세요.
+              </p>
+            </div>
+          </div>
+          <div class="note">
+            <span class="ex"
+              ><b>예시</b><code>1.</code><code>3.</code><code>5.</code
+              ><span>· 숫자, 시작 1, 증가 2, 접미사 점</span></span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 시퀀스 선택 -->
+
+      <!-- [START] 04 적용 방식: 수정과 앞뒤 추가 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 03 / 적용 방식</p>
+          <h2>텍스트를 바꾸거나 앞뒤에 추가하기</h2>
+          <p class="lede">원본 텍스트를 교체할지, 유지한 채 시퀀스를 더할지 고릅니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="tag">교체</span>
+              <h3>텍스트 수정하기</h3>
+              <p>원본 텍스트를 시퀀스 값으로 <b>교체</b>합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">앞에 추가</span>
+              <h3>텍스트 앞으로 추가하기</h3>
+              <p>원본을 유지하고 시퀀스 레이어를 <b>앞에</b> 추가합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag g">뒤에 추가</span>
+              <h3>텍스트 뒤로 추가하기</h3>
+              <p>원본을 유지하고 시퀀스 레이어를 <b>뒤에</b> 추가합니다.</p>
+            </div>
+          </div>
+          <div class="note"><b>앞뒤에 추가할 때</b>원본과 시퀀스를 가로 오토레이아웃으로 묶습니다.</div>
+        </div>
+      </section>
+      <!-- [END] 04 적용 방식 -->
+
+      <!-- [START] 05 적용 순서: 레이어 순서 확인과 적용 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 04 / 적용 순서</p>
+          <h2>레이어 순서를 확인하고 적용하기</h2>
+          <p class="lede">순서 기준을 고른 뒤 한 번에 적용합니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>순서 기준 선택</h3>
+              <p><b>적용 순서</b>에서 <b>캔버스 위치</b> 또는 <b>Figma 선택 순서</b>를 고릅니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>캔버스 위치 기준</h3>
+              <p>위에서 아래로, 같은 줄에서는 <b>왼쪽에서 오른쪽</b>으로 적용됩니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>적용하기</h3>
+              <p><b>선택 텍스트에 적용</b>을 누르거나 <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd>를 누릅니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 05 적용 순서 -->
+
+      <!-- [START] 06 사용 팁: 적용 전 확인할 질문 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 05 / 사용 팁</p>
+          <h2>적용 전에 확인하세요</h2>
+          <p class="lede">막혔을 때 먼저 확인해 보세요.</p>
+          <div class="g g2">
+            <div class="card">
+              <span class="tag">Q</span>
+              <h3>레이어가 시퀀스 항목보다 많으면 어떻게 되나요?</h3>
+              <p>유한 목록은 마지막 항목 다음에 첫 항목부터 반복합니다. 숫자는 증가값에 따라 계속 이어집니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">Q</span>
+              <h3>원본 앞뒤에 추가할 수 없는 경우가 있나요?</h3>
+              <p>인스턴스 안의 텍스트 레이어는 오토레이아웃으로 다시 묶을 수 없습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 06 사용 팁 -->
+
+      <!-- [START] 07 개발자 및 문의: 플러그인 개발자 정보와 문의 연락처 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">PLUGIN GUIDE / CONTACT</p>
+          <h2>개발자 정보 및 문의</h2>
+          <p class="lede">플러그인 개발자 정보와 문의 분야별 연락처를 안내합니다.</p>
+          <div class="g g2">
+            <div class="card">
+              <span class="tag">플러그인 개발자</span>
+              <h3>소중한네시간</h3>
+              <p>정인영</p>
+            </div>
+            <div class="card ln">
+              <span class="tag t">개발 문의</span>
+              <h3>플러그인 개발 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+            <div class="card ln">
+              <span class="tag g">제작 문의</span>
+              <h3>플러그인 제작 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+            <div class="card ln">
+              <span class="tag r">A/S 문의</span>
+              <h3>플러그인 A/S 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 07 개발자 및 문의 -->
+    </main>
+
+    <button class="ab p" aria-label="이전 슬라이드">←</button>
+    <button class="ab n" aria-label="다음 슬라이드">→</button>
+    <div class="ft">KOREA TEXT TO SEQUENCE · 사용 가이드</div>
+    <div class="pg"></div>
+    <nav class="nav" aria-label="슬라이드 이동"></nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../../assets/js/slides.js"></script>
+  </body>
+</html>

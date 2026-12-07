@@ -18,12 +18,21 @@
 │   └── js/
 │       └── slides.js
 ├── plugin/
+│   ├── korea_text_to_sequence/
+│   │   └── index.html
+│   ├── text_layer_selector/
+│   │   └── index.html
+│   ├── korea_text_to_sequence.html
 │   ├── text_layer_selector.html
 │   └── text_layer_selector.css
 └── study/
     ├── ai/
+    │   ├── youtube_bgm_p1/
+    │   │   └── index.html
     │   └── youtube_bgm_p1.html
     └── figma/
+        ├── orientation/
+        │   └── index.html
         ├── orientation.html
         ├── orientation.css
         └── orientation.js
@@ -32,9 +41,9 @@
 ## 페이지
 
 - [소중한네시간 모임 소개와 안내](https://geulrara.github.io/your4time/)
-- [반주 음원·영상 제작 가이드](https://geulrara.github.io/your4time/study/ai/youtube_bgm_p1.html)
-- [Figma·AI UI/UX 기획·디자인 스터디](https://geulrara.github.io/your4time/study/figma/orientation.html)
-- [Text & Layer Selector 플러그인 가이드와 문의](https://geulrara.github.io/your4time/plugin/text_layer_selector.html)
+- [반주 음원·영상 제작 가이드](https://geulrara.github.io/your4time/study/ai/youtube_bgm_p1/)
+- [Figma·AI UI/UX 기획·디자인 스터디](https://geulrara.github.io/your4time/study/figma/orientation/)
+- [Text & Layer Selector 플러그인 가이드와 문의](https://geulrara.github.io/your4time/plugin/text_layer_selector/)
 
 ## 공통 리소스
 

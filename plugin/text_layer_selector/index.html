@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Text &amp; Layer Selector 사용 가이드 | 소중한네시간</title>
+    <meta
+      name="description"
+      content="Figma Text &amp; Layer Selector 플러그인의 사용 가이드입니다. 텍스트 찾기와 바꾸기, 레이어 이름 변경, 그룹 정리 방법을 단계별로 안내합니다." />
+    <meta
+      name="keywords"
+      content="소중한네시간, 피그마, 플러그인, 피그마플러그인, 피그마플러그인제작, 피그마 플러그인 제작, Figma 플러그인 개발, Text &amp; Layer Selector, 피그마 텍스트 찾기, 피그마 레이어 정리, 플러그인 사용 가이드" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <meta name="application-name" content="소중한네시간" />
+    <meta name="apple-mobile-web-app-title" content="소중한네시간" />
+    <link rel="canonical" href="https://geulrara.github.io/your4time/plugin/text_layer_selector/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="소중한네시간" />
+    <meta property="og:title" content="Text &amp; Layer Selector 사용 가이드 | 소중한네시간" />
+    <meta
+      property="og:description"
+      content="Figma Text &amp; Layer Selector 플러그인의 사용 가이드입니다. 텍스트 찾기와 바꾸기, 레이어 이름 변경, 그룹 정리 방법을 단계별로 안내합니다." />
+    <meta property="og:url" content="https://geulrara.github.io/your4time/plugin/text_layer_selector/" />
+    <meta property="og:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <meta property="og:image:width" content="406" />
+    <meta property="og:image:height" content="432" />
+    <meta property="og:image:alt" content="소중한네시간 로고 심볼" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Text &amp; Layer Selector 사용 가이드 | 소중한네시간" />
+    <meta
+      name="twitter:description"
+      content="Figma Text &amp; Layer Selector 플러그인의 텍스트·레이어 관리 방법을 확인하세요." />
+    <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="../text_layer_selector.css" />
+    <link rel="icon" type="image/png" href="../../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../../assets/img/logo_symbol.png" />
+  </head>
+  <body>
+    <div class="bar"></div>
+    <a class="brand-mark" href="../../index.html" aria-label="소중한네시간 홈"
+      ><img src="../assets/img/logo.svg" alt=""
+    /></a>
+    <main class="deck">
+      <!-- [START] 01 표지: 플러그인 소개와 가이드 목차 -->
+      <section class="slide on">
+        <div class="in">
+          <p class="eb">TEXT &amp; LAYER SELECTOR / PLUGIN GUIDE</p>
+          <h1>찾고<code>,</code>선택하고<code>,</code><br /><em>한 번에 정리하세요.</em></h1>
+          <p class="lede">
+            반복되는 텍스트 수정부터 레이어 정리까지. Text &amp; Layer Selector 플러그인의 사용 방법을 살펴봅니다.
+          </p>
+          <div class="chips">
+            <span class="chip"><i>01</i>시작하기</span><span class="chip"><i>02</i>텍스트</span
+            ><span class="chip"><i>03</i>레이어/그룹</span><span class="chip"><i>04</i>유형별</span
+            ><span class="chip"><i>05</i>사용 팁</span>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 01 표지 -->
+
+      <!-- [START] 02 시작하기: 검색 범위 선택과 기본 흐름 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 01 / 시작하기</p>
+          <h2>먼저, 검색 범위를 선택하세요</h2>
+          <p class="lede">선택 범위가 모든 작업의 시작점입니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="num">01</span>
+              <h3>플러그인 실행</h3>
+              <p>Figma에서 플러그인을 실행하고, 캔버스의 <b>그룹이나 프레임</b>을 선택합니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">02</span>
+              <h3>검색 기준 확인</h3>
+              <p>상단의 <b>검색 기준</b>에서 범위 이름과 하위 텍스트 수를 확인합니다.</p>
+            </div>
+            <div class="card">
+              <span class="num">03</span>
+              <h3>탭 선택</h3>
+              <p><b>텍스트 · 레이어/그룹 · 유형별</b> 중 원하는 탭에서 작업합니다.</p>
+            </div>
+          </div>
+          <div class="note">
+            <b>버튼이 비활성화되어 있다면</b>검색 범위를 먼저 선택하세요. 검색어나 변경할 내용이 필요한 기능은 해당
+            입력도 채워야 합니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 시작하기 -->
+
+      <!-- [START] 03 텍스트 탭: 텍스트 선택과 찾아 바꾸기 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 02 / 텍스트 탭</p>
+          <h2>텍스트를 찾고 바꾸기</h2>
+          <p class="lede">범위 안의 텍스트를 선택하고, 새 내용으로 바꿉니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="tag">전체 선택</span>
+              <h3>한 번에 선택</h3>
+              <p><b>모든 텍스트 선택</b>을 누르면 검색 범위 안의 텍스트를 모두 선택합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">스타일 기준</span>
+              <h3>같은 스타일 선택</h3>
+              <p>
+                기준 텍스트 하나를 선택하고 <b>스타일 기준</b>을 확인하세요. <b>같은 서체 · 글자 크기 · 글자 색상</b> 중
+                원하는 기준으로 찾고, 세 조건이 모두 같은 텍스트는 <b>같은 서체·크기·색상 선택</b>으로 찾습니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag g">찾아 바꾸기</span>
+              <h3>새 내용으로 변경</h3>
+              <ul>
+                <li>
+                  <b>찾을 텍스트</b> 입력 후 <b>텍스트 일치 선택</b>(전체 같음) 또는 <b>텍스트 포함 선택</b>(일부 포함)
+                </li>
+                <li><b>변경할 텍스트</b> 입력, <b>변경 범위</b> 선택</li>
+                <li><b>텍스트 내용 변경</b>으로 적용</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note">
+            <span class="ex"
+              ><b>예시</b><code>구매하기</code>→<code>지금 구매하기</code
+              ><span>· 변경 범위는 ‘선택한 텍스트 레이어만’ 또는 ‘검색 범위 전체’</span></span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 텍스트 탭 -->
+
+      <!-- [START] 04 레이어/그룹 탭: 이름 검색과 변경 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 03 / 레이어/그룹 탭</p>
+          <h2>레이어 이름을 정리하기</h2>
+          <p class="lede">이름으로 찾고, 한 단계씩 탐색하고, 새 이름을 적용합니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="tag">이름으로 찾기</span>
+              <h3>검색 후 선택</h3>
+              <p>
+                <b>레이어 이름 찾기</b>에 검색어를 입력하고 <b>이름 일치 선택</b> 또는 <b>이름 포함 선택</b>을 누릅니다.
+                <b>동일한 이름 선택</b>은 선택된 레이어 안에서 같은 이름을 탐색합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">한 단계 더</span>
+              <h3>하위 구조 탐색</h3>
+              <p>
+                <b>유형별 선택 (한 단계씩)</b>의 오토레이아웃·프레임·그룹·컴포넌트·텍스트 버튼은 선택한 레이어의
+                <b>바로 아래 단계</b>를 탐색합니다. 다시 누르면 더 깊이 이동합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag g">새 이름 적용</span>
+              <h3>이름 변경</h3>
+              <p>
+                <b>레이어 이름 바꾸기</b>에 새 이름을 입력하고, <b>선택한 레이어만</b> 또는 <b>검색 범위 전체</b>를
+                확인한 뒤 <b>레이어 이름 변경</b>을 누릅니다.
+              </p>
+            </div>
+          </div>
+          <div class="note">
+            <span class="ex"
+              ><b>이름 정리 예시</b><code>Card</code>→<code>Product Card</code
+              ><span>· 적용 범위: 선택한 레이어만 또는 검색 범위 전체</span></span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- [END] 04 레이어/그룹 탭 -->
+
+      <!-- [START] 05 유형별 탭: 유형 선택과 구조 변환 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 04 / 유형별 탭</p>
+          <h2>유형으로 선택하고 구조 바꾸기</h2>
+          <p class="lede">오토레이아웃·프레임·그룹·컴포넌트 구조를 다룹니다.</p>
+          <div class="g g3">
+            <div class="card">
+              <span class="tag">유형 선택</span>
+              <h3>유형별 레이어 선택</h3>
+              <p>
+                오토레이아웃·프레임·그룹·컴포넌트 버튼을 누르면 선택한 레이어의 바로 아래 단계에서 해당 유형을 찾습니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">유형 변환</span>
+              <h3>구조 유형 변환</h3>
+              <p>
+                <b>선택 유형 찾기</b>와 <b>바꿀 유형 선택</b>을 설정하고 <b>구조 유형 변경</b>을 누릅니다.
+                오토레이아웃은 세로·가로 방향도 지정하세요.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag g">그룹화</span>
+              <h3>유형 선별 그룹화</h3>
+              <p>
+                선택한 <b>각 레이어를 각각</b> 새 컨테이너로 묶습니다. 오토레이아웃은 방향을 선택하고
+                <b>오토레이아웃으로 그룹화</b>로 적용합니다.
+              </p>
+            </div>
+          </div>
+          <div class="note warn">
+            <b>구조 변환 전 확인</b>프레임과 그룹 변환은 회전된 구조나 오토레이아웃 부모 안에서는 지원되지 않습니다.
+            그룹으로 바꾸면 프레임의 배경·테두리·클리핑이 유지되지 않습니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 05 유형별 탭 -->
+
+      <!-- [START] 06 사용 팁: 키보드 사용 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 05 / 사용 팁</p>
+          <h2>알아두면 편리한 키보드 사용</h2>
+          <p class="lede">마우스 없이도 빠르게 작업할 수 있습니다.</p>
+          <div class="card">
+            <span class="tag">키보드 사용</span>
+            <div class="kt">
+              <span>검색 입력 + <kbd>Enter</kbd></span
+              ><span>포함 검색 및 선택</span> <span>변경 입력 + <kbd>Enter</kbd></span
+              ><span>변경 실행</span> <span>탭에서 <kbd>←</kbd> <kbd>→</kbd></span
+              ><span>기능 탭 이동</span> <span>탭에서 <kbd>Home</kbd> <kbd>End</kbd></span
+              ><span>처음·끝 탭 선택</span> <span><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></span
+              ><span>다음 / 이전 요소로 이동</span> <span><kbd>Esc</kbd></span
+              ><span>플러그인의 도움말 닫기</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 06 사용 팁 -->
+
+      <!-- [START] 07 자주 묻는 질문 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SECTION 05 / 사용 팁</p>
+          <h2>자주 묻는 질문</h2>
+          <p class="lede">막혔을 때 먼저 확인해 보세요.</p>
+          <div class="g g2">
+            <div class="card">
+              <span class="tag">Q</span>
+              <h3>텍스트 변경은 어떤 기준으로 적용되나요?</h3>
+              <p>
+                텍스트는 검색 범위 안에서 전체 일치 또는 포함 조건으로 대상을 찾고, 선택한 텍스트 레이어만 또는 검색
+                범위 전체에 적용합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">Q</span>
+              <h3>레이어 변경은 어떤 기준으로 적용되나요?</h3>
+              <p>
+                레이어는 검색 범위에서 이름 또는 유형 기준으로 대상을 선택합니다. 이름 변경은 선택한 레이어만 또는 검색
+                범위 전체를 적용 대상으로 지정할 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">Q</span>
+              <h3>같은 서체·크기·색상 버튼은 언제 쓰나요?</h3>
+              <p>
+                검색 범위와 기준 텍스트 정보가 필요합니다. 서체·크기가 혼합되었거나 단색 정보가 없는 텍스트는 해당
+                버튼이 비활성화될 수 있습니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag g">Q</span>
+              <h3>변경 후 입력이 사라졌어요</h3>
+              <p>Figma에서 변경 작업이 완료되면 입력이 초기화됩니다. 정상 동작입니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 07 자주 묻는 질문 -->
+
+      <!-- [START] 08 개발자 및 문의: 플러그인 개발자 정보와 문의 연락처 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">PLUGIN GUIDE / CONTACT</p>
+          <h2>개발자 정보 및 문의</h2>
+          <p class="lede">플러그인 개발자 정보와 문의 분야별 연락처를 안내합니다.</p>
+          <div class="g g2">
+            <div class="card">
+              <span class="tag">플러그인 개발자</span>
+              <h3>소중한네시간</h3>
+              <p>정인영</p>
+            </div>
+            <div class="card ln">
+              <span class="tag t">개발 문의</span>
+              <h3>플러그인 개발 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+            <div class="card ln">
+              <span class="tag g">제작 문의</span>
+              <h3>플러그인 제작 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+            <div class="card ln">
+              <span class="tag r">A/S 문의</span>
+              <h3>플러그인 A/S 문의</h3>
+              <p>
+                <a
+                  class="email-link"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=geulrara%40kakao.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >geulrara@kakao.com</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 08 개발자 및 문의 -->
+    </main>
+
+    <button class="ab p" aria-label="이전 슬라이드">←</button>
+    <button class="ab n" aria-label="다음 슬라이드">→</button>
+    <div class="ft">TEXT &amp; LAYER SELECTOR · 사용 가이드</div>
+    <div class="pg"></div>
+    <nav class="nav" aria-label="슬라이드 이동"></nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../../assets/js/slides.js"></script>
+  </body>
+</html>
