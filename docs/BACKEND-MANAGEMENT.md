@@ -53,7 +53,8 @@
 │   └── text_layer_selector.css
 └── study/
     ├── ai/
-    │   └── youtube_bgm_p1.html
+    │   └── music/
+    │       └── index.html
     └── figma/
         ├── orientation.html
         ├── orientation.css
@@ -100,7 +101,8 @@
 │
 ├── study/
 │   ├── ai/
-│   │   └── youtube_bgm_p1.html
+│   │   └── music/
+│   │       └── index.html
 │   └── figma/
 │       ├── orientation.html
 │       ├── orientation.css
@@ -479,7 +481,7 @@ Worker는 검증한 내용을 고정 수신처 `geulrara@kakao.com`으로 이메
    설치하고 `wrangler login`을 실행한다. `wrangler secret put MAIL_FROM`으로
    발신 주소를 등록한 뒤 Worker를 배포한다.
 4. 배포된 `https://<worker>.<account>.workers.dev/api/applications` 주소를
-   `study/figma/orientation.html`의 `data-api-url`에 설정한다.
+   `study/figma/orientation/`의 `data-api-url`에 설정한다.
 5. 실제 GitHub Pages Origin에서 정상 접수, 잘못된 입력, rate limit,
    이메일 발송 실패 응답을 확인한다.
 
