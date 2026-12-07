@@ -49,16 +49,21 @@
 │   └── js/
 │       └── slides.js
 ├── plugin/
-│   ├── text_layer_selector.html
-│   └── text_layer_selector.css
+│   ├── korea_text_to_sequence/
+│   │   ├── index.html
+│   │   └── korea_text_to_sequence.css
+│   └── text_layer_selector/
+│       ├── index.html
+│       └── text_layer_selector.css
 └── study/
     ├── ai/
     │   └── music/
     │       └── index.html
     └── figma/
-        ├── orientation.html
-        ├── orientation.css
-        └── orientation.js
+        └── orientation/
+            ├── index.html
+            ├── orientation.css
+            └── orientation.js
 ```
 
 ### 구조 유지 기준
@@ -96,17 +101,22 @@
 │       └── slides.js
 │
 ├── plugin/
-│   ├── text_layer_selector.html
-│   └── text_layer_selector.css
+│   ├── korea_text_to_sequence/
+│   │   ├── index.html
+│   │   └── korea_text_to_sequence.css
+│   └── text_layer_selector/
+│       ├── index.html
+│       └── text_layer_selector.css
 │
 ├── study/
 │   ├── ai/
 │   │   └── music/
 │   │       └── index.html
 │   └── figma/
-│       ├── orientation.html
-│       ├── orientation.css
-│       └── orientation.js
+│       └── orientation/
+│           ├── index.html
+│           ├── orientation.css
+│           └── orientation.js
 │
 ├── admin/
 │   ├── index.html             # 관리자 로그인 및 대시보드 진입
