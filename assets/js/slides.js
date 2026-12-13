@@ -7,7 +7,28 @@
     pg = document.querySelector(".pg"),
     bar = document.querySelector(".bar");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let cur = 0,
+  const storageKey = `your4time:slide:${location.pathname}`;
+  const hashIndex = () => {
+    const token = decodeURIComponent(location.hash.slice(1));
+    if (!token) return -1;
+    const byId = slides.findIndex((slide) => slide.id === token);
+    if (byId >= 0) return byId;
+    const match = token.match(/^slide-(\d+)$/i);
+    if (!match) return -1;
+    const index = Number(match[1]) - 1;
+    return index >= 0 && index < slides.length ? index : -1;
+  };
+  const restoredIndex = () => {
+    const fromHash = hashIndex();
+    if (fromHash >= 0) return fromHash;
+    try {
+      const saved = Number.parseInt(localStorage.getItem(storageKey), 10);
+      return Number.isInteger(saved) && saved >= 0 && saved < slides.length ? saved : 0;
+    } catch {
+      return 0;
+    }
+  };
+  let cur = restoredIndex(),
     busy = false;
 
   slides.forEach((_, i) => {
@@ -33,6 +54,14 @@
     pg.textContent = `${String(cur + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}`;
     document.querySelector(".ft").style.display = cur === 0 ? "none" : "";
     gsap.to(bar, { scaleX: (cur + 1) / slides.length, duration: reduce ? 0 : 0.6, ease: "power3.out" });
+    try {
+      localStorage.setItem(storageKey, String(cur));
+    } catch {
+      // 저장이 차단된 환경에서도 슬라이드 전환은 계속 작동합니다.
+    }
+    const url = new URL(location.href);
+    url.hash = slides[cur].id || `slide-${cur + 1}`;
+    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
   // 새 슬라이드 제목과 콘텐츠의 진입 애니메이션을 실행합니다.
@@ -121,6 +150,7 @@
   document.querySelector(".ab.p").onclick = () => go(cur - 1);
   document.querySelector(".ab.n").onclick = () => go(cur + 1);
 
+  slides.forEach((slide, i) => slide.classList.toggle("on", i === cur));
   ui();
-  enter(slides[0], 1);
+  enter(slides[cur], 1);
 })();

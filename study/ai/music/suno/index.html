@@ -1,0 +1,751 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SUNO AI 곡 생성·편집 완벽 가이드 | 소중한네시간</title>
+    <meta
+      name="description"
+      content="SUNO AI 곡 생성 프롬프트 작성법과 예시, 용도별 다운로드 확장자와 월 20개 제한, 리믹스·편집 메뉴 사용법, 크레딧 받는 방법을 안내합니다." />
+    <meta
+      name="keywords"
+      content="소중한네시간, SUNO, 수노 AI, AI 음악 제작, SUNO 프롬프트, SUNO 리믹스, SUNO 편집, SUNO 다운로드, SUNO 크레딧" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <meta name="application-name" content="소중한네시간" />
+    <meta name="apple-mobile-web-app-title" content="소중한네시간" />
+    <link rel="canonical" href="https://geulrara.github.io/your4time/study/ai/music/suno/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="소중한네시간" />
+    <meta property="og:title" content="SUNO AI 곡 생성·편집 완벽 가이드 | 소중한네시간" />
+    <meta
+      property="og:description"
+      content="SUNO 프롬프트 작성법부터 용도별 다운로드, 리믹스·편집 기능, 무료 크레딧 받는 방법까지 한눈에 확인하세요." />
+    <meta property="og:url" content="https://geulrara.github.io/your4time/study/ai/music/suno/" />
+    <meta property="og:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <meta property="og:image:width" content="406" />
+    <meta property="og:image:height" content="432" />
+    <meta property="og:image:alt" content="소중한네시간 로고 심볼" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="SUNO AI 곡 생성·편집 완벽 가이드 | 소중한네시간" />
+    <meta
+      name="twitter:description"
+      content="SUNO 프롬프트 예시, 다운로드 제한, 리믹스·편집 사용법과 크레딧 획득 팁을 정리했습니다." />
+    <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <link rel="stylesheet" href="../../../../assets/css/style.css" />
+    <link rel="stylesheet" href="../music.css" />
+    <link rel="icon" type="image/png" href="../../../../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../../../../assets/img/logo_symbol.png" />
+    <link rel="stylesheet" href="suno.css" />
+  </head>
+  <body>
+    <div class="bar"></div>
+    <a class="brand-mark" href="../../../../index.html" aria-label="소중한네시간 홈"
+      ><img src="../../../../assets/img/logo.svg" alt=""
+    /></a>
+    <main class="deck music-guide">
+      <!-- [START] 01 SUNO 가이드 소개: 페이지 개요와 목차 바로가기 -->
+      <section class="slide on">
+        <div class="in">
+          <p class="eb">AI × MUSIC / SUNO GUIDE</p>
+          <h1>SUNO AI 연주곡<br /><em>제작부터 편집까지</em></h1>
+          <p class="lede">
+            원하는 곡을 만드는 프롬프트 작성법, 용도별 다운로드, 리믹스·편집 메뉴, SUNO 크레딧 받는 방법을 정리했습니다.
+          </p>
+          <div class="chips">
+            <span class="chip">프롬프트 공식 · 예시</span>
+            <span class="chip">다운로드 월 20개 제한</span>
+            <span class="chip">리믹스 · 편집 메뉴</span>
+            <span class="chip">무료 크레딧 받기</span>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 01 SUNO 가이드 소개 -->
+
+      <!-- [START] 02 Gemini에서 SUNO 연주곡 프롬프트 구성 -->
+      <section class="slide" id="gemini-instrumental">
+        <div class="in">
+          <p class="eb">STEP 01 / GEMINI PROMPT PLANNING</p>
+          <h2>Gemini로 연주곡 프롬프트 구성하기</h2>
+          <p class="lede">
+            먼저 사용할 장면과 목적을 정한 뒤 장르·분위기·테마로 곡의 방향을 잡습니다. 이어 메인 악기·주법,
+            템포(BPM)·음향 질감, 보컬 차단 태그를 앞쪽 키워드부터 순서대로 조합해 SUNO에 넣을 영문 프롬프트를 만듭니다.
+          </p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag t">프롬프트 핵심 3요소</span>
+              <ul class="ck">
+                <li>
+                  <b>장르</b> — 리듬 패턴과 기본 악기 편성을 정합니다.
+                  <span class="list-example">예&rpar; Lo-fi Jazz Hop, Nu-Disco, Cinematic Orchestral</span>
+                </li>
+                <li>
+                  <b>분위기</b> — 연주 터치와 감정 색채를 정합니다.
+                  <span class="list-example">예&rpar; Cozy, Melancholic, Uplifting, Dreamy</span>
+                </li>
+                <li>
+                  <b>테마</b> — 사용 목적과 장면을 전달합니다.
+                  <span class="list-example">예&rpar; Study Beats, Tech Review, Late Night Drive</span>
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag g">작성 순서 · 앞쪽 키워드부터 강조</span>
+              <ol class="ck">
+                <li>핵심 장르</li>
+                <li>분위기와 사용 테마</li>
+                <li>메인 악기와 구체적인 주법</li>
+                <li>템포(BPM)와 음향 질감</li>
+                <li>Instrumental, no vocals 등 보컬 차단</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 Gemini에서 SUNO 연주곡 프롬프트 구성 -->
+
+      <!-- [START] 02 Gemini 요청문과 악기·음색 표현 -->
+      <section class="slide" id="gemini-request-guide">
+        <div class="in">
+          <p class="eb">STEP 01 / GEMINI REQUEST</p>
+          <h2>Gemini 요청문과 악기·음색 표현 정리</h2>
+          <p class="lede">
+            핵심 요소를 확인한 뒤 요청문을 복사해 장면과 목적에 맞는 SUNO 연주곡 프롬프트를 만들고, 악기에는 음색과
+            연주법을 함께 적어 표현을 구체화합니다.
+          </p>
+          <div class="card ln compact workflow-prompt-card">
+            <span class="tag d">GEMINI 요청문 · 복사해 사용</span>
+            <div class="code-prompt">
+              <code
+                >아래 목적에 맞는 SUNO Custom Mode 연주곡 프롬프트를 만들어주세요. 목적: [영상/장면/사용처]. 장르,
+                분위기와 테마, 음색과 연주법이 포함된 주요 악기, 템포와 BPM, 전체적인 전개와 음향 질감을 제안해주세요.
+                순서는 장르 → 분위기·테마 → 악기·주법 → 템포·질감 → 보컬 차단 태그로 작성하고, 자연스러운 도입과
+                마무리를 포함해주세요. 순수 연주곡으로 만들 수 있도록 instrumental only, no vocals, no humming을
+                넣어주세요. 결과는 SUNO Style of Music에 붙여 넣을 간결한 영문 프롬프트와 한국어 설명으로 주세요.</code
+              >
+            </div>
+          </div>
+          <div class="card instrument-description-card">
+            <span class="tag t">악기·음색 표현 예시</span>
+            <p>
+              악기명만 나열하기보다 <span class="prompt-key">Warm Felt Piano</span>,
+              <span class="prompt-key">Acoustic Fingerpicking Guitar</span>처럼 음색과 연주법을 함께 적습니다.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 Gemini 요청문과 악기·음색 표현 -->
+
+      <!-- [START] 03 템포와 BGM 공간감 가이드 -->
+      <section class="slide" id="tempo-guide">
+        <div class="in">
+          <p class="eb">STEP 02 / TEMPO &amp; ARRANGEMENT</p>
+          <h2>목적에 맞는 템포와 BGM 공간감</h2>
+          <p class="lede">
+            BPM은 곡의 호흡과 에너지를 정하는 출발점입니다. 영상의 장면과 말소리 유무를 기준으로 범위를 고르고 결과에
+            맞춰 조정하세요.
+          </p>
+          <div class="g g2 compact tempo-grid">
+            <div class="card tempo-card">
+              <span class="tag t">느리고 서정적인 장면</span>
+              <div class="tempo-value">65–75 <span>BPM</span></div>
+              <p>감성적인 장면, 잔잔한 피아노나 서정적인 전개에 어울립니다.</p>
+            </div>
+            <div class="card tempo-card">
+              <span class="tag">차분한 일상·작업용</span>
+              <div class="tempo-value">80–95 <span>BPM</span></div>
+              <p>집중이나 일상 브이로그에 자연스럽게 이어지는 편안한 속도입니다.</p>
+            </div>
+            <div class="card tempo-card">
+              <span class="tag g">경쾌한 브이로그·리뷰</span>
+              <div class="tempo-value">110–120 <span>BPM</span></div>
+              <p>밝고 활기찬 장면, 빠른 컷 전환과 경쾌한 분위기에 활용합니다.</p>
+            </div>
+            <div class="card tempo-card">
+              <span class="tag n">역동적인 인트로</span>
+              <div class="tempo-value">128–140 <span>BPM</span></div>
+              <p>운동·오프닝처럼 추진력과 에너지가 필요한 구간에 적합합니다.</p>
+            </div>
+          </div>
+          <div class="card tempo-space-card">
+            <div>
+              <span class="tag d">나레이션·대사가 있는 BGM</span>
+              <h3>목소리가 잘 들리도록 편곡에 여백 두기</h3>
+            </div>
+            <p>
+              멜로디가 말소리와 경쟁하지 않도록 <span class="prompt-key">Minimalist</span>,
+              <span class="prompt-key">Spacious</span>, <span class="prompt-key">Subtle background music</span> 같은
+              표현을 프롬프트에 추가해 보세요.
+            </p>
+          </div>
+          <div class="note compact">
+            <b>적용 팁</b> 먼저 영상에 맞는 BPM 범위를 고르고, 생성된 곡이 빠르거나 느리게 느껴지면 템포를 조금씩 조절해
+            다시 비교하세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 템포와 BGM 공간감 가이드 -->
+      <!-- [START] 03 SUNO Custom Mode에서 자연어로 연주곡 만들기 -->
+      <section class="slide" id="create-instrumental">
+        <div class="in">
+          <p class="eb">STEP 02 / CREATE IN SUNO</p>
+          <h2>SUNO에서 자연어로 연주곡 만들기</h2>
+          <p class="lede">
+            Gemini가 정리한 프롬프트를 SUNO Custom Mode에 입력하고 Instrumental을 활성화해 곡을 생성합니다.
+          </p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag">생성 순서</span>
+              <ol class="ck">
+                <li><b>Create</b>에서 <b>Custom Mode</b>를 선택합니다.</li>
+                <li>Gemini가 만든 장르·분위기·악기·템포 설명을 <b>Style of Music</b>에 붙여 넣습니다.</li>
+                <li>
+                  <b>Instrumental</b>을 켭니다. 허밍도 방지하려면
+                  <span class="prompt-key">pure instrumental, no vocals, no humming</span>을 프롬프트 끝에 추가합니다.
+                </li>
+                <li>필요한 경우 구조 태그를 활용해 곡의 전개와 마무리를 지정하고 생성 결과를 들어봅니다.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <span class="tag t">길이·구조·질감 다듬기</span>
+              <ul class="ck">
+                <li>
+                  자연스럽게 끝내려면 프롬프트에 <span class="prompt-key">[Outro]</span>,
+                  <span class="prompt-key">[Fade Out]</span>을 지정합니다.
+                </li>
+                <li>
+                  더 긴 곡이 필요하면 결과 곡의 더보기 메뉴에서 <b>Extend</b>를 선택하고
+                  <span class="prompt-key">Building up intensity, climax</span> 또는
+                  <span class="prompt-key">Calm outro, fade out</span>처럼 이어질 구간을 설명합니다.
+                </li>
+                <li>
+                  밴드 느낌은 <span class="prompt-key">Live studio recording, warm analog tape</span>, 클래식 공간감은
+                  <span class="prompt-key">Concert hall reverb, rich acoustic resonance</span>로 시도합니다.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>작업 팁</b> 생성 결과에서 원하는 흐름은 유지하고 악기·템포·분위기 중 한두 요소씩 바꿔 다시 생성하면
+            비교하기 쉽습니다. 기존 페이지의 구조 태그 설명과 목적별 프롬프트 예시도 이어서 참고하세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 SUNO Custom Mode에서 자연어로 연주곡 만들기 -->
+
+      <!-- [START] 04 생성 결과를 MP3로 다운로드 -->
+      <section class="slide" id="download-mp3">
+        <div class="in">
+          <p class="eb">STEP 03 / DOWNLOAD MP3</p>
+          <h2>완성된 연주곡을 MP3로 다운로드</h2>
+          <p class="lede">
+            생성 결과를 재생해 원하는 버전을 고른 뒤, 곡의 더보기 메뉴에서 다운로드를 열어 MP3 파일로 저장합니다.
+          </p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag g">저장 순서</span>
+              <ol class="ck">
+                <li>생성된 곡을 재생해 멜로디, 전개, 마무리가 목적에 맞는지 확인합니다.</li>
+                <li>선택한 곡의 더보기 메뉴(···)에서 <b>Download</b>를 엽니다.</li>
+                <li><b>MP3 Audio</b> 또는 MP3 다운로드 항목을 선택해 기기에 저장합니다.</li>
+                <li>저장된 파일이 재생되는지 확인하고 영상 편집이나 공유에 사용합니다.</li>
+              </ol>
+            </div>
+            <div class="card">
+              <span class="tag t">MP3가 알맞은 경우</span>
+              <p>
+                MP3는 용량이 작아 스마트폰·PC에서 다루기 쉽고, 일반 영상 편집과 SNS 공유에 적합합니다. 고음질 후반
+                작업이 필요할 때는 기존 다운로드 안내의 WAV 항목도 확인하세요.
+              </p>
+              <p>
+                <b>다운로드 수량은 요금제와 현재 계정 정책에 따라 달라질 수 있으니</b> 다운로드 화면에서 최신 제한을
+                확인하고 최종 버전만 저장하세요.
+              </p>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>다음 단계</b> 길이가 부족하면 앞 단계의 Extend로 먼저 마무리를 완성한 다음 MP3를 받으세요. 기존 페이지의
+            다운로드 형식 안내도 함께 참고할 수 있습니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 04 생성 결과를 MP3로 다운로드 -->
+      <!-- [START] 02 가사 구조 태그: Lyrics 입력 태그와 연주 지시문 안내 -->
+      <section class="slide" id="lyrics-tags">
+        <div class="in">
+          <p class="eb">STEP 01 / LYRICS STRUCTURE TAGS</p>
+          <h2>가사 칸의 구조 태그와 연주 지시문</h2>
+          <p class="lede">곡의 구간은 대괄호 태그로, 해당 구간의 연주 방식은 소괄호 지시문으로 작성합니다.</p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag">대괄호 [ ] · 곡의 구간 지정</span>
+              <ul class="ck">
+                <li><code>[Intro]</code> 도입부 · <code>[Main Theme]</code> 메인 테마</li>
+                <li><code>[Verse]</code> 절 · <code>[Chorus]</code> 후렴</li>
+                <li><code>[Variation]</code> 변주 · <code>[Development]</code> 전개</li>
+                <li><code>[Piano Solo]</code> / <code>[Bass Solo]</code> 악기 솔로</li>
+                <li><code>[Interlude]</code> 간주 · <code>[Bridge]</code> 분위기 전환</li>
+                <li><code>[Outro]</code> 마무리 · <code>[End]</code> 끝</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag t">소괄호 ( ) · 연주 지시</span>
+              <p><code>(Warm acoustic grand piano chords)</code></p>
+              <p>따뜻한 어쿠스틱 그랜드 피아노 코드로 연주하라는 뜻입니다.</p>
+              <div class="note compact">
+                <b>보컬 차단</b> Style과 Exclude Styles에 <code>instrumental only</code>, <code>no vocals</code> 등을
+                입력합니다.
+              </div>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>주의</b> 메뉴 언어와 관계없이 구조 태그·연주 지시문은 영문으로 입력하세요. 한글 문장은 가사로 불릴 수
+            있습니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 가사 구조 태그 -->
+
+      <!-- [START] 02 프롬프트 작성 방법: 입력 공식과 Gemini 요청 흐름 -->
+      <section class="slide" id="prompt-guide">
+        <div class="in">
+          <p class="eb">STEP 02 / PROMPT GUIDE</p>
+          <h2>SUNO 곡 생성 프롬프트 작성 방법</h2>
+          <p class="lede">
+            Gemini로 참고 영상의 분위기를 정리하고, 핵심 요소를 차례로 조합해 SUNO에 넣을 프롬프트를 준비합니다.
+          </p>
+          <div class="prompt-guide-layout">
+            <div class="g g2 compact workflow-grid prompt-guide-cards">
+              <div class="prompt">
+                <span class="tag d">SUNO 입력 공식 · Custom Mode</span>
+
+                <div class="prompt-analysis">
+                  <ol class="prompt-steps prompt-settings-steps">
+                    <li><b>Style</b><span>1~4단계를 쉼표로 나눠 입력</span></li>
+                    <li>
+                      <b>연주곡</b><span>보컬 없는 곡은 <b>Instrumental</b> 켜기</span>
+                    </li>
+                    <li><b>Lyrics</b><span>섹션 태그로 곡의 흐름 지정</span></li>
+                    <li><b>주의</b><span>아티스트명 대신 악기·음색 묘사</span></li>
+                  </ol>
+                  <p class="prompt-formula-summary">
+                    <b>프롬프트 구성</b> [1. 핵심 장르] + [2. 분위기·테마] + [3. 메인 악기·주법] + [4. 템포·질감] + [5.
+                    보컬 차단 태그]
+                  </p>
+                </div>
+              </div>
+              <div class="card prompt-guide-steps">
+                <span class="tag t">작업 흐름</span>
+                <ol class="prompt-steps">
+                  <li><b>참고 영상</b> 분위기와 장면을 정리</li>
+                  <li><b>Gemini</b> 장르·악기·템포를 요청</li>
+                  <li><b>선택·수정</b> 원하는 프롬프트를 다듬기</li>
+                  <li><b>SUNO</b> Style of Music에 입력</li>
+                </ol>
+                <p>참고 자료가 없으면 영상 대신 원하는 장면과 사용 목적을 설명해도 됩니다.</p>
+              </div>
+            </div>
+            <div class="card prompt-request-card">
+              <div class="prompt-request-heading">
+                <div>
+                  <span class="tag t">GEMINI × YOUTUBE</span>
+                  <h3>영상 분석 요청문</h3>
+                </div>
+                <a class="btn s" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기 ↗</a>
+              </div>
+              <p>영상에서 확인되는 장르·분위기·악기·템포를 바탕으로, 연주곡 프롬프트를 제안해 달라고 요청합니다.</p>
+              <div class="code-prompt">
+                <code
+                  >[유튜브 링크] 영상을 참고해 SUNO 연주곡 프롬프트 4가지를 제안해주세요. 각 안에 장르, 분위기와 사용
+                  테마, 악기와 연주법, 템포(BPM), 음향 질감을 포함해주세요. 순수 연주곡으로 만들 수 있도록 instrumental
+                  only, no vocals, no humming을 넣어주세요. 각 프롬프트는 SUNO Style of Music에 붙여 넣기 좋은 간결한
+                  영문(code)으로 작성하고, 한국어로 의도를 설명해주세요.</code
+                >
+              </div>
+            </div>
+          </div>
+          <div class="note compact prompt-guide-note">
+            <b>입력 순서</b> Gemini가 제안한 결과에서 원하는 안을 고른 뒤 SUNO의 <b>Style of Music</b>에 붙여 넣고, 보컬
+            없는 곡은 <b>Instrumental</b>을 켭니다. 구간 태그나 세부 연주 지시가 필요하면 다음 가이드의 Lyrics 구조
+            태그를 참고하세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 프롬프트 작성 방법 -->
+
+      <!-- [START] 04 프롬프트 예시: 목적별 복사해서 쓰는 영문 프롬프트 모음 -->
+      <section class="slide" id="prompt-examples">
+        <div class="in">
+          <p class="eb">STEP 01 / PROMPT EXAMPLES</p>
+          <h2>목적별 SUNO 프롬프트 예시</h2>
+          <p class="lede">
+            장면에 맞는 예시를 <b>Style of Music</b> 칸에 붙여 넣고, 템포(BPM)와 악기만 바꿔 원하는 음원을 생성해
+            보세요.
+          </p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag">BGM · 공부/수면 (Instrumental ON)</span>
+              <h3>카페·집중용 로파이(Lo-fi) 연주곡</h3>
+              <div class="code-prompt">
+                Lo-fi hip hop, warm electric piano, gentle rain ambience, vinyl crackle, mellow bass, 75 BPM, calm late
+                night study
+              </div>
+              <p>유튜브 1시간 플레이리스트, 독서·작업용 잔잔한 배경음악에 적합합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">VLOG · 일상/쇼츠 (Instrumental ON)</span>
+              <h3>밝고 경쾌한 어쿠스틱 브이로그</h3>
+              <div class="code-prompt">
+                Acoustic indie pop, upbeat fingerpicked guitar, light shaker, sunny morning vibe, cheerful melody, 112
+                BPM
+              </div>
+              <p>여행 브이로그, 카페 리뷰, 릴스·쇼츠 영상의 활기찬 배경음으로 활용합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag g">VOCAL · 한국어 가사 (Lyrics 입력)</span>
+              <h3>감성 한국어 발라드</h3>
+              <div class="code-prompt">
+                Emotional K-ballad, soft grand piano, lush cinematic strings, warm female vocal, heartfelt, 68 BPM
+              </div>
+              <p>Lyrics 칸에 <code>[Verse]</code>, <code>[Chorus]</code> 태그와 함께 한글 가사를 작성하세요.</p>
+            </div>
+            <div class="card">
+              <span class="tag n">INTRO · 오프닝/전환 (Instrumental ON)</span>
+              <h3>웅장한 시네마틱 인트로</h3>
+              <div class="code-prompt">
+                Cinematic ambient orchestral, deep cello, atmospheric synth pad, building tension, epic crescendo, 90
+                BPM
+              </div>
+              <p>유튜브 채널 오프닝, 프레젠테이션 도입부, 몰입감 있는 전환 장면에 맞습니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 프롬프트 예시 -->
+
+      <!-- [START] 04 다운로드 안내: 용도별 확장자와 한 달 20개 다운로드 제한 -->
+      <section class="slide" id="download-guide">
+        <div class="in">
+          <p class="eb">STEP 02 / DOWNLOAD &amp; QUOTA</p>
+          <h2>용도별 다운로드 확장자와 월 20개 제한</h2>
+          <p class="lede">
+            곡이 완성되면 사용 목적에 맞는 파일 형식을 골라 저장합니다. 기기 외부로 내려받는 파일은 월 수량 제한이
+            있습니다.
+          </p>
+          <div class="g g3 compact">
+            <div class="card">
+              <span class="tag">가벼운 공유 · 일반 영상</span>
+              <h3>MP3 (.mp3)</h3>
+              <p>용량이 작고 스마트폰·PC·모든 영상 편집 앱에서 바로 열리는 표준 포맷입니다.</p>
+              <ul>
+                <li><b>추천 용도</b> : CapCut 모바일 편집, 일반 유튜브 BGM, SNS·메신저 공유</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag t">고음질 믹싱 · 상업 제작</span>
+              <h3>WAV (.wav) <span class="badge-pro">Pro+</span></h3>
+              <p>압축 손실 없는 무손실 원음 파일로, 주로 PC 웹(suno.com)에서 내려받습니다.</p>
+              <ul>
+                <li><b>추천 용도</b> : BandLab 이어붙이기·볼륨 믹싱, 고음질 음원·방송 제작</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag g">영상 업로드 · 트랙 분리</span>
+              <h3>Video (.mp4) / Stems</h3>
+              <p><b>MP4</b>는 앨범 커버와 가사가 입혀진 영상으로 저장해 쇼츠·릴스에 바로 올릴 때 유용합니다.</p>
+              <ul>
+                <li><b>Stems</b> <span class="badge-pro">Pro+</span> : 보컬·악기 트랙 개별 저장</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>다운로드 갯수 제한 (한 달 / 20개 가능)</b> Pro 요금제 기준 <b>한 달 최대 20개</b>까지 파일 다운로드가
+            가능하며 매월 결제일에 초기화됩니다(이월 불가). 무료(Free)는 체험용 7개 제한(상업적 이용 불가), Premier는 월
+            60개(Studio 무제한)를 지원하니, 최종 완성된 곡만 선별해 다운로드하세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 04 다운로드 안내 -->
+
+      <!-- [START] 05 리믹스 사용 방법: 곡 생성 후 리믹스 하위 메뉴 6종 안내 -->
+      <section class="slide" id="remix-guide">
+        <div class="in">
+          <p class="eb">STEP 03 / REMIX MENU</p>
+          <h2>곡 생성 후 ‘리믹스’ 사용 방법</h2>
+          <p class="lede">
+            생성된 곡 우측 <b>더보기(···) → 리믹스</b> 메뉴를 열면 멜로디·프롬프트·음색을 재활용해 새 버전을 만들 수
+            있습니다.
+          </p>
+          <div class="g g3 compact">
+            <div class="card">
+              <span class="tag">기본 리믹스</span>
+              <h3>곡 커버</h3>
+              <p>기존 곡의 멜로디와 가사 구조는 그대로 살리면서 장르·악기·분위기만 완전히 새롭게 편곡합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag">기본 리믹스</span>
+              <h3>프롬프트 다시 사용</h3>
+              <p>해당 곡에 썼던 스타일 프롬프트와 가사를 Create 창으로 그대로 불러와 일부만 수정해 재생성합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">기본 리믹스</span>
+              <h3>매시업</h3>
+              <p>서로 다른 두 곡의 사운드 특징과 분위기를 하나로 섞어 색다른 스타일의 트랙으로 재창조합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">기본 리믹스</span>
+              <h3>이 곡 샘플링</h3>
+              <p>만들어진 곡의 리듬과 음향 요소를 샘플 소스로 활용해 전혀 새로운 트랙을 만드는 데 활용합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag n">유료 기능</span>
+              <h3>영감으로 사용 <span class="badge-pro">Pro</span></h3>
+              <p>선택한 곡의 사운드 결·무드를 레퍼런스로 삼아 비슷한 감성과 분위기를 지닌 신곡을 생성합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag n">유료 기능</span>
+              <h3>Voice <span class="badge-pro">Pro</span></h3>
+              <p>곡 속 보컬의 목소리 톤을 저장·적용해 여러 곡에서도 동일한 가수가 부른 듯한 음색을 유지합니다.</p>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>리믹스 선택 팁</b> 가사와 멜로디는 좋은데 장르만 바꾸고 싶다면 <b>곡 커버</b>를, 프롬프트 문구를 조금씩
+            고쳐 실험하고 싶다면 <b>프롬프트 다시 사용</b>을 고르세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 05 리믹스 사용 방법 -->
+
+      <!-- [START] 06 편집 사용 방법 ①: 기본 편집 도구와 Studio 연계 안내 -->
+      <section class="slide" id="edit-basic">
+        <div class="in">
+          <p class="eb">STEP 04 / EDIT MENU (1/2)</p>
+          <h2>편집 사용 방법 ① · 구조와 속도 다듬기</h2>
+          <p class="lede">
+            더보기(···) → <b>편집</b> 메뉴 상단에서는 곡의 가사를 고치거나 길이를 늘리고, 구간과 템포를 정리합니다.
+          </p>
+          <div class="g g3 compact">
+            <div class="card">
+              <span class="tag">가사 보정</span>
+              <h3>가사 편집</h3>
+              <p>발음이 뭉개지거나 오타가 들어간 구간의 가사 텍스트를 수정해 곡 완성도를 바로잡습니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag">길이 확장</span>
+              <h3>연장</h3>
+              <p>곡이 짧거나 중간에 끝났을 때, 원하는 재생 시점부터 뒷부분을 자연스럽게 이어서 생성합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">구간 정리</span>
+              <h3>자르기</h3>
+              <p>곡 앞뒤의 불필요한 공백이나 어색한 끝부분을 타임라인에서 잘라내 원하는 길이로 맞춥니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag t">부분 삭제</span>
+              <h3>섹션 제거</h3>
+              <p>곡 중간에 불필요하게 길어진 간주나 어색한 마디만 선택해 삭제하고 앞뒤를 자연스럽게 잇습니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag g">사운드 변형</span>
+              <h3>거꾸로 재생 · 속도 조정</h3>
+              <p>템포(BPM)를 빠르게 또는 느리게 바꾸거나, 곡을 역재생해 몽환적·실험적인 사운드를 만듭니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag d">공동 작업 · 멀티트랙</span>
+              <h3>협업자 찾기 · Studio에서 열기 <span class="badge-new">신규</span></h3>
+              <p>다른 제작자와 협업하거나, 멀티트랙 작업 공간인 <b>Suno Studio</b>에서 열어 세밀하게 편곡합니다.</p>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>실전 편집 순서</b> 먼저 <b>연장</b>과 <b>자르기·섹션 제거</b>로 곡의 전체 길이를 맞춘 뒤, 필요할 때
+            속도나 가사를 다듬는 것이 깔끔합니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 06 편집 사용 방법 ① -->
+
+      <!-- [START] 07 편집 사용 방법 ②: Pro 전용 고급 편집 메뉴 8종 안내 -->
+      <section class="slide" id="edit-pro">
+        <div class="in">
+          <p class="eb">STEP 04 / EDIT MENU (2/2)</p>
+          <h2>편집 사용 방법 ② · Pro 고급 편집 기능</h2>
+          <p class="lede">
+            Pro 플랜에서는 페이드 처리부터 특정 구간 교체, 보컬 입히기, 트랙 분리, 리마스터까지 정밀 편집이 가능합니다.
+          </p>
+          <div class="g g3 compact">
+            <div class="card">
+              <span class="tag">볼륨 전환</span>
+              <h3>페이드 인 · 페이드 아웃 <span class="badge-pro">Pro</span></h3>
+              <p>
+                곡의 시작이 서서히 커지거나(Fade In) 끝부분이 자연스럽게 잦아들며(Fade Out) 마무리되도록 처리합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag">보컬 합성</span>
+              <h3>보컬 추가 <span class="badge-pro">Pro</span></h3>
+              <p>
+                미리 생성해 둔 연주곡(Instrumental) 트랙 위에 AI 보컬 멜로디와 가사를 새롭게 입혀 노래로 완성합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">부분 재생성</span>
+              <h3>섹션 교체 <span class="badge-pro">Pro</span></h3>
+              <p>
+                곡 전체를 다시 뽑지 않고, 어색하거나 아쉬운 특정 구간&lpar;예&rpar; 1절 후렴&rpar;만 지정해 새로
+                생성합니다.
+              </p>
+            </div>
+            <div class="card">
+              <span class="tag t">멀티트랙 추출</span>
+              <h3>Stems 받기 <span class="badge-pro">Pro</span></h3>
+              <p>보컬·드럼·베이스·멜로디 등 악기별 음원 파일을 분리 추출해 외부 믹싱이나 영상 효과에 활용합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag g">음질 업그레이드</span>
+              <h3>리마스터 <span class="badge-pro">Pro</span></h3>
+              <p>구버전으로 만들었거나 소리가 다소 탁한 음원을 최신 AI 오디오 엔진으로 선명하게 재가공합니다.</p>
+            </div>
+            <div class="card">
+              <span class="tag d">통합 편집 화면</span>
+              <h3>편집기에서 열기 <span class="badge-pro">Pro</span></h3>
+              <p>파형 기반의 전용 오디오 편집기(Editor)로 이동해 구간 교체·자르기·페이드 작업을 한 번에 진행합니다.</p>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>Pro 편집 팁</b> 마음에 드는 곡에 한 마디만 아쉽다면 <b>섹션 교체</b>를, 예전 모델 곡의 음질을 높이고
+            싶다면 <b>리마스터</b>를 먼저 써보세요.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 07 편집 사용 방법 ② -->
+
+      <!-- [START] 08 크레딧 받기 방법: 무료 일일 지급부터 초대·평가·충전까지 -->
+      <section class="slide" id="credits-guide">
+        <div class="in">
+          <p class="eb">STEP 05 / CREDITS GUIDE</p>
+          <h2>별도로 SUNO 크레딧(Credit) 받는 방법</h2>
+          <p class="lede">
+            1회 곡 생성(2곡)마다 10크레딧이 차감됩니다. 무료 지급부터 미션·추천 보상까지 크레딧을 확보하는 방법을
+            확인하세요.
+          </p>
+          <div class="g g2 compact workflow-grid">
+            <div class="card">
+              <span class="tag">매일 자동 지급</span>
+              <h3>데일리 무료 50 크레딧</h3>
+              <p>무료(Basic) 회원도 매일 <b>50크레딧(하루 약 10곡 분량)</b>이 자동 지급됩니다.</p>
+              <ul>
+                <li>24시간 안에 쓰지 않으면 다음 날로 <b>이월되지 않고 초기화</b>되니 매일 접속해 활용하세요.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag t">추천인 보상</span>
+              <h3>친구 초대(Referral)로 받기</h3>
+              <p>
+                내 초대 링크를 공유해 친구가 가입하고 조건(일정 곡 생성 등)을 달성하면 <b>양쪽 모두 보너스 크레딧</b>을
+                받습니다.
+              </p>
+              <ul>
+                <li>계정 메뉴의 초대(Invite) 링크와 현재 프로모션 지급량을 확인하세요.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag g">커뮤니티 미션</span>
+              <h3>곡 평가(Listen &amp; Rank) · 이벤트</h3>
+              <p>
+                다른 이용자가 만든 두 곡을 듣고 더 좋은 곡을 고르는 <b>Listen &amp; Rank</b> 참여로 소량의 추가 크레딧을
+                얻습니다.
+              </p>
+              <ul>
+                <li>Suno 공식 콘테스트·설문·신기능 테스트 이벤트 보상도 수시로 열립니다.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="tag n">대량 제작 · 상업 이용</span>
+              <h3>요금제 구독 · 추가 크레딧 충전(Top-up)</h3>
+              <p><b>Pro(월 2,500) / Premier(월 10,000)</b> 구독 시 대량 크레딧과 상업적 권리를 함께 얻습니다.</p>
+              <ul>
+                <li>유료 회원은 월 크레딧 소진 시 필요만큼 별도 크레딧을 추가 구매할 수 있습니다.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="note compact">
+            <b>크레딧 아끼는 법</b> 프롬프트를 5요소로 구체화해 실패율을 줄이고, 완성 후 아쉬운 부분만
+            <b>섹션 교체</b>나 <b>자르기</b>로 고치면 불필요한 재생성을 크게 줄일 수 있습니다.
+          </div>
+        </div>
+      </section>
+      <!-- [END] 08 크레딧 받기 방법 -->
+
+      <!-- [START] 09 마무리 체크리스트: 실전 순서 요약과 공식 링크 -->
+      <section class="slide">
+        <div class="in">
+          <p class="eb">SUMMARY / CHECKLIST</p>
+          <h2>SUNO 곡 제작 · 저장 최종 체크리스트</h2>
+          <p class="lede">프롬프트 작성부터 리믹스·편집, 다운로드까지 실전 순서를 마지막으로 점검하세요.</p>
+          <div class="two">
+            <div class="card">
+              <span class="tag g">작업 전후 확인</span>
+              <ul class="ck">
+                <li>장르·분위기·악기·BPM·보컬 5요소로 영문 프롬프트 작성</li>
+                <li>연주곡 전용 BGM은 반드시 Instrumental 스위치 켜기</li>
+                <li>리믹스(곡 커버·프롬프트 재사용)와 편집(연장·섹션 교체)으로 완성도 높이기</li>
+                <li>월 20개 다운로드 제한(Pro 기준)을 고려해 최종곡만 MP3/WAV 저장</li>
+                <li>무료 vs 유료 요금제의 상업적 이용 및 유튜브 수익 창출 조건 확인</li>
+              </ul>
+            </div>
+            <div class="card ln">
+              <span class="tag t">바로가기 및 참고</span>
+              <p>
+                요금제별 다운로드 갯수, <span class="badge-pro">Pro</span> 기능 범위, 크레딧 지급 정책은 서비스
+                업데이트에 따라 바뀔 수 있으니 공식 안내를 함께 확인하세요.
+              </p>
+              <div class="link-row">
+                <a href="https://suno.com/create" target="_blank" rel="noopener">Suno Create 열기</a>
+                <a href="https://help.suno.com/" target="_blank" rel="noopener">Suno 공식 도움말</a>
+                <a href="../index.html">AI 음원·유튜브 가이드</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 09 마무리 체크리스트 -->
+    </main>
+
+    <button class="ab p" aria-label="이전 슬라이드">←</button>
+    <button class="ab n" aria-label="다음 슬라이드">→</button>
+    <div class="ft">AI × MUSIC · SUNO GUIDE</div>
+    <div class="pg"></div>
+    <nav class="nav" aria-label="슬라이드 이동"></nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../../../../assets/js/slides.js"></script>
+    <script>
+      document.querySelectorAll("main.music-guide .code-prompt > code").forEach((code) => {
+        const panel = code.parentElement;
+        panel.classList.add("has-copy");
+        const title = document.createElement("span");
+        title.className = "code-prompt-title";
+        title.textContent = "Prompt";
+        panel.prepend(title);
+
+        const button = document.createElement("button");
+        button.className = "code-copy";
+        button.type = "button";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", "프롬프트 복사");
+        panel.append(button);
+        button.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(code.textContent.trim());
+            button.textContent = "Copied";
+            window.setTimeout(() => (button.textContent = "Copy"), 1400);
+          } catch {
+            button.textContent = "Failed";
+            window.setTimeout(() => (button.textContent = "Copy"), 1400);
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
