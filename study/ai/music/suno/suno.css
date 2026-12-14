@@ -143,11 +143,6 @@
       .prompt-guide-steps .prompt-steps {
         width: 100%;
       }
-      .prompt-request-card {
-        display: grid;
-        gap: 12px;
-        min-width: 0;
-      }
       .prompt-request-heading {
         display: flex;
         justify-content: space-between;
@@ -281,11 +276,6 @@
       .prompt-guide-steps .prompt-steps {
         width: 100%;
       }
-      .prompt-request-card {
-        display: grid;
-        gap: 12px;
-        min-width: 0;
-      }
       .prompt-request-heading {
         display: flex;
         justify-content: space-between;
@@ -394,6 +384,4 @@
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
 
 .prompt-request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.prompt-request-columns { align-items: start; }
-.prompt-request-examples { display: grid; min-width: 0; gap: 8px; }
 .prompt-request-columns .code-prompt > code { white-space: pre-wrap; overflow-wrap: anywhere; }
