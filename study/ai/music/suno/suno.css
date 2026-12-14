@@ -380,13 +380,13 @@
 .prompt-request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .prompt-request-columns .code-prompt > code { white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (forced-colors: none) {
-  .prompt-request-columns { scrollbar-width: thin; scrollbar-color: var(--ind) var(--ind-s); }
+  .prompt-request-columns { scrollbar-width: thin; scrollbar-color: #bfc0c7 transparent; }
   @supports selector(::-webkit-scrollbar) {
     .prompt-request-columns { scrollbar-width: auto; scrollbar-color: auto; }
-    .prompt-request-columns::-webkit-scrollbar { width: 12px; }
+    .prompt-request-columns::-webkit-scrollbar { width: 16px; background: transparent; }
     .prompt-request-columns::-webkit-scrollbar-button { display: none; }
-    .prompt-request-columns::-webkit-scrollbar-track { background: var(--ind-s); border-radius: 8px; }
-    .prompt-request-columns::-webkit-scrollbar-thumb { background: var(--ind); border: 3px solid var(--ind-s); border-radius: 8px; }
-    .prompt-request-columns::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+    .prompt-request-columns::-webkit-scrollbar-track { background: transparent; }
+    .prompt-request-columns::-webkit-scrollbar-thumb { background: #bfc0c7; background-clip: padding-box; border-left: 8px solid transparent; border-radius: 12px; }
+    .prompt-request-columns::-webkit-scrollbar-thumb:hover { background-color: #a8a9b2; }
   }
 }
