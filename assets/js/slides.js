@@ -70,7 +70,7 @@
     const p = [...parts(s)];
     const big = s.querySelector("h1");
     // Measure before transforms can temporarily extend the scrollable area.
-    const fittingAreas = [s, ...s.querySelectorAll(".workflow-grid")].filter(
+    const fittingAreas = [...s.querySelectorAll(":scope > .in, .workflow-grid")].filter(
       (area) => area.scrollHeight <= area.clientHeight,
     );
     fittingAreas.forEach((area) => area.classList.add("scroll-fits"));
