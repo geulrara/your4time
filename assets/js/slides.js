@@ -69,7 +69,13 @@
     if (reduce) return;
     const p = [...parts(s)];
     const big = s.querySelector("h1");
-    const tl = gsap.timeline();
+    // Measure before transforms can temporarily extend the scrollable area.
+    const fittingAreas = [s, ...s.querySelectorAll(".workflow-grid")].filter(
+      (area) => area.scrollHeight <= area.clientHeight,
+    );
+    fittingAreas.forEach((area) => area.classList.add("scroll-fits"));
+    const restoreOverflow = () => fittingAreas.forEach((area) => area.classList.remove("scroll-fits"));
+    const tl = gsap.timeline({ onComplete: restoreOverflow, onInterrupt: restoreOverflow });
     if (big) {
       // 제목 줄 애니메이션용 마스크를 한 번만 생성합니다.
       if (!big.dataset.split) {
