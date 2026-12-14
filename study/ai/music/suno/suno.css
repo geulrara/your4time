@@ -149,9 +149,6 @@
         align-items: center;
         gap: 14px;
       }
-      .prompt-request-heading h3 {
-        margin-top: 8px;
-      }
       .prompt-request-card > p {
         max-width: 78ch;
       }
@@ -281,9 +278,6 @@
         justify-content: space-between;
         align-items: center;
         gap: 14px;
-      }
-      .prompt-request-heading h3 {
-        margin-top: 8px;
       }
       .prompt-request-card > p {
         max-width: 78ch;
