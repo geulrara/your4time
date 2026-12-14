@@ -119,7 +119,19 @@
   });
 
   // 키보드, 휠, 터치 입력으로 슬라이드를 이동합니다.
+  function insideVerticalScroll(target) {
+    const active = slides[cur];
+    if (!(target instanceof Element) || !active.contains(target)) return false;
+    for (let element = target; element; element = element.parentElement) {
+      if (element.scrollHeight > element.clientHeight + 1 && /^(auto|scroll)$/.test(getComputedStyle(element).overflowY)) return true;
+      if (element === active) break;
+    }
+    return false;
+  }
+
   addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || (e.target instanceof Element && e.target.closest("button, a, input, select, textarea, [contenteditable]"))) return;
+    if (["PageUp", "PageDown", " ", "Home", "End"].includes(e.key) && insideVerticalScroll(e.target)) return;
     if (["ArrowRight", "PageDown", " "].includes(e.key)) {
       e.preventDefault();
       go(cur + 1);
@@ -135,17 +147,23 @@
   addEventListener(
     "wheel",
     (e) => {
-      if (innerWidth <= 980 || Math.abs(e.deltaY) < 30 || Date.now() - wl < 900) return;
+      if (innerWidth <= 980 || e.ctrlKey || Math.abs(e.deltaY) < 30 || Date.now() - wl < 900 || insideVerticalScroll(e.target)) return;
       wl = Date.now();
       go(cur + (e.deltaY > 0 ? 1 : -1));
     },
     { passive: true },
   );
-  let tx = 0;
-  addEventListener("touchstart", (e) => (tx = e.touches[0].clientX), { passive: true });
+  let touchStart;
+  addEventListener("touchstart", (e) => {
+    touchStart = e.touches.length === 1 ? e.touches[0] : null;
+  }, { passive: true });
   addEventListener("touchend", (e) => {
-    const d = e.changedTouches[0].clientX - tx;
-    if (Math.abs(d) > 60) go(cur + (d < 0 ? 1 : -1));
+    if (!touchStart) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - touchStart.clientX;
+    const dy = touch.clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
   });
   document.querySelector(".ab.p").onclick = () => go(cur - 1);
   document.querySelector(".ab.n").onclick = () => go(cur + 1);
