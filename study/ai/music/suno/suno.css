@@ -394,4 +394,6 @@
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
 
 .prompt-request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
+.prompt-request-columns { align-items: start; }
+.prompt-request-examples { display: grid; min-width: 0; gap: 8px; }
+.prompt-request-columns .code-prompt > code { white-space: pre-wrap; overflow-wrap: anywhere; }
