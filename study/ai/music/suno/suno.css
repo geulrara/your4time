@@ -393,3 +393,5 @@
 
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
 
+.prompt-request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
