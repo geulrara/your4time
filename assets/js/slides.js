@@ -3,6 +3,13 @@
 (() => {
   // 슬라이드와 화면 이동 컨트롤을 찾아 초기화합니다.
   const slides = [...document.querySelectorAll(".slide")];
+  slides.forEach((slide) => {
+    const content = slide.querySelector(":scope > .in");
+    const regions = content?.querySelectorAll(
+      ":scope > :is(.g, .two, .sched, .road, .ba, .phones, .chips), :scope > :not(.g) > .workflow-grid",
+    );
+    regions?.forEach((region) => region.classList.add("slide-scroll-body"));
+  });
   const nav = document.querySelector(".nav"),
     pg = document.querySelector(".pg"),
     bar = document.querySelector(".bar");
@@ -70,7 +77,7 @@
     const p = [...parts(s)];
     const big = s.querySelector("h1");
     // Measure before transforms can temporarily extend the scrollable area.
-    const fittingAreas = [...s.querySelectorAll(":scope > .in, .workflow-grid")].filter(
+    const fittingAreas = [...s.querySelectorAll(":scope > .in, .slide-scroll-body")].filter(
       (area) => area.scrollHeight <= area.clientHeight,
     );
     fittingAreas.forEach((area) => area.classList.add("scroll-fits"));
