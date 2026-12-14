@@ -105,15 +105,33 @@
       </section>
       <!-- [END] 02 Gemini에서 SUNO 연주곡 프롬프트 구성 -->
 
-      <!-- [START] 02 Gemini 요청문과 악기·음색 표현 -->
+      <!-- [START] 02 Gemini 요청문 -->
       <section class="slide" id="gemini-request-guide">
         <div class="in">
           <p class="eb">STEP 01 / GEMINI REQUEST</p>
-          <h2>Gemini 요청문과 악기·음색 표현 정리</h2>
+          <h2>연주곡 프롬프트 구체화하기</h2>
           <p class="lede">
-            핵심 요소를 확인한 뒤 요청문을 복사해 장면과 목적에 맞는 SUNO 연주곡 프롬프트를 만들고, 악기에는 음색과
-            연주법을 함께 적어 표현을 구체화합니다.
+            참고할 유튜브 영상이 있다면 영상 분석 요청문을, 영상 없이 장면이나 사용 목적을 설명하려면 아래 Gemini
+            요청문을 복사해 사용하세요.
           </p>
+          <div class="card prompt-request-card">
+            <div class="prompt-request-heading">
+              <div>
+                <span class="tag t">GEMINI × YOUTUBE</span>
+                <h3>영상 분석 요청문</h3>
+              </div>
+              <a class="btn s" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기 ↗</a>
+            </div>
+            <p>영상에서 확인되는 장르·분위기·악기·템포를 바탕으로, 연주곡 프롬프트를 제안해 달라고 요청합니다.</p>
+            <div class="code-prompt">
+              <code
+                >[유튜브 링크] 영상을 참고해 SUNO 연주곡 프롬프트 4가지를 제안해주세요. 각 안에 장르, 분위기와 사용
+                테마, 악기와 연주법, 템포(BPM), 음향 질감을 포함해주세요. 순수 연주곡으로 만들 수 있도록 instrumental
+                only, no vocals, no humming을 넣어주세요. 각 프롬프트는 SUNO Style of Music에 붙여 넣기 좋은 간결한
+                영문(code)으로 작성하고, 한국어로 의도를 설명해주세요.</code
+              >
+            </div>
+          </div>
           <div class="card ln compact workflow-prompt-card">
             <span class="tag d">GEMINI 요청문 · 복사해 사용</span>
             <div class="code-prompt">
@@ -126,16 +144,9 @@
               >
             </div>
           </div>
-          <div class="card instrument-description-card">
-            <span class="tag t">악기·음색 표현 예시</span>
-            <p>
-              악기명만 나열하기보다 <span class="prompt-key">Warm Felt Piano</span>,
-              <span class="prompt-key">Acoustic Fingerpicking Guitar</span>처럼 음색과 연주법을 함께 적습니다.
-            </p>
-          </div>
         </div>
       </section>
-      <!-- [END] 02 Gemini 요청문과 악기·음색 표현 -->
+      <!-- [END] 02 Gemini 요청문 -->
 
       <!-- [START] 03 템포와 BGM 공간감 가이드 -->
       <section class="slide" id="tempo-guide">
@@ -176,7 +187,9 @@
             <p>
               멜로디가 말소리와 경쟁하지 않도록 <span class="prompt-key">Minimalist</span>,
               <span class="prompt-key">Spacious</span>, <span class="prompt-key">Subtle background music</span> 같은
-              표현을 프롬프트에 추가해 보세요.
+              표현으로 편곡에 여백을 남겨 달라고 요청하세요. 악기는 <span class="prompt-key">Warm Felt Piano</span>(따뜻한
+              펠트 피아노 음색)나 <span class="prompt-key">Acoustic Fingerpicking Guitar</span>(손가락으로 뜯는 어쿠스틱
+              기타)처럼 음색이나 연주법을 함께 적으면 원하는 반주를 더 구체적으로 전달할 수 있습니다.
             </p>
           </div>
           <div class="note compact">
@@ -344,24 +357,6 @@
                   <li><b>SUNO</b> Style of Music에 입력</li>
                 </ol>
                 <p>참고 자료가 없으면 영상 대신 원하는 장면과 사용 목적을 설명해도 됩니다.</p>
-              </div>
-            </div>
-            <div class="card prompt-request-card">
-              <div class="prompt-request-heading">
-                <div>
-                  <span class="tag t">GEMINI × YOUTUBE</span>
-                  <h3>영상 분석 요청문</h3>
-                </div>
-                <a class="btn s" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini 열기 ↗</a>
-              </div>
-              <p>영상에서 확인되는 장르·분위기·악기·템포를 바탕으로, 연주곡 프롬프트를 제안해 달라고 요청합니다.</p>
-              <div class="code-prompt">
-                <code
-                  >[유튜브 링크] 영상을 참고해 SUNO 연주곡 프롬프트 4가지를 제안해주세요. 각 안에 장르, 분위기와 사용
-                  테마, 악기와 연주법, 템포(BPM), 음향 질감을 포함해주세요. 순수 연주곡으로 만들 수 있도록 instrumental
-                  only, no vocals, no humming을 넣어주세요. 각 프롬프트는 SUNO Style of Music에 붙여 넣기 좋은 간결한
-                  영문(code)으로 작성하고, 한국어로 의도를 설명해주세요.</code
-                >
               </div>
             </div>
           </div>

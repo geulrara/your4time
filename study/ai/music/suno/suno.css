@@ -393,15 +393,3 @@
 
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
 
-#gemini-request-guide .workflow-prompt-card {
-  margin-top: 0;
-}
-
-#gemini-request-guide .instrument-description-card {
-  margin-top: 16px;
-}
-
-#gemini-request-guide .instrument-description-card p {
-  max-width: 78ch;
-}
-
