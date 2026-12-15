@@ -1,381 +1,113 @@
-﻿.code-prompt {
-        background: #fff;
-        border: 1px solid #dad7f7;
-        border-radius: 10px;
-        padding: 10px 13px;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-        font-size: clamp(12px, 1vw, 13.5px);
-        line-height: 1.55;
-        color: var(--ink);
-        word-break: break-word;
-      }
-      .card .code-prompt {
-        background: var(--tint);
-      }
-      .code-prompt code {
-        font-family: inherit;
-        font-size: inherit;
-        line-height: inherit;
-        color: inherit;
-        background: none;
-        padding: 0;
-      }
-      .prompt-key {
-        display: inline;
-        max-width: 100%;
-        color: var(--ink);
-        font-family: inherit;
-        font-size: inherit;
-        font-weight: 650;
-        line-height: inherit;
-        overflow-wrap: anywhere;
-      }
-      .workflow-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-      }
-      .workflow-grid > .card,
-      .workflow-prompt-card {
-        min-width: 0;
-      }
-      .workflow-prompt-card {
-        margin-top: 16px;
-      }
-      .workflow-grid .ck {
-        display: grid;
-        gap: 10px;
-        padding: 0;
-      }
-      .workflow-grid .ck li {
-        display: block;
-        position: relative;
-        min-width: 0;
-        padding-left: 1.1em;
-        overflow-wrap: anywhere;
-      }
-      .workflow-grid .ck li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.62em;
-        width: 0.42em;
-        height: 0.42em;
-        border: 0;
-        border-radius: 50%;
-        background: var(--ind);
-      }
-      .workflow-grid .ck li b {
-        display: inline;
-        white-space: nowrap;
-        word-break: normal;
-      }
-      @media (max-width: 980px) {
-        .workflow-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) {
-        display: flex;
-        flex-flow: row nowrap;
-        align-items: stretch;
-        gap: 8px;
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li {
-        flex: 1 1 0;
-        min-width: 0;
-        padding: 6px 8px;
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li b {
-        min-width: 0;
-        font-size: clamp(11px, 0.88vw, 13px);
-        line-height: 1.4;
-        white-space: normal;
-      }
-      @media (max-width: 980px) {
-        #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) {
-          flex-wrap: wrap;
-        }
-        #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li {
-          flex: 1 1 112px;
-        }
-      }
-      #prompt-guide .prompt-settings-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
-      #prompt-guide .prompt-settings-steps li { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; }
-      #prompt-guide .prompt-settings-steps li::before {
-        content: counter(prompt-step, decimal-leading-zero);
-        display: grid;
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--ind-s);
-        color: var(--ind);
-        font-size: 10px;
-        font-weight: 800;
-      }
-      #prompt-guide .prompt-settings-steps li > b:first-child { flex: 0 0 58px; font-size: inherit; line-height: 1.55; }
-      #prompt-guide .prompt-settings-steps li > span {
-        min-width: 0;
-        font-size: clamp(13px, 1.05vw, 14.5px);
-        line-height: 1.55;
-        overflow-wrap: anywhere;
-      }
-      #prompt-guide .prompt-settings-steps li > span b {
-        color: var(--ink);
-      }
-      .prompt-guide-layout {
-        display: grid;
-        gap: 14px;
-      }
-      .prompt-guide-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-      }
-      .prompt-guide-cards > * {
-        min-width: 0;
-      }
-      .prompt-guide-steps {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .prompt-guide-steps .prompt-steps {
-        width: 100%;
-      }
-      .prompt-request-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-      }
-      .prompt-request-card > p {
-        max-width: 78ch;
-      }
-      .prompt-request-card .code-prompt {
-        width: 100%;
-        min-width: 0;
-      }
-      .prompt-request-card .code-prompt code {
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      .prompt-guide-note {
-        margin-top: 14px;
-      }
-      @media (max-width: 760px) {
-        .prompt-guide-cards {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .prompt-request-heading {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-      .prompt-key {
-        color: var(--ink);
-        font-weight: 650;
-      }
-      .workflow-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-      }
-      .workflow-grid > .card,
-      .workflow-prompt-card {
-        min-width: 0;
-      }
-      .workflow-prompt-card {
-        margin-top: 16px;
-      }
-      .workflow-grid .ck {
-        display: grid;
-        gap: 10px;
-        padding: 0;
-      }
-      .workflow-grid .ck li {
-        display: block;
-        position: relative;
-        min-width: 0;
-        padding-left: 1.1em;
-        overflow-wrap: anywhere;
-      }
-      .workflow-grid .ck li::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0.62em;
-        width: 0.42em;
-        height: 0.42em;
-        border: 0;
-        border-radius: 50%;
-        background: var(--ind);
-      }
-      .workflow-grid .ck li b {
-        display: inline;
-        white-space: nowrap;
-        word-break: normal;
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) {
-        display: flex;
-        flex-flow: row nowrap;
-        align-items: stretch;
-        gap: 8px;
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li {
-        flex: 1 1 0;
-        min-width: 0;
-        padding: 6px 8px;
-      }
-      #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li b {
-        min-width: 0;
-        font-size: clamp(11px, 0.88vw, 13px);
-        line-height: 1.4;
-        white-space: normal;
-      }
-      #prompt-guide .prompt-settings-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
-      #prompt-guide .prompt-settings-steps li { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; }
-      #prompt-guide .prompt-settings-steps li::before {
-        content: counter(prompt-step, decimal-leading-zero);
-        display: grid;
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        place-items: center;
-        border-radius: 50%;
-        background: var(--ind-s);
-        color: var(--ind);
-        font-size: 10px;
-        font-weight: 800;
-      }
-      #prompt-guide .prompt-settings-steps li > b:first-child { flex: 0 0 58px; font-size: inherit; line-height: 1.55; }
-      #prompt-guide .prompt-settings-steps li > span {
-        min-width: 0;
-        font-size: clamp(13px, 1.05vw, 14.5px);
-        line-height: 1.55;
-        overflow-wrap: anywhere;
-      }
-      .prompt-guide-layout {
-        display: grid;
-        gap: 14px;
-      }
-      .prompt-guide-cards {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        align-items: stretch;
-      }
-      .prompt-guide-cards > * {
-        min-width: 0;
-      }
-      .prompt-guide-steps {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-      .prompt-guide-steps .prompt-steps {
-        width: 100%;
-      }
-      .prompt-request-heading {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
-      }
-      .prompt-request-card > p {
-        max-width: 78ch;
-      }
-      .prompt-request-card .code-prompt {
-        width: 100%;
-        min-width: 0;
-      }
-      .prompt-request-card .code-prompt code {
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-      .prompt-guide-note {
-        margin-top: 14px;
-      }
-      @media (max-width: 980px) {
-        .workflow-grid,
-        .prompt-guide-cards {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) {
-          flex-wrap: wrap;
-        }
-        #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li {
-          flex: 1 1 112px;
-        }
-      }
-      @media (max-width: 760px) {
-        .prompt-request-heading {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-      #prompt-guide .prompt-formula-summary {
-        margin-top: 12px;
-        padding-top: 12px;
-        border-top: 1px solid var(--line);
-        color: var(--soft);
-        font-size: clamp(14px, 1.15vw, 16px);
-        line-height: 1.65;
-      }
-      #prompt-guide .prompt-formula-summary b {
-        color: var(--ind);
-      }
-      .note.compact > b ~ b { margin-right: 0; }
-      .note.compact > b:not(:first-child) { margin-right: 0; }      .tempo-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        align-items: stretch;
-      }
-      .tempo-card {
-        min-width: 0;
-        gap: 10px;
-      }
-      .tempo-value {
-        color: var(--ind);
-        font-size: clamp(24px, 2.6vw, 38px);
-        font-weight: 800;
-        letter-spacing: -0.04em;
-        line-height: 1.1;
-      }
-      .tempo-value span {
-        color: var(--soft);
-        font-size: 0.42em;
-        letter-spacing: 0;
-      }
-      .tempo-space-card {
-        display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        align-items: center;
-        gap: 18px;
-        margin-top: 16px;
-        padding: clamp(16px, 2vw, 24px);
-      }
-      .tempo-space-card h3 {
-        margin-top: 10px;
-      }
-      .tempo-space-card p {
-        min-width: 0;
-      }
-      #tempo-guide .note.compact {
-        margin-top: 14px;
-      }
-      @media (max-width: 980px) {
-        .tempo-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 700px) {
-        .tempo-grid {
-          grid-template-columns: minmax(0, 1fr);
-        }
-        .tempo-space-card {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-
-
+.prompt-key { display: inline; max-width: 100%; color: var(--ink); font-family: inherit; font-size: inherit; font-weight: 650; line-height: inherit; overflow-wrap: anywhere; }
+.workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.workflow-grid > .card, .workflow-prompt-card { min-width: 0; }
+.workflow-prompt-card { margin-top: 16px; }
+.workflow-grid .ck { display: grid; gap: 10px; padding: 0; }
+.workflow-grid .ck li { display: block; position: relative; min-width: 0; padding-left: 1.1em; overflow-wrap: anywhere; }
+.workflow-grid .ck li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.42em; height: 0.42em; border: 0; border-radius: 50%; background: var(--ind); }
+.workflow-grid .ck li b { display: inline; white-space: nowrap; word-break: normal; }
+@media (max-width: 980px) {
+  .workflow-grid { grid-template-columns: minmax(0, 1fr); }
+}
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) { display: flex; flex-flow: row nowrap; align-items: stretch; gap: 8px; }
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li b { min-width: 0; font-size: clamp(11px, 0.88vw, 13px); line-height: 1.4; white-space: normal; }
+@media (max-width: 980px) {
+  #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) { flex-wrap: wrap; }
+  #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li { flex: 1 1 112px; }
+}
+#prompt-guide .prompt-settings-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+#prompt-guide .prompt-settings-steps li { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; }
+#prompt-guide .prompt-settings-steps li::before { content: counter(prompt-step, decimal-leading-zero); display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; border-radius: 50%; background: var(--ind-s); color: var(--ind); font-size: 10px; font-weight: 800; }
+#prompt-guide .prompt-settings-steps li > b:first-child { flex: 0 0 58px; font-size: inherit; line-height: 1.55; }
+#prompt-guide .prompt-settings-steps li > span { min-width: 0; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; overflow-wrap: anywhere; }
+#prompt-guide .prompt-settings-steps li > span b { color: var(--ink); }
+.prompt-guide-layout { display: grid; gap: 14px; }
+.prompt-guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.prompt-guide-cards > * { min-width: 0; }
+.prompt-guide-steps { display: flex; flex-direction: column; gap: 12px; }
+.prompt-guide-steps .prompt-steps { width: 100%; }
+.prompt-request-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.prompt-request-card > p { max-width: 78ch; }
+.prompt-request-card .prompt { width: 100%; min-width: 0; }
+.prompt-request-card .prompt > code { white-space: normal; overflow-wrap: anywhere; }
+.prompt-guide-note { margin-top: 14px; }
+@media (max-width: 760px) {
+  .prompt-guide-cards { grid-template-columns: minmax(0, 1fr); }
+  .prompt-request-heading { align-items: flex-start; flex-direction: column; }
+}
+.prompt-key { color: var(--ink); font-weight: 650; }
+.workflow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.workflow-grid > .card, .workflow-prompt-card { min-width: 0; }
+.workflow-prompt-card { margin-top: 16px; }
+.workflow-grid .ck { display: grid; gap: 10px; padding: 0; }
+.workflow-grid .ck li { display: block; position: relative; min-width: 0; padding-left: 1.1em; overflow-wrap: anywhere; }
+.workflow-grid .ck li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.42em; height: 0.42em; border: 0; border-radius: 50%; background: var(--ind); }
+.workflow-grid .ck li b { display: inline; white-space: nowrap; word-break: normal; }
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) { display: flex; flex-flow: row nowrap; align-items: stretch; gap: 8px; }
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li { flex: 1 1 0; min-width: 0; padding: 6px 8px; }
+#prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li b { min-width: 0; font-size: clamp(11px, 0.88vw, 13px); line-height: 1.4; white-space: normal; }
+#prompt-guide .prompt-settings-steps { grid-template-columns: minmax(0, 1fr); gap: 8px; width: 100%; }
+#prompt-guide .prompt-settings-steps li { min-width: 0; display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; }
+#prompt-guide .prompt-settings-steps li::before { content: counter(prompt-step, decimal-leading-zero); display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; border-radius: 50%; background: var(--ind-s); color: var(--ind); font-size: 10px; font-weight: 800; }
+#prompt-guide .prompt-settings-steps li > b:first-child { flex: 0 0 58px; font-size: inherit; line-height: 1.55; }
+#prompt-guide .prompt-settings-steps li > span { min-width: 0; font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.55; overflow-wrap: anywhere; }
+.prompt-guide-layout { display: grid; gap: 14px; }
+.prompt-guide-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
+.prompt-guide-cards > * { min-width: 0; }
+.prompt-guide-steps { display: flex; flex-direction: column; gap: 12px; }
+.prompt-guide-steps .prompt-steps { width: 100%; }
+.prompt-request-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.prompt-request-card > p { max-width: 78ch; }
+.prompt-request-card .prompt { width: 100%; min-width: 0; }
+.prompt-request-card .prompt > code { white-space: normal; overflow-wrap: anywhere; }
+.prompt-guide-note { margin-top: 14px; }
+@media (max-width: 980px) {
+  .workflow-grid, .prompt-guide-cards { grid-template-columns: minmax(0, 1fr); }
+  #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) { flex-wrap: wrap; }
+  #prompt-guide .prompt > .prompt-steps:not(.prompt-settings-steps) li { flex: 1 1 112px; }
+}
+@media (max-width: 760px) {
+  .prompt-request-heading { align-items: flex-start; flex-direction: column; }
+}
+#prompt-guide .prompt-formula-summary { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.65; }
+#prompt-guide .prompt-formula-summary b { color: var(--ind); }
+.note.compact > b ~ b { margin-right: 0; }
+.note.compact > b:not(:first-child) { margin-right: 0; }
+.tempo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
+.tempo-card { min-width: 0; gap: 10px; }
+.tempo-value { color: var(--ind); font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
+.tempo-value span { color: var(--soft); font-size: 0.42em; letter-spacing: 0; }
+.tempo-space-card { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 18px; margin-top: 16px; padding: clamp(16px, 2vw, 24px); }
+.tempo-space-card h3 { margin-top: 10px; }
+.tempo-space-card p { min-width: 0; }
+#tempo-guide .note.compact { margin-top: 14px; }
+@media (max-width: 980px) {
+  .tempo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .tempo-grid { grid-template-columns: minmax(0, 1fr); }
+  .tempo-space-card { grid-template-columns: minmax(0, 1fr); }
+}
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
-
 .prompt-request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .prompt-request-columns .code-prompt > code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* 새 SUNO 슬라이드도 다른 음악 가이드와 같은 정보 위계로 표시합니다. */
+.music-guide .workflow-grid > .card { min-width: 0; }
+.music-guide .workflow-grid > .card h3 { color: var(--ink); }
+.music-guide .workflow-grid > .card p { color: var(--soft); }
+.music-guide .workflow-grid > .card b { color: var(--ink); }
+.music-guide .workflow-grid > .card code:not(.code-prompt code) { padding: 2px 6px; border-radius: 5px; background: var(--ind-s); color: var(--ind); font-size: 0.91em; font-weight: 650; }
+.music-guide .workflow-grid > .card .tag { margin-bottom: 2px; }
+.music-guide .code-prompt { width: 100%; min-width: 0; border: 1px solid #d9d6f5; border-radius: 12px; background: var(--tint); box-shadow: inset 3px 0 0 var(--ind); }
+.music-guide .card .code-prompt { padding: 16px 18px; }
+.music-guide .card .code-prompt.has-copy { padding-top: 42px; }
+.music-guide .code-prompt > code { display: block; width: 100%; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12px, 1vw, 13.5px); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.music-guide .code-prompt-title { top: 14px; left: 18px; }
+.music-guide .code-copy { top: 10px; right: 12px; }
+.music-guide .code-prompt a { color: var(--ind); text-decoration: underline; }
+@media (max-width: 700px) {
+  .music-guide .card .code-prompt { padding: 14px; }
+  .music-guide .card .code-prompt.has-copy { padding-top: 42px; }
+}
