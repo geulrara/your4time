@@ -5,10 +5,27 @@
   const slides = [...document.querySelectorAll(".slide")];
   slides.forEach((slide) => {
     const content = slide.querySelector(":scope > .in");
-    const regions = content?.querySelectorAll(
-      ":scope > :is(.g, .two, .sched, .road, .ba, .phones, .chips), :scope > :not(.g) > .workflow-grid",
-    );
-    regions?.forEach((region) => region.classList.add("slide-scroll-body"));
+    const header = content?.querySelector(":scope > .slide-header");
+    const note = content?.querySelector(":scope > .note.compact");
+    if (header && note) {
+      const body = [...content.children].filter((child) => child !== header && child !== note);
+      if (body.length) {
+        let region = body.find((child) => child.classList.contains("slide-scroll-body"));
+        if (!region) {
+          region = document.createElement("div");
+          region.className = "slide-scroll-body slide-body-content";
+          body[0].before(region);
+          body.forEach((child) => region.append(child));
+        } else {
+          region.classList.add("slide-body-content");
+          body.filter((child) => child !== region).forEach((child) => region.append(child));
+        }
+      }
+    }
+    const regions = content?.querySelectorAll(":scope > :is(.g, .two, .sched, .road, .ba, .phones, .chips), :scope > :not(.g) > .workflow-grid");
+    regions?.forEach((region) => {
+      if (!region.closest(".slide-scroll-body")) region.classList.add("slide-scroll-body");
+    });
   });
   const nav = document.querySelector(".nav"),
     pg = document.querySelector(".pg"),
@@ -50,7 +67,7 @@
 
   const parts = (s) =>
     s.querySelectorAll(
-      ".in > *:not(.g):not(.sched):not(.road):not(.ba):not(.phones):not(.two), .g > *, .sched > *, .road > *, .ba > *, .phones > *, .two > *",
+      ".in > *:not(.slide-header):not(.g):not(.sched):not(.road):not(.ba):not(.phones):not(.two), .in > .slide-header > *, .g > *, .sched > *, .road > *, .ba > *, .phones > *, .two > *",
     );
 
   // 현재 위치에 맞춰 진행 표시와 이동 버튼을 갱신합니다.
@@ -60,26 +77,32 @@
     document.querySelector(".ab.n").style.visibility = cur < slides.length - 1 ? "visible" : "hidden";
     pg.textContent = `${String(cur + 1).padStart(2, "0")}/${String(slides.length).padStart(2, "0")}`;
     document.querySelector(".ft").style.display = cur === 0 ? "none" : "";
-    gsap.to(bar, { scaleX: (cur + 1) / slides.length, duration: reduce ? 0 : 0.6, ease: "power3.out" });
+    if (typeof gsap !== "undefined") {
+      gsap.to(bar, { scaleX: (cur + 1) / slides.length, duration: reduce ? 0 : 0.6, ease: "power3.out" });
+    } else if (bar) {
+      bar.style.transform = `scaleX(${(cur + 1) / slides.length})`;
+    }
     try {
       localStorage.setItem(storageKey, String(cur));
     } catch {
       // 저장이 차단된 환경에서도 슬라이드 전환은 계속 작동합니다.
     }
-    const url = new URL(location.href);
-    url.hash = slides[cur].id || `slide-${cur + 1}`;
-    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    try {
+      const url = new URL(location.href);
+      url.hash = slides[cur].id || `slide-${cur + 1}`;
+      history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    } catch {
+      // file:// 등 히스토리 수정이 제한된 환경에서는 주소 갱신을 건너뜁니다.
+    }
   }
 
   // 새 슬라이드 제목과 콘텐츠의 진입 애니메이션을 실행합니다.
   function enter(s, dir) {
-    if (reduce) return;
+    if (reduce || typeof gsap === "undefined") return;
     const p = [...parts(s)];
     const big = s.querySelector("h1");
     // Measure before transforms can temporarily extend the scrollable area.
-    const fittingAreas = [...s.querySelectorAll(":scope > .in, .slide-scroll-body")].filter(
-      (area) => area.scrollHeight <= area.clientHeight,
-    );
+    const fittingAreas = [...s.querySelectorAll(":scope > .in, .slide-scroll-body")].filter((area) => area.scrollHeight <= area.clientHeight);
     fittingAreas.forEach((area) => area.classList.add("scroll-fits"));
     const restoreOverflow = () => fittingAreas.forEach((area) => area.classList.remove("scroll-fits"));
     const tl = gsap.timeline({ onComplete: restoreOverflow, onInterrupt: restoreOverflow });
@@ -92,13 +115,13 @@
           .map((l) => `<span class="h1-line-mask"><span class="ln1">${l}</span></span>`)
           .join("");
       }
-      tl.from(s.querySelector(".eb"), { opacity: 0, y: 12, duration: 0.5 })
-        .from(big.querySelectorAll(".ln1"), { yPercent: 110, duration: 0.9, stagger: 0.12, ease: "expo.out" }, "-=.2")
-        .from(
-          p.filter((e) => e !== s.querySelector(".eb") && e !== big),
-          { opacity: 0, y: 18, duration: 0.6, stagger: 0.1, ease: "power3.out" },
-          "-=.4",
-        );
+      const eb = s.querySelector(".eb");
+      if (eb) tl.from(eb, { opacity: 0, y: 12, duration: 0.5 });
+      tl.from(big.querySelectorAll(".ln1"), { yPercent: 110, duration: 0.9, stagger: 0.12, ease: "expo.out" }, eb ? "-=.2" : 0).from(
+        p.filter((e) => e !== eb && e !== big),
+        { opacity: 0, y: 18, duration: 0.6, stagger: 0.1, ease: "power3.out" },
+        "-=.4",
+      );
     } else {
       tl.from(p, { opacity: 0, x: 28 * dir, duration: 0.55, stagger: 0.06, ease: "power3.out" });
     }
@@ -113,14 +136,18 @@
       inn = slides[n];
     const done = () => {
       out.classList.remove("on");
-      gsap.set(out, { clearProps: "all" });
+      if (typeof gsap !== "undefined") gsap.set(out, { clearProps: "all" });
       inn.classList.add("on");
       cur = n;
       ui();
       enter(inn, dir);
-      gsap.delayedCall(reduce ? 0 : 0.5, () => (busy = false));
+      if (typeof gsap !== "undefined") {
+        gsap.delayedCall(reduce ? 0 : 0.5, () => (busy = false));
+      } else {
+        busy = false;
+      }
     };
-    reduce ? done() : gsap.to(out, { opacity: 0, x: -30 * dir, duration: 0.3, ease: "power2.in", onComplete: done });
+    reduce || typeof gsap === "undefined" ? done() : gsap.to(out, { opacity: 0, x: -30 * dir, duration: 0.3, ease: "power2.in", onComplete: done });
   }
 
   // 첫 페이지의 모임 바로가기 버튼을 목적 슬라이드와 연결합니다.
@@ -167,9 +194,13 @@
     { passive: true },
   );
   let touchStart;
-  addEventListener("touchstart", (e) => {
-    touchStart = e.touches.length === 1 ? e.touches[0] : null;
-  }, { passive: true });
+  addEventListener(
+    "touchstart",
+    (e) => {
+      touchStart = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
   addEventListener("touchend", (e) => {
     if (!touchStart) return;
     const touch = e.changedTouches[0];

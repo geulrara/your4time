@@ -74,19 +74,26 @@
 #prompt-guide .prompt-formula-summary b { color: var(--ind); }
 .note.compact > b ~ b { margin-right: 0; }
 .note.compact > b:not(:first-child) { margin-right: 0; }
-.tempo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
-.tempo-card { min-width: 0; gap: 10px; }
+.tempo-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 0; padding: 0; overflow: hidden; }
+.tempo-card { display: flex; min-width: 0; flex-direction: column; gap: 10px; padding: clamp(14px, 1.8vw, 22px); }
+.tempo-card + .tempo-card { border-left: 1px solid var(--line); }
+.tempo-card h3 { color: var(--ink); font-size: clamp(14px, 1.1vw, 16px); line-height: 1.4; }
+.tempo-card p { color: var(--soft); font-size: clamp(12px, 0.95vw, 14px); line-height: 1.6; }
 .tempo-value { color: var(--ind); font-size: clamp(24px, 2.6vw, 38px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; }
 .tempo-value span { color: var(--soft); font-size: 0.42em; letter-spacing: 0; }
-.tempo-space-card { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 18px; margin-top: 16px; padding: clamp(16px, 2vw, 24px); }
+.tempo-space-card {display: grid;grid-template-columns: minmax(0, 0.4fr) minmax(0, 1.2fr);align-items: center;gap: 18px;margin-top: 16px;padding: clamp(16px, 2vw, 24px);}
 .tempo-space-card h3 { margin-top: 10px; }
 .tempo-space-card p { min-width: 0; }
 #tempo-guide .note.compact { margin-top: 14px; }
 @media (max-width: 980px) {
   .tempo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tempo-card:nth-child(3) { border-left: 0; }
+  .tempo-card:nth-child(n + 3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 700px) {
   .tempo-grid { grid-template-columns: minmax(0, 1fr); }
+  .tempo-card + .tempo-card, .tempo-card:nth-child(3) { border-left: 0; }
+  .tempo-card + .tempo-card { border-top: 1px solid var(--line); }
   .tempo-space-card { grid-template-columns: minmax(0, 1fr); }
 }
 .workflow-grid .ck .list-example { display: block; margin-top: 3px; }
@@ -98,16 +105,104 @@
 .music-guide .workflow-grid > .card h3 { color: var(--ink); }
 .music-guide .workflow-grid > .card p { color: var(--soft); }
 .music-guide .workflow-grid > .card b { color: var(--ink); }
+
+/* 요청문 카드 제목은 태그와 제목 문구를 세로로 쌓아 표시합니다. */
+.prompt-request-card .card-heading h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.prompt-request-card .card-heading h3 > .tag { align-self: flex-start; margin: 0; }
+
+/* 본문 문장 안의 인라인 코드 표현을 SUNO 가이드 전체에서 같은 스타일로 표시합니다. */
+.music-guide p code:not(.code-prompt code) { display: inline; padding: 2px 6px; border: 0; border-radius: 5px; background: var(--ind-s); box-shadow: none; color: var(--ind); font-family: inherit; font-size: 0.91em; font-weight: 650; letter-spacing: normal; line-height: inherit; white-space: normal; }
+
+/* 템포 카드 전용 헤딩/레이아웃 (이전 독립 요소 배치 버전 유지 및 공통 UI 분리) */
+.tempo-card-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.tempo-card-heading > .tag {
+  margin-bottom: 2px;
+}
+.tempo-card-heading .tempo-value {
+  margin: 4px 0;
+}
+
+/* 가입/요금제 카드 전용 헤딩/레이아웃 (h3 내부에 태그가 포함된 상태에서 세로 정렬 버전 정의) */
+.signup-card-heading h3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.signup-card-heading h3 > .tag {
+  align-self: flex-start;
+  margin: 0;
+}
 .music-guide .workflow-grid > .card code:not(.code-prompt code) { padding: 2px 6px; border-radius: 5px; background: var(--ind-s); color: var(--ind); font-size: 0.91em; font-weight: 650; }
-.music-guide .workflow-grid > .card .tag { margin-bottom: 2px; }
-.music-guide .code-prompt { width: 100%; min-width: 0; border: 1px solid #d9d6f5; border-radius: 12px; background: var(--tint); box-shadow: inset 3px 0 0 var(--ind); }
+.music-guide .slide:not(#prompt-examples, .suno-prompt-writing) .workflow-grid > .card .tag { margin-bottom: 2px; }
+.music-guide .badge-pro { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; margin: 0; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--ind-s); color: var(--ind); font-family: inherit; font-size: 12px; font-weight: 750; line-height: 1.4; vertical-align: middle; }
+.music-guide .heading-pro-title { display: inline-flex; align-items: center; gap: 8px; }
+.music-guide .heading-new-title { display: inline-flex; align-items: center; gap: 8px; }
+.music-guide .badge-new { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; margin: 0; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--teal-s); color: var(--teal); font-family: inherit; font-size: 10px; font-weight: 750; line-height: 1.4; vertical-align: middle; }
+.music-guide .slide-body-content > .g.g3.compact .card-heading h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.music-guide .slide-body-content > .g.g3.compact .card-heading h3:has(> .badge-pro) { flex-direction: column; align-items: flex-start; gap: 8px; }
+.music-guide .slide-body-content > .g.g3.compact .card-heading h3 > .tag { align-self: flex-start; margin: 0; }
+.music-guide .code-prompt {width: 100%;min-width: 0;border: 1px solid #d9d6f5;border-radius: 12px;background: var(--tint);}
 .music-guide .card .code-prompt { padding: 16px 18px; }
 .music-guide .card .code-prompt.has-copy { padding-top: 42px; }
-.music-guide .code-prompt > code { display: block; width: 100%; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12px, 1vw, 13.5px); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 981px) {
+  #playlist-planning-prompt .slide-scroll-body { overflow: visible; max-height: none; }
+}
+.music-guide .code-prompt > pre { display: block; width: 100%; margin: 0; }
+.music-guide .code-prompt > code, .music-guide .code-prompt > pre > code { display: block; width: 100%; color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(12px, 1vw, 13.5px); line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 .music-guide .code-prompt-title { top: 14px; left: 18px; }
 .music-guide .code-copy { top: 10px; right: 12px; }
 .music-guide .code-prompt a { color: var(--ind); text-decoration: underline; }
+@media (min-width: 981px) {
+  .suno-prompt-writing .slide-scroll-body { overflow: visible; max-height: none; }
+}
+.suno-prompt-writing .card { padding: clamp(14px, 1.5vw, 20px); gap: 8px; }
+.suno-prompt-writing .card h4 { margin-top: 2px; color: var(--soft); font-size: clamp(12.5px, 1vw, 14px); }
+.suno-prompt-writing .card .code-prompt { padding: 12px 14px; }
+.suno-prompt-writing .card .code-prompt.has-copy { padding-top: 36px; }
+.suno-prompt-writing .code-prompt-title { top: 10px; left: 14px; }
+.suno-prompt-writing .code-copy { top: 7px; right: 10px; }
+.suno-prompt-writing .code-prompt > :is(pre, code) { max-height: clamp(88px, 14vh, 140px); overflow-y: auto; overscroll-behavior-y: contain; }
+#prompt-examples .card { padding: clamp(14px, 1.5vw, 20px); gap: 10px; }
+#prompt-examples .card .code-prompt { margin-top: auto; padding: 12px 14px; }
+#prompt-examples .card .code-prompt.has-copy { padding-top: 36px; }
+#prompt-examples .code-prompt-title { top: 10px; left: 14px; }
+#prompt-examples .code-copy { top: 7px; right: 10px; }
+#prompt-examples .code-prompt > :is(pre, code) { max-height: min(6.8em, 11vh); overflow-y: auto; overscroll-behavior-y: contain; }
 @media (max-width: 700px) {
   .music-guide .card .code-prompt { padding: 14px; }
   .music-guide .card .code-prompt.has-copy { padding-top: 42px; }
+}
+.music-guide .note.compact { margin-top: 16px; background: var(--ind-s); color: var(--ink); }
+.music-guide .note.compact b:first-child { color: var(--ind); }
+.music-guide .card .link-row { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: auto; padding-top: 8px; }
+.music-guide .card .link-row a { color: var(--ind); font-size: 16px; font-weight: 700; text-decoration: none; }
+.music-guide .card .link-row a:hover, .music-guide .card .link-row a:focus-visible { text-decoration: underline; }
+
+/* 템포 3단 그리드 레이아웃 */
+.tempo-space-grid {
+  margin-top: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.tempo-space-grid > .card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (max-width: 980px) {
+  .tempo-space-grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  #prompt-examples .code-prompt > :is(pre, code),
+  .suno-prompt-writing .code-prompt > :is(pre, code) {
+    max-height: none;
+    overflow-y: visible;
+  }
 }

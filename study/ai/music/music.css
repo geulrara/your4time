@@ -1,123 +1,29 @@
 /* 음악 가이드 공통 스타일 | orientation.css의 정보 위계와 간격 체계 참고 */
 
 /* 카드 안의 제목과 핵심 문장을 또렷하게 구분 */
-.music-guide .card h3 {
-  line-height: 1.4;
-}
-
-.music-guide .card p,
-.music-guide .card li {
-  line-height: 1.65;
-}
-
-.music-guide .card .tag {
-  align-self: flex-start;
-  line-height: 1.45;
-}
+.music-guide .card h3 { line-height: 1.4; }
+.music-guide .card p, .music-guide .card li { line-height: 1.65; }
+.music-guide .card .tag { align-self: flex-start; line-height: 1.45; }
 
 /* 설명과 카드 묶음 사이에 충분한 호흡 부여 */
-.music-guide .lede {
-  line-height: 1.7;
-}
-
-.music-guide .g,
-.music-guide .two {
-  gap: clamp(14px, 2vw, 22px);
-}
-
-.music-guide .card {
-  gap: 14px;
-}
+.music-guide .lede { line-height: 1.7; }
+.music-guide .g, .music-guide .two { gap: clamp(14px, 2vw, 22px); }
+.music-guide .card { gap: 14px; }
 
 /* SUNO 입력 공식도 일반 카드와 같은 표면 스타일로 통일 */
-.music-guide .prompt {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: clamp(14px, 1.5vw, 22px);
-  box-shadow: var(--sh);
-  gap: 12px;
-}
-
-.music-guide .prompt > .tag.d {
-  background: var(--ind-s);
-  color: var(--ind);
-}
-
-.music-guide .prompt-steps {
-  display: grid;
-  gap: 8px;
-  padding: 0;
-  list-style: none;
-  counter-reset: prompt-step;
-}
-
-.music-guide .prompt-steps li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 34px;
-  padding: 6px 10px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: #fff;
-  line-height: 1.45;
-  counter-increment: prompt-step;
-}
-
-.music-guide .prompt-steps li::before {
-  content: counter(prompt-step, decimal-leading-zero);
-  display: grid;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ind-s);
-  color: var(--ind);
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.music-guide .card .kv {
-  align-items: baseline;
-  gap: 14px;
-  line-height: 1.6;
-}
-
-.music-guide .card .kv > b {
-  flex: 0 0 48px;
-}
-
-.music-guide .prompt-analysis {
-  display: grid;
-  gap: 0;
-}
-
-.music-guide .prompt-analysis p {
-  padding: 9px 0;
-  border-top: 1px solid var(--line);
-  line-height: 1.55;
-}
-
-.music-guide .prompt-analysis p:first-child {
-  border-top: 0;
-}
-
-.music-guide .prompt-analysis p > b:first-child {
-  display: inline-block;
-  min-width: 58px;
-  color: var(--ind);
-}
-
-.music-guide .prompt-flow-arrow {
-  align-self: center;
-  color: var(--ind);
-  font-size: 22px;
-  font-weight: 800;
-  line-height: 1;
-}
-
+.music-guide .prompt-guide-cards > .prompt { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: clamp(14px, 1.5vw, 22px); box-shadow: var(--sh); gap: 12px; }
+.music-guide .prompt-guide-cards > .prompt::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--ind); }
+.music-guide .prompt-guide-cards > .prompt > .tag.d { background: var(--ind-s); color: var(--ind); }
+.music-guide .prompt-steps { display: grid; gap: 8px; padding: 0; list-style: none; counter-reset: prompt-step; }
+.music-guide .prompt-steps li { display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; line-height: 1.45; counter-increment: prompt-step; }
+.music-guide .prompt-steps li::before { content: counter(prompt-step, decimal-leading-zero); display: grid; width: 22px; height: 22px; flex: 0 0 22px; place-items: center; border-radius: 50%; background: var(--ind-s); color: var(--ind); font-size: 11px; font-weight: 800; }
+.music-guide .card .kv { align-items: baseline; gap: 14px; line-height: 1.6; }
+.music-guide .card .kv > b { flex: 0 0 48px; }
+.music-guide .prompt-analysis { display: grid; gap: 0; }
+.music-guide .prompt-analysis p { padding: 9px 0; border-top: 1px solid var(--line); line-height: 1.55; }
+.music-guide .prompt-analysis p:first-child { border-top: 0; }
+.music-guide .prompt-analysis p > b:first-child { display: inline-block; min-width: 58px; color: var(--ind); }
+.music-guide .prompt-flow-arrow { align-self: center; color: var(--ind); font-size: 22px; font-weight: 800; line-height: 1; }
 .music-guide .code-copy {
   position: absolute;
   top: 8px;
@@ -135,49 +41,15 @@
   opacity: 0;
   transition: opacity 0.15s ease;
 }
-
-.music-guide code:hover + .code-copy,
-.music-guide .code-prompt.has-copy:hover > .code-copy,
-.music-guide .code-copy:focus-visible {
-  opacity: 1;
-}
-
-.music-guide .code-prompt.has-copy {
-  position: relative;
-  padding-top: 38px;
-}
-
-.music-guide .code-prompt-title {
-  position: absolute;
-  top: 11px;
-  left: 13px;
-  color: var(--ind);
-  font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
+.music-guide code:hover + .code-copy, .music-guide .code-prompt.has-copy:hover > .code-copy, .music-guide .code-copy:focus-visible { opacity: 1; }
+.music-guide .code-prompt.has-copy { position: relative; padding-top: 38px; }
+.music-guide .code-prompt-title { position: absolute; top: 11px; left: 13px; color: var(--ind); font-family: Pretendard, -apple-system, "Malgun Gothic", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; }
 @media (hover: none) {
-  .music-guide .code-copy {
-    opacity: 1;
-  }
+  .music-guide .code-copy { opacity: 1; }
 }
-
-.music-guide .note {
-  line-height: 1.65;
-}
-
+.music-guide .note { line-height: 1.65; }
 @media (max-width: 700px) {
-  .music-guide .card {
-    gap: 12px;
-  }
-
-  .music-guide .card .kv {
-    gap: 9px;
-  }
-
-  .music-guide .prompt-analysis p > b:first-child {
-    min-width: 54px;
-  }
+  .music-guide .card { gap: 12px; }
+  .music-guide .card .kv { gap: 9px; }
+  .music-guide .prompt-analysis p > b:first-child { min-width: 54px; }
 }
