@@ -1205,3 +1205,25 @@ body {
   overflow-y: auto;
   text-align: left;
 }
+
+.guide-find-password-button {
+  display: block;
+  margin: -8px 0 16px auto;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide-find-password-button:hover {
+  color: var(--ind);
+}
+
+.guide-find-password-button[hidden] {
+  display: none !important;
+}
