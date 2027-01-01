@@ -583,6 +583,22 @@
         };
 
         const cardTitle = (card) => card.querySelector("h2 a").textContent.trim();
+        // 모임 안내 코드는 일반회원에게도 오픈합니다.
+        const OPEN_TITLE = "소중한네시간 모임 소개와 안내";
+        const revealCardCode = (card, code) => {
+          const codeEl = card.querySelector(".guide-code-value");
+          codeEl.textContent = code;
+          codeEl.setAttribute("aria-label", "접속 코드");
+          codeEl.classList.add("is-revealed");
+        };
+        const maskCardCodes = () => {
+          cards.forEach((card) => {
+            const codeEl = card.querySelector(".guide-code-value");
+            codeEl.textContent = "********";
+            codeEl.setAttribute("aria-label", "접속 코드 숨김");
+            codeEl.classList.remove("is-revealed");
+          });
+        };
 
         // 카드 버튼: 비회원은 숨김, 일반회원은 코드 요청,
         // 권한 있는 정회원과 관리자는 코드 복사를 보여줍니다.
@@ -595,7 +611,7 @@
               return;
             }
             button.hidden = false;
-            if (isAdmin || (member && member.permissions.includes(title))) {
+            if (isAdmin || title === OPEN_TITLE || (member && member.permissions.includes(title))) {
               button.textContent = "코드 복사";
               button.dataset.mode = "copy";
               button.disabled = false;
@@ -660,7 +676,9 @@
           if (token) localStorage.setItem("guideToken", token);
           else localStorage.removeItem("guideToken");
           document.querySelector("#guide-mypage").hidden = true;
+          if (!token) maskCardCodes();
           renderAuthArea();
+          if (token) revealOpenCode();
         };
 
         const refreshMe = async () => {
@@ -996,6 +1014,16 @@
           return data;
         };
 
+        // 로그인한 회원에게는 모임 안내 실제 코드를 바로 보여줍니다.
+        const revealOpenCode = async () => {
+          try {
+            if (!myCodes.has(OPEN_TITLE)) await loadMyCodes();
+            const code = myCodes.get(OPEN_TITLE);
+            const card = cards.find((item) => cardTitle(item) === OPEN_TITLE);
+            if (code && card) revealCardCode(card, code);
+          } catch { /* 코드 표시는 다음 시도에서 다시 합니다. */ }
+        };
+
 
         // 나의 페이지: 이름 클릭 시 툴팁으로 열립니다.
         const mypage = document.querySelector("#guide-mypage");
@@ -1035,7 +1063,9 @@
                 try {
                   if (!myCodes.has(title)) await loadMyCodes();
                   const code = myCodes.get(title);
-                  showToast(code && await copyText(code) ? "코드를 복사했어요." : "코드 복사에 실패했어요.");
+                  const card = cards.find((item) => cardTitle(item) === title);
+                  if (code && card) revealCardCode(card, code);
+                  showToast(code && await copyText(code) ? "코드를 복사했어요." : "복사에 실패했어요. 코드를 드래그해 복사해 주세요.");
                 } catch (error) {
                   showToast(error.message);
                 } finally {
@@ -1311,7 +1341,8 @@
                 await refreshMe();
                 return;
               }
-              showToast(await copyText(code) ? "코드를 복사했어요." : "코드 복사에 실패했어요.");
+              revealCardCode(card, code);
+              showToast(await copyText(code) ? "코드를 복사했어요." : "복사에 실패했어요. 코드를 드래그해 복사해 주세요.");
             } catch (error) {
               showToast(error.message);
               if (error.status === 401) setSession("", null, false);

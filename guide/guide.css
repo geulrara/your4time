@@ -1261,3 +1261,8 @@ body {
   color: #dc2626;
   font-weight: 600;
 }
+
+.guide-code-value.is-revealed {
+  user-select: text;
+  cursor: text;
+}
