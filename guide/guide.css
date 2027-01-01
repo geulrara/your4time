@@ -1046,3 +1046,155 @@ body {
   border-color: #dc2626;
   box-shadow: 0 0 0 3px #fee2e2;
 }
+
+/* 나의 페이지 툴팁 */
+.guide-top-actions {
+  position: relative;
+}
+
+.guide-auth-name-button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.guide-auth-name-button:hover {
+  color: var(--ind);
+}
+
+.guide-mypage {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 60;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(78vh, 820px);
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(21, 22, 43, 0.18);
+  text-align: left;
+}
+
+.guide-mypage::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 120px;
+  width: 16px;
+  height: 16px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.guide-mypage[hidden] {
+  display: none !important;
+}
+
+.guide-mypage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guide-mypage-head h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.guide-mypage-section {
+  margin: 28px 0 14px;
+  font-size: 15px;
+}
+
+.guide-mypage-guides {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-mypage-guides li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--tint);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.guide-mypage-guides .guide-mypage-empty {
+  color: var(--soft);
+  font-weight: 600;
+}
+
+.guide-mypage-submit {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ind);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.guide-mypage-submit:hover {
+  background: #4338ca;
+}
+
+.guide-mypage-submit:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.guide-mypage-withdraw {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  color: #dc2626;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guide-mypage-withdraw:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+  .guide-mypage {
+    right: auto;
+    left: 0;
+  }
+
+  .guide-mypage::before {
+    right: auto;
+    left: 48px;
+  }
+}

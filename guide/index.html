@@ -39,6 +39,38 @@
         </a>
         <div class="guide-top-actions">
           <div class="guide-auth-area" id="guide-auth-area"></div>
+          <div class="guide-mypage" id="guide-mypage" hidden>
+            <div class="guide-mypage-head">
+              <h2>나의 페이지</h2>
+              <span class="guide-member-status" id="guide-mypage-status"></span>
+            </div>
+            <h3 class="guide-mypage-section">수락 받은 가이드</h3>
+            <ul class="guide-mypage-guides" id="guide-mypage-guides"></ul>
+            <h3 class="guide-mypage-section">회원 정보 변경</h3>
+            <form id="guide-mypage-form" novalidate>
+              <label class="guide-gate-label" for="guide-mypage-name">이름</label>
+              <input class="guide-auth-input" id="guide-mypage-name" type="text" autocomplete="name" maxlength="40" />
+              <p class="guide-field-error" id="guide-mypage-name-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-phone">연락처</label>
+              <input class="guide-auth-input" id="guide-mypage-phone" type="tel" autocomplete="tel" maxlength="20" />
+              <p class="guide-field-error" id="guide-mypage-phone-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-email">이메일</label>
+              <input class="guide-auth-input" id="guide-mypage-email" type="email" autocomplete="email" maxlength="120" />
+              <p class="guide-field-error" id="guide-mypage-email-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-password">현재 비밀번호</label>
+              <input class="guide-auth-input" id="guide-mypage-password" type="password" placeholder="정보 변경 시 입력해 주세요" autocomplete="current-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-password-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-new-password">새 비밀번호 (선택)</label>
+              <input class="guide-auth-input" id="guide-mypage-new-password" type="password" placeholder="바꿀 때만 입력해 주세요" autocomplete="new-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-new-password-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-new-password-confirm">새 비밀번호 확인</label>
+              <input class="guide-auth-input" id="guide-mypage-new-password-confirm" type="password" placeholder="새 비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-new-password-confirm-error" role="alert" hidden></p>
+              <p class="guide-gate-error" id="guide-mypage-error" role="alert" hidden></p>
+              <button class="guide-mypage-submit" id="guide-mypage-submit" type="submit">정보 변경하기</button>
+            </form>
+            <button class="guide-mypage-withdraw" id="guide-mypage-withdraw" type="button">탈퇴하기</button>
+          </div>
           <a class="guide-home-link" href="../">홈으로 가기 <span aria-hidden="true">→</span></a>
         </div>
       </header>
@@ -435,12 +467,14 @@
               makeButton("로그아웃", "guide-auth-button", logout),
             );
           } else if (member) {
-            const label = document.createElement("span");
-            label.className = "guide-auth-name";
-            label.textContent = `${member.name}님 · ${STATUS_LABELS[member.status] || member.status}`;
+            const nameButton = makeButton(
+              `${member.name}님 · ${STATUS_LABELS[member.status] || member.status}`,
+              "guide-auth-name guide-auth-name-button",
+              toggleMypage,
+            );
+            nameButton.setAttribute("aria-haspopup", "true");
             authArea.append(
-              label,
-              makeButton("회원탈퇴", "guide-auth-button guide-auth-button-danger", withdraw),
+              nameButton,
               makeButton("로그아웃", "guide-auth-button", logout),
             );
           } else {
@@ -460,6 +494,7 @@
           myCodes = new Map();
           if (token) localStorage.setItem("guideToken", token);
           else localStorage.removeItem("guideToken");
+          document.querySelector("#guide-mypage").hidden = true;
           renderAuthArea();
         };
 
@@ -716,6 +751,149 @@
           myCodes = new Map((data.codes || []).map((item) => [item.title, item.code]));
           return data;
         };
+
+
+        // 나의 페이지: 이름 클릭 시 툴팁으로 열립니다.
+        const mypage = document.querySelector("#guide-mypage");
+        const mypageFieldError = (id, message) => {
+          const input = document.querySelector(`#${id}`);
+          const error = document.querySelector(`#${id}-error`);
+          error.textContent = message || "";
+          error.hidden = !message;
+          input.classList.toggle("is-invalid", Boolean(message));
+          return !message;
+        };
+        const renderMypage = () => {
+          if (!member) return;
+          const status = document.querySelector("#guide-mypage-status");
+          status.textContent = STATUS_LABELS[member.status] || member.status;
+          status.className = `guide-member-status guide-member-status-${member.status}`;
+          const guides = document.querySelector("#guide-mypage-guides");
+          guides.replaceChildren();
+          if (!member.permissions.length) {
+            const empty = document.createElement("li");
+            empty.className = "guide-mypage-empty";
+            empty.textContent = member.status === "pending"
+              ? "수락 대기 중이에요. 관리자가 수락하면 여기에 모여요."
+              : "아직 수락 받은 가이드가 없어요. 카드에서 코드 요청을 해 주세요.";
+            guides.append(empty);
+          } else {
+            member.permissions.forEach((title) => {
+              const row = document.createElement("li");
+              const name = document.createElement("span");
+              name.textContent = title;
+              const button = document.createElement("button");
+              button.type = "button";
+              button.className = "guide-admin-copy";
+              button.textContent = "코드 복사";
+              button.addEventListener("click", async () => {
+                button.disabled = true;
+                try {
+                  if (!myCodes.has(title)) await loadMyCodes();
+                  const code = myCodes.get(title);
+                  showToast(code && await copyText(code) ? "코드를 복사했어요." : "코드 복사에 실패했어요.");
+                } catch (error) {
+                  showToast(error.message);
+                } finally {
+                  button.disabled = false;
+                }
+              });
+              row.append(name, button);
+              guides.append(row);
+            });
+          }
+          document.querySelector("#guide-mypage-name").value = member.name;
+          document.querySelector("#guide-mypage-phone").value = member.phone;
+          document.querySelector("#guide-mypage-email").value = member.email;
+          ["guide-mypage-password", "guide-mypage-new-password", "guide-mypage-new-password-confirm"]
+            .forEach((id) => { document.querySelector(`#${id}`).value = ""; });
+          mypage.querySelectorAll(".guide-field-error").forEach((error) => {
+            error.textContent = "";
+            error.hidden = true;
+          });
+          mypage.querySelectorAll(".is-invalid").forEach((input) => input.classList.remove("is-invalid"));
+          const formError = document.querySelector("#guide-mypage-error");
+          formError.textContent = "";
+          formError.hidden = true;
+        };
+        const toggleMypage = () => {
+          if (!member) return;
+          if (mypage.hidden) renderMypage();
+          mypage.hidden = !mypage.hidden;
+        };
+        document.addEventListener("click", (event) => {
+          if (mypage.hidden) return;
+          if (!mypage.contains(event.target) && !event.target.closest(".guide-auth-name-button")) {
+            mypage.hidden = true;
+          }
+        });
+        mypage.querySelectorAll(".guide-auth-input").forEach((input) => {
+          input.addEventListener("input", () => mypageFieldError(input.id, ""));
+        });
+        document.querySelector("#guide-mypage-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const value = (id) => document.querySelector(`#${id}`).value;
+          const name = value("guide-mypage-name").trim();
+          const phone = value("guide-mypage-phone").replace(/\D/g, "");
+          const email = value("guide-mypage-email").trim();
+          const password = value("guide-mypage-password");
+          const newPassword = value("guide-mypage-new-password");
+          const newConfirm = value("guide-mypage-new-password-confirm");
+          const checks = [
+            ["guide-mypage-name", !name ? "이름을 입력해 주세요." : name.length > 40 ? "이름은 40자 이내로 입력해 주세요." : ""],
+            ["guide-mypage-phone", !/^01[016789]\d{8}$/.test(phone) ? "올바른 휴대폰 번호 11자리를 입력해 주세요." : ""],
+            ["guide-mypage-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "올바른 이메일 형식이 아니에요. (예: name@email.com)" : ""],
+            ["guide-mypage-password", password ? "" : "현재 비밀번호를 입력해 주세요."],
+            ["guide-mypage-new-password",
+              newPassword && !/^(?=.*[A-Za-z])(?=.*\d)\S{8,32}$/.test(newPassword)
+                ? "새 비밀번호는 영문과 숫자를 조합해 8~32자로 입력해 주세요."
+                : ""],
+            ["guide-mypage-new-password-confirm",
+              newPassword && newConfirm !== newPassword ? "입력하신 새 비밀번호와 일치하지 않아요." : ""],
+          ];
+          let firstInvalid = null;
+          checks.forEach(([id, message]) => {
+            if (!mypageFieldError(id, message) && !firstInvalid) firstInvalid = id;
+          });
+          if (firstInvalid) {
+            document.querySelector(`#${firstInvalid}`).focus();
+            return;
+          }
+          const submit = document.querySelector("#guide-mypage-submit");
+          submit.disabled = true;
+          try {
+            const data = await api("/me", {
+              method: "PATCH",
+              body: JSON.stringify({
+                name, phone, email, password,
+                ...(newPassword ? { newPassword, newPasswordConfirmation: newConfirm } : {}),
+              }),
+            });
+            member = data.member;
+            renderAuthArea();
+            renderMypage();
+            showToast("회원 정보가 변경됐어요.");
+          } catch (error) {
+            const target =
+              /현재 비밀번호/.test(error.message) ? "guide-mypage-password"
+              : /이메일/.test(error.message) ? "guide-mypage-email"
+              : /연락처|휴대폰/.test(error.message) ? "guide-mypage-phone"
+              : /이름/.test(error.message) ? "guide-mypage-name"
+              : /비밀번호/.test(error.message) ? "guide-mypage-new-password"
+              : null;
+            if (target) {
+              mypageFieldError(target, error.message);
+              document.querySelector(`#${target}`).focus();
+            } else {
+              const formError = document.querySelector("#guide-mypage-error");
+              formError.textContent = error.message;
+              formError.hidden = false;
+            }
+          } finally {
+            submit.disabled = false;
+          }
+        });
+        document.querySelector("#guide-mypage-withdraw").addEventListener("click", withdraw);
 
         cards.forEach((card) => {
           const button = card.querySelector(".guide-action");
@@ -1009,6 +1187,7 @@
             if (!authPopup.hidden) closeAuth();
             if (!requestPopup.hidden) closeRequest();
             if (!membersPopup.hidden) closeMembers();
+            if (!mypage.hidden) mypage.hidden = true;
           }
           if (event.key !== "Control") {
             ctrlCount = 0;
