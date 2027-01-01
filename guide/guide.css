@@ -1256,3 +1256,8 @@ body {
 .guide-find-password-button[hidden] {
   display: none !important;
 }
+
+.guide-email-hangul-hint {
+  color: #dc2626;
+  font-weight: 600;
+}
