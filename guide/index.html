@@ -26,7 +26,7 @@
     <meta name="twitter:description" content="소중한네시간의 모든 가이드 페이지를 한곳에서 확인하세요." />
     <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
     <link rel="stylesheet" href="../assets/css/style.css" />
-    <link rel="stylesheet" href="guide.css?v=20270102-0412" />
+    <link rel="stylesheet" href="guide.css?v=20270102-0436" />
     <link rel="icon" type="image/png" href="../assets/img/logo_symbol.png" />
     <link rel="apple-touch-icon" href="../assets/img/logo_symbol.png" />
   </head>
@@ -44,6 +44,7 @@
               <h2>나의 페이지</h2>
               <span class="guide-member-status" id="guide-mypage-status"></span>
             </div>
+            <p class="guide-mypage-access" id="guide-mypage-access"></p>
             <h3 class="guide-mypage-section">수락 받은 가이드</h3>
             <ul class="guide-mypage-guides" id="guide-mypage-guides"></ul>
             <h3 class="guide-mypage-section">회원 정보</h3>
@@ -604,8 +605,24 @@
           });
         };
 
+        // 구독 이용 기간 표시: 만료일과 남은 일수를 계산합니다.
+        const accessDateText = (value) => {
+          const date = new Date(value);
+          const pad = (n) => String(n).padStart(2, "0");
+          return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+        };
+        const accessDaysLeft = (value) =>
+          Math.max(0, Math.ceil((new Date(value).getTime() - Date.now()) / 86400000));
+        const accessText = (item) => {
+          if (!item.accessExpiresAt) return "이용 기간 미설정";
+          if (item.accessActive) {
+            return `이용 기간: ${accessDateText(item.accessExpiresAt)}까지 · ${accessDaysLeft(item.accessExpiresAt)}일 남음`;
+          }
+          return `이용 기간 만료 (${accessDateText(item.accessExpiresAt)})`;
+        };
+
         // 카드 버튼: 비회원은 숨김, 일반회원은 코드 요청,
-        // 권한 있는 정회원과 관리자는 코드 복사를 보여줍니다.
+        // 권한과 이용 기간이 있는 정회원과 관리자는 코드 복사를 보여줍니다.
         const renderCardButtons = () => {
           cards.forEach((card) => {
             const button = card.querySelector(".guide-action");
@@ -615,10 +632,14 @@
               return;
             }
             button.hidden = false;
-            if (isAdmin || title === OPEN_TITLE || (member && member.permissions.includes(title))) {
+            if (isAdmin || title === OPEN_TITLE || (member && member.permissions.includes(title) && member.accessActive)) {
               button.textContent = "코드 복사";
               button.dataset.mode = "copy";
               button.disabled = false;
+            } else if (member && member.permissions.includes(title)) {
+              button.textContent = member.accessExpiresAt ? "기간 만료" : "구독 필요";
+              button.dataset.mode = "access";
+              button.disabled = true;
             } else if (member && member.status === "pending") {
               button.textContent = "수락 대기 중";
               button.dataset.mode = "pending";
@@ -1051,6 +1072,13 @@
           const status = document.querySelector("#guide-mypage-status");
           status.textContent = STATUS_LABELS[member.status] || member.status;
           status.className = `guide-member-status guide-member-status-${member.status}`;
+          const access = document.querySelector("#guide-mypage-access");
+          access.textContent = member.accessActive
+            ? accessText(member)
+            : member.accessExpiresAt
+              ? "이용 기간이 만료됐어요. 구독료 한 달 3,000원"
+              : "이용 기간이 없어요. 구독료 한 달 3,000원";
+          access.classList.toggle("is-expired", !member.accessActive);
           const guides = document.querySelector("#guide-mypage-guides");
           guides.replaceChildren();
           if (!member.permissions.length) {
@@ -1068,7 +1096,10 @@
               const button = document.createElement("button");
               button.type = "button";
               button.className = "guide-admin-copy";
-              button.textContent = "코드 복사";
+              button.textContent = member.accessActive
+                ? "코드 복사"
+                : member.accessExpiresAt ? "기간 만료" : "구독 필요";
+              button.disabled = !member.accessActive;
               button.addEventListener("click", async () => {
                 button.disabled = true;
                 try {
@@ -1598,7 +1629,72 @@
                 );
               }
 
-              card.append(head, contact, requestText, titleBox, actions);
+              const accessBox = document.createElement("div");
+              accessBox.className = "guide-member-access";
+              const accessInfo = document.createElement("p");
+              accessInfo.className = "guide-member-access-info";
+              accessInfo.textContent = accessText(item);
+              accessBox.append(accessInfo);
+              if (item.status !== "expelled") {
+                const accessRow = document.createElement("div");
+                accessRow.className = "guide-member-access-row";
+                const monthsSelect = document.createElement("select");
+                monthsSelect.className = "guide-auth-input guide-access-months";
+                monthsSelect.setAttribute("aria-label", "이용 기간 선택");
+                [[1, "1개월 3,000원"], [2, "2개월 6,000원"], [3, "3개월 9,000원"], [6, "6개월 18,000원"], [12, "12개월 36,000원"]]
+                  .forEach(([months, label]) => {
+                    const option = document.createElement("option");
+                    option.value = String(months);
+                    option.textContent = label;
+                    monthsSelect.append(option);
+                  });
+                const applyAccess = async (body, message) => {
+                  await api(`/admin/members/${item.id}/access`, {
+                    method: "PATCH",
+                    body: JSON.stringify(body),
+                  });
+                  await loadMembers();
+                  showToast(message);
+                };
+                const makeAccessButton = (label, className, body, message) => {
+                  const button = document.createElement("button");
+                  button.type = "button";
+                  button.className = className;
+                  button.textContent = label;
+                  button.addEventListener("click", async () => {
+                    button.disabled = true;
+                    try {
+                      await applyAccess(
+                        typeof body === "function" ? body() : body,
+                        message,
+                      );
+                    } catch (error) {
+                      membersError.textContent = error.message;
+                      membersError.hidden = false;
+                      button.disabled = false;
+                    }
+                  });
+                  return button;
+                };
+                accessRow.append(
+                  monthsSelect,
+                  makeAccessButton(
+                    "기간 적용",
+                    "guide-member-button guide-member-button-primary",
+                    () => ({ months: Number(monthsSelect.value) }),
+                    "이용 기간을 적용했어요.",
+                  ),
+                  makeAccessButton(
+                    "기간 해제",
+                    "guide-member-button",
+                    { clear: true },
+                    "이용 기간을 해제했어요.",
+                  ),
+                );
+                accessBox.append(accessRow);
+              }
+
+              card.append(head, contact, requestText, accessBox, titleBox, actions);
               membersList.append(card);
             });
           } catch (error) {
