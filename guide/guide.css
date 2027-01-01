@@ -1198,3 +1198,10 @@ body {
     left: 48px;
   }
 }
+
+.guide-member-info-panel {
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(88vh, 900px);
+  overflow-y: auto;
+  text-align: left;
+}

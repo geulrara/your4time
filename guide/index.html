@@ -46,30 +46,13 @@
             </div>
             <h3 class="guide-mypage-section">수락 받은 가이드</h3>
             <ul class="guide-mypage-guides" id="guide-mypage-guides"></ul>
-            <h3 class="guide-mypage-section">회원 정보 변경</h3>
-            <form id="guide-mypage-form" novalidate>
-              <label class="guide-gate-label" for="guide-mypage-name">이름</label>
-              <input class="guide-auth-input" id="guide-mypage-name" type="text" autocomplete="name" maxlength="40" />
-              <p class="guide-field-error" id="guide-mypage-name-error" role="alert" hidden></p>
-              <label class="guide-gate-label" for="guide-mypage-phone">연락처</label>
-              <input class="guide-auth-input" id="guide-mypage-phone" type="tel" autocomplete="tel" maxlength="20" />
-              <p class="guide-field-error" id="guide-mypage-phone-error" role="alert" hidden></p>
-              <label class="guide-gate-label" for="guide-mypage-email">이메일</label>
-              <input class="guide-auth-input" id="guide-mypage-email" type="email" autocomplete="email" maxlength="120" />
-              <p class="guide-field-error" id="guide-mypage-email-error" role="alert" hidden></p>
-              <label class="guide-gate-label" for="guide-mypage-password">현재 비밀번호</label>
-              <input class="guide-auth-input" id="guide-mypage-password" type="password" placeholder="정보 변경 시 입력해 주세요" autocomplete="current-password" maxlength="32" />
-              <p class="guide-field-error" id="guide-mypage-password-error" role="alert" hidden></p>
-              <label class="guide-gate-label" for="guide-mypage-new-password">새 비밀번호 (선택)</label>
-              <input class="guide-auth-input" id="guide-mypage-new-password" type="password" placeholder="바꿀 때만 입력해 주세요" autocomplete="new-password" maxlength="32" />
-              <p class="guide-field-error" id="guide-mypage-new-password-error" role="alert" hidden></p>
-              <label class="guide-gate-label" for="guide-mypage-new-password-confirm">새 비밀번호 확인</label>
-              <input class="guide-auth-input" id="guide-mypage-new-password-confirm" type="password" placeholder="새 비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
-              <p class="guide-field-error" id="guide-mypage-new-password-confirm-error" role="alert" hidden></p>
-              <p class="guide-gate-error" id="guide-mypage-error" role="alert" hidden></p>
-              <button class="guide-mypage-submit" id="guide-mypage-submit" type="submit">정보 변경하기</button>
+            <h3 class="guide-mypage-section">회원 정보</h3>
+            <form id="guide-mypage-gate-form" novalidate>
+              <label class="guide-gate-label" for="guide-mypage-gate-password">비밀번호 확인</label>
+              <input class="guide-auth-input" id="guide-mypage-gate-password" type="password" placeholder="비밀번호를 입력해 주세요" autocomplete="current-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-gate-password-error" role="alert" hidden></p>
+              <button class="guide-mypage-submit" id="guide-mypage-gate-submit" type="submit">회원 정보 페이지 열기</button>
             </form>
-            <button class="guide-mypage-withdraw" id="guide-mypage-withdraw" type="button">탈퇴하기</button>
           </div>
           <a class="guide-home-link" href="../">홈으로 가기 <span aria-hidden="true">→</span></a>
         </div>
@@ -192,6 +175,41 @@
         <span>소중한네시간 페이지 가이드</span>
         <a href="https://geulrara.github.io/your4time/guide/">geulrara.github.io/your4time/guide/</a>
       </footer>
+    </div>
+
+    <div class="guide-gate" id="guide-member-info-popup" hidden>
+      <section class="guide-gate-panel guide-member-info-panel" role="dialog" aria-modal="true" aria-labelledby="guide-member-info-title">
+        <div class="guide-admin-head">
+          <div>
+            <h2 id="guide-member-info-title">회원 정보</h2>
+            <p>이름·연락처·이메일을 바꾸려면 현재 비밀번호를 입력해 주세요. 새 비밀번호는 바꿀 때만 입력하면 돼요.</p>
+          </div>
+          <button class="guide-admin-close" type="button" data-close-member-info aria-label="회원 정보 페이지 닫기">×</button>
+        </div>
+            <form id="guide-mypage-form" novalidate>
+              <label class="guide-gate-label" for="guide-mypage-name">이름</label>
+              <input class="guide-auth-input" id="guide-mypage-name" type="text" autocomplete="name" maxlength="40" />
+              <p class="guide-field-error" id="guide-mypage-name-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-phone">연락처</label>
+              <input class="guide-auth-input" id="guide-mypage-phone" type="tel" autocomplete="tel" maxlength="20" />
+              <p class="guide-field-error" id="guide-mypage-phone-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-email">이메일</label>
+              <input class="guide-auth-input" id="guide-mypage-email" type="email" autocomplete="email" maxlength="120" />
+              <p class="guide-field-error" id="guide-mypage-email-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-password">현재 비밀번호</label>
+              <input class="guide-auth-input" id="guide-mypage-password" type="password" placeholder="정보 변경 시 입력해 주세요" autocomplete="current-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-password-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-new-password">새 비밀번호 (선택)</label>
+              <input class="guide-auth-input" id="guide-mypage-new-password" type="password" placeholder="바꿀 때만 입력해 주세요" autocomplete="new-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-new-password-error" role="alert" hidden></p>
+              <label class="guide-gate-label" for="guide-mypage-new-password-confirm">새 비밀번호 확인</label>
+              <input class="guide-auth-input" id="guide-mypage-new-password-confirm" type="password" placeholder="새 비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
+              <p class="guide-field-error" id="guide-mypage-new-password-confirm-error" role="alert" hidden></p>
+              <p class="guide-gate-error" id="guide-mypage-error" role="alert" hidden></p>
+              <button class="guide-mypage-submit" id="guide-mypage-submit" type="submit">정보 변경하기</button>
+            </form>
+        <button class="guide-mypage-withdraw" id="guide-mypage-withdraw" type="button">탈퇴하기</button>
+      </section>
     </div>
 
     <div class="guide-gate" id="guide-auth" hidden>
@@ -802,16 +820,17 @@
               guides.append(row);
             });
           }
+          document.querySelector("#guide-mypage-gate-password").value = "";
           document.querySelector("#guide-mypage-name").value = member.name;
           document.querySelector("#guide-mypage-phone").value = member.phone;
           document.querySelector("#guide-mypage-email").value = member.email;
           ["guide-mypage-password", "guide-mypage-new-password", "guide-mypage-new-password-confirm"]
             .forEach((id) => { document.querySelector(`#${id}`).value = ""; });
-          mypage.querySelectorAll(".guide-field-error").forEach((error) => {
+          document.querySelectorAll("#guide-mypage .guide-field-error, #guide-member-info-popup .guide-field-error").forEach((error) => {
             error.textContent = "";
             error.hidden = true;
           });
-          mypage.querySelectorAll(".is-invalid").forEach((input) => input.classList.remove("is-invalid"));
+          document.querySelectorAll("#guide-mypage .is-invalid, #guide-member-info-popup .is-invalid").forEach((input) => input.classList.remove("is-invalid"));
           const formError = document.querySelector("#guide-mypage-error");
           formError.textContent = "";
           formError.hidden = true;
@@ -827,7 +846,7 @@
             mypage.hidden = true;
           }
         });
-        mypage.querySelectorAll(".guide-auth-input").forEach((input) => {
+        document.querySelectorAll("#guide-mypage .guide-auth-input, #guide-member-info-popup .guide-auth-input").forEach((input) => {
           input.addEventListener("input", () => mypageFieldError(input.id, ""));
         });
         document.querySelector("#guide-mypage-form").addEventListener("submit", async (event) => {
@@ -889,6 +908,42 @@
               formError.textContent = error.message;
               formError.hidden = false;
             }
+          } finally {
+            submit.disabled = false;
+          }
+        });
+
+        const memberInfoPopup = document.querySelector("#guide-member-info-popup");
+        const closeMemberInfo = () => { memberInfoPopup.hidden = true; };
+        memberInfoPopup.querySelectorAll("[data-close-member-info]").forEach((element) => {
+          element.addEventListener("click", closeMemberInfo);
+        });
+        memberInfoPopup.addEventListener("click", (event) => {
+          if (event.target === memberInfoPopup) closeMemberInfo();
+        });
+        document.querySelector("#guide-mypage-gate-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const password = document.querySelector("#guide-mypage-gate-password").value;
+          if (!password) {
+            mypageFieldError("guide-mypage-gate-password", "비밀번호를 입력해 주세요.");
+            document.querySelector("#guide-mypage-gate-password").focus();
+            return;
+          }
+          const submit = document.querySelector("#guide-mypage-gate-submit");
+          submit.disabled = true;
+          try {
+            await api("/me/verify-password", {
+              method: "POST",
+              body: JSON.stringify({ password }),
+            });
+            mypage.hidden = true;
+            renderMypage();
+            document.querySelector("#guide-mypage-password").value = password;
+            memberInfoPopup.hidden = false;
+            document.querySelector("#guide-mypage-name").focus();
+          } catch (error) {
+            mypageFieldError("guide-mypage-gate-password", error.message);
+            document.querySelector("#guide-mypage-gate-password").select();
           } finally {
             submit.disabled = false;
           }
@@ -1188,6 +1243,7 @@
             if (!requestPopup.hidden) closeRequest();
             if (!membersPopup.hidden) closeMembers();
             if (!mypage.hidden) mypage.hidden = true;
+            if (!memberInfoPopup.hidden) closeMemberInfo();
           }
           if (event.key !== "Control") {
             ctrlCount = 0;
