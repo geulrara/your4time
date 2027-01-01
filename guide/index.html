@@ -268,6 +268,10 @@
           </div>
           <button class="guide-admin-close" id="guide-auth-close" type="button" aria-label="회원 팝업 닫기">×</button>
         </div>
+        <div class="guide-auth-tabs" id="guide-auth-tabs" role="tablist" aria-label="로그인 종류" hidden>
+          <button class="guide-auth-tab" id="guide-auth-tab-member" type="button" role="tab" aria-selected="true">회원</button>
+          <button class="guide-auth-tab" id="guide-auth-tab-admin" type="button" role="tab" aria-selected="false">관리자</button>
+        </div>
         <div id="guide-auth-member-fields">
           <div id="guide-auth-signup-fields">
             <label class="guide-gate-label" for="guide-auth-name">이름</label>
@@ -662,7 +666,6 @@
             authArea.append(
               makeButton("회원가입", "guide-auth-button guide-auth-button-primary", () => openAuth("signup")),
               makeButton("로그인", "guide-auth-button", () => openAuth("login")),
-              makeButton("관리자 로그인", "guide-auth-button", () => openAuth("admin")),
             );
           }
           renderCardButtons();
@@ -808,17 +811,25 @@
             if (input.value && input.classList.contains("is-invalid")) validateAuthFields();
           });
         });
+        document.querySelector("#guide-auth-tab-member").addEventListener("click", () => openAuth("login"));
+        document.querySelector("#guide-auth-tab-admin").addEventListener("click", () => openAuth("admin"));
         const openAuth = (mode) => {
           authMode = mode;
           const config = {
             signup: ["회원가입", "이름과 연락처, 이메일, 비밀번호를 입력하면 가입돼요.", "가입하기"],
             login: ["로그인", "가입한 이메일과 비밀번호를 입력해 주세요.", "로그인"],
-            admin: ["관리자 로그인", "관리자 아이디와 비밀번호를 입력해 주세요.", "관리자 로그인"],
+            admin: ["로그인", "관리자 아이디와 비밀번호를 입력해 주세요.", "관리자 로그인"],
             find: ["비밀번호 찾기", "가입할 때 작성한 이메일 주소와 전화번호를 입력해 주세요.", "정보 확인하기"],
           }[mode];
           authTitle.textContent = config[0];
           authDesc.textContent = config[1];
           authSubmit.textContent = config[2];
+          const authTabs = document.querySelector("#guide-auth-tabs");
+          authTabs.hidden = mode !== "login" && mode !== "admin";
+          document.querySelector("#guide-auth-tab-member").classList.toggle("is-active", mode === "login");
+          document.querySelector("#guide-auth-tab-member").setAttribute("aria-selected", String(mode === "login"));
+          document.querySelector("#guide-auth-tab-admin").classList.toggle("is-active", mode === "admin");
+          document.querySelector("#guide-auth-tab-admin").setAttribute("aria-selected", String(mode === "admin"));
           memberFields.hidden = mode === "admin" || mode === "find";
           adminFields.hidden = mode !== "admin";
           document.querySelector("#guide-auth-find-fields").hidden = mode !== "find";

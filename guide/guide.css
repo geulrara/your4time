@@ -1266,3 +1266,35 @@ body {
   user-select: text;
   cursor: text;
 }
+
+.guide-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 20px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1efe8;
+}
+
+.guide-auth-tabs[hidden] {
+  display: none;
+}
+
+.guide-auth-tab {
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted, #5b5e7a);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guide-auth-tab.is-active {
+  background: #fff;
+  color: var(--ink, #15162b);
+  box-shadow: 0 2px 8px rgba(21, 22, 43, 0.1);
+}
