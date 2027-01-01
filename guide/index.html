@@ -190,10 +190,16 @@
         <form id="guide-find-password-form" novalidate>
           <div id="guide-find-password-step1">
             <label class="guide-gate-label" for="guide-find-email">이메일 주소</label>
-            <input class="guide-auth-input" id="guide-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
+            <div class="guide-email-row">
+              <input class="guide-auth-input guide-email-local" id="guide-find-email" type="text" placeholder="아이디" autocomplete="off" maxlength="64" />
+              <span class="guide-email-at" aria-hidden="true">@</span>
+              <select class="guide-auth-input guide-email-domain" id="guide-find-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
+              <input class="guide-auth-input guide-email-custom" id="guide-find-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
+            </div>
             <p class="guide-field-error" id="guide-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-find-phone">전화번호</label>
             <input class="guide-auth-input" id="guide-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
+            <p class="guide-field-hint">※ 숫자만 입력해 주세요.</p>
             <p class="guide-field-error" id="guide-find-phone-error" role="alert" hidden></p>
           </div>
           <div id="guide-find-password-step2" hidden>
@@ -225,9 +231,15 @@
               <p class="guide-field-error" id="guide-mypage-name-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-phone">연락처</label>
               <input class="guide-auth-input" id="guide-mypage-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" />
+            <p class="guide-field-hint">※ 숫자만 입력해 주세요.</p>
               <p class="guide-field-error" id="guide-mypage-phone-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-email">이메일</label>
-              <input class="guide-auth-input" id="guide-mypage-email" type="email" autocomplete="email" maxlength="120" />
+              <div class="guide-email-row">
+                <input class="guide-auth-input guide-email-local" id="guide-mypage-email" type="text" placeholder="아이디" autocomplete="off" maxlength="64" />
+                <span class="guide-email-at" aria-hidden="true">@</span>
+                <select class="guide-auth-input guide-email-domain" id="guide-mypage-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
+                <input class="guide-auth-input guide-email-custom" id="guide-mypage-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
+              </div>
               <p class="guide-field-error" id="guide-mypage-email-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-password">현재 비밀번호</label>
               <input class="guide-auth-input" id="guide-mypage-password" type="password" placeholder="정보 변경 시 입력해 주세요" autocomplete="current-password" maxlength="32" />
@@ -261,10 +273,16 @@
           <p class="guide-field-error" id="guide-auth-name-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-phone">연락처</label>
             <input class="guide-auth-input" id="guide-auth-phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" />
+            <p class="guide-field-hint">※ 숫자만 입력해 주세요.</p>
           <p class="guide-field-error" id="guide-auth-phone-error" role="alert" hidden></p>
           </div>
           <label class="guide-gate-label" for="guide-auth-email">이메일</label>
-          <input class="guide-auth-input" id="guide-auth-email" type="email" placeholder="name@email.com" autocomplete="email" maxlength="120" />
+          <div class="guide-email-row">
+            <input class="guide-auth-input guide-email-local" id="guide-auth-email" type="text" placeholder="아이디" autocomplete="off" maxlength="64" />
+            <span class="guide-email-at" aria-hidden="true">@</span>
+            <select class="guide-auth-input guide-email-domain" id="guide-auth-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
+            <input class="guide-auth-input guide-email-custom" id="guide-auth-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
+          </div>
           <p class="guide-field-error" id="guide-auth-email-error" role="alert" hidden></p>
           <label class="guide-gate-label" for="guide-auth-member-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-member-password" type="password" placeholder="영문·숫자 조합 8~32자" autocomplete="current-password" maxlength="32" />
@@ -288,10 +306,16 @@
         <div id="guide-auth-find-fields" hidden>
           <div id="guide-auth-find-step1">
             <label class="guide-gate-label" for="guide-auth-find-email">이메일 주소</label>
-            <input class="guide-auth-input" id="guide-auth-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
+            <div class="guide-email-row">
+              <input class="guide-auth-input guide-email-local" id="guide-auth-find-email" type="text" placeholder="아이디" autocomplete="off" maxlength="64" />
+              <span class="guide-email-at" aria-hidden="true">@</span>
+              <select class="guide-auth-input guide-email-domain" id="guide-auth-find-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
+              <input class="guide-auth-input guide-email-custom" id="guide-auth-find-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
+            </div>
             <p class="guide-field-error" id="guide-auth-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-find-phone">전화번호</label>
             <input class="guide-auth-input" id="guide-auth-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
+            <p class="guide-field-hint">※ 숫자만 입력해 주세요.</p>
             <p class="guide-field-error" id="guide-auth-find-phone-error" role="alert" hidden></p>
           </div>
           <div id="guide-auth-find-step2" hidden>
@@ -411,6 +435,44 @@
         document.querySelectorAll('input[type="tel"]').forEach((input) => {
           input.addEventListener("input", () => {
             input.value = formatPhone(input.value);
+          });
+        });
+
+
+        // 이메일 입력: 아이디 + @ + 도메인 선택을 합쳐 전체 주소를 만듭니다.
+        const emailValue = (id) => {
+          const local = document.querySelector(`#${id}`).value.trim();
+          const select = document.querySelector(`#${id}-domain`);
+          const domain = select && select.value === "custom" ? document.querySelector(`#${id}-domain-custom`).value.trim() : select ? select.value : "";
+          return local && domain ? `${local}@${domain}` : local;
+        };
+        const setEmailValue = (id, email) => {
+          const [local = "", domain = ""] = String(email || "").split("@");
+          document.querySelector(`#${id}`).value = local;
+          const select = document.querySelector(`#${id}-domain`);
+          const custom = document.querySelector(`#${id}-domain-custom`);
+          if (!select || !custom) return;
+          if (domain && [...select.options].some((option) => option.value === domain)) {
+            select.value = domain;
+            custom.value = "";
+            custom.hidden = true;
+          } else if (domain) {
+            select.value = "custom";
+            custom.value = domain;
+            custom.hidden = false;
+          } else {
+            select.selectedIndex = 0;
+            custom.value = "";
+            custom.hidden = true;
+          }
+        };
+        document.querySelectorAll(".guide-email-domain").forEach((select) => {
+          select.addEventListener("change", () => {
+            const custom = document.querySelector(`#${select.id}-custom`);
+            if (custom) {
+              custom.hidden = select.value !== "custom";
+              if (!custom.hidden) custom.focus();
+            }
           });
         });
 
@@ -666,7 +728,7 @@
             checks.push(["guide-auth-login-id", value("guide-auth-login-id").trim() ? "" : "관리자 아이디를 입력해 주세요."]);
             checks.push(["guide-auth-password", value("guide-auth-password") ? "" : "비밀번호를 입력해 주세요."]);
           } else {
-            const email = value("guide-auth-email").trim();
+            const email = emailValue("guide-auth-email");
             checks.push(["guide-auth-email", !email ? "이메일을 입력해 주세요." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "올바른 이메일 형식이 아니에요. (예: name@email.com)" : ""]);
             const password = value("guide-auth-member-password");
             checks.push(["guide-auth-member-password",
@@ -754,7 +816,7 @@
 
           if (authMode === "find") {
             const value = (id) => document.querySelector(`#${id}`).value;
-            const email = value("guide-auth-find-email").trim();
+            const email = emailValue("guide-auth-find-email");
             const phone = value("guide-auth-find-phone").replace(/\D/g, "");
             authSubmit.disabled = true;
             try {
@@ -839,12 +901,12 @@
                     ? {
                         name: document.querySelector("#guide-auth-name").value.trim(),
                         phone: document.querySelector("#guide-auth-phone").value.trim(),
-                        email: document.querySelector("#guide-auth-email").value.trim(),
+                        email: emailValue("guide-auth-email"),
                         password: document.querySelector("#guide-auth-member-password").value,
                         passwordConfirmation: document.querySelector("#guide-auth-password-confirm").value,
                       }
                     : {
-                        email: document.querySelector("#guide-auth-email").value.trim(),
+                        email: emailValue("guide-auth-email"),
                         password: document.querySelector("#guide-auth-member-password").value,
                       },
                 ),
@@ -969,7 +1031,7 @@
           document.querySelector("#guide-mypage-gate-password").value = "";
           document.querySelector("#guide-mypage-name").value = member.name;
           document.querySelector("#guide-mypage-phone").value = formatPhone(member.phone);
-          document.querySelector("#guide-mypage-email").value = member.email;
+          setEmailValue("guide-mypage-email", member.email);
           ["guide-mypage-password", "guide-mypage-new-password", "guide-mypage-new-password-confirm"]
             .forEach((id) => { document.querySelector(`#${id}`).value = ""; });
           document.querySelectorAll("#guide-mypage .guide-field-error, #guide-member-info-popup .guide-field-error").forEach((error) => {
@@ -1000,7 +1062,7 @@
           const value = (id) => document.querySelector(`#${id}`).value;
           const name = value("guide-mypage-name").trim();
           const phone = value("guide-mypage-phone").replace(/\D/g, "");
-          const email = value("guide-mypage-email").trim();
+          const email = emailValue("guide-mypage-email");
           const password = value("guide-mypage-password");
           const newPassword = value("guide-mypage-new-password");
           const newConfirm = value("guide-mypage-new-password-confirm");
@@ -1114,7 +1176,7 @@
             error.hidden = true;
           });
           findPasswordPopup.querySelectorAll(".is-invalid").forEach((input) => input.classList.remove("is-invalid"));
-          document.querySelector("#guide-find-email").value = "";
+          setEmailValue("guide-find-email", "");
           document.querySelector("#guide-find-phone").value = "";
           mypage.hidden = true;
           findPasswordPopup.hidden = false;
@@ -1135,7 +1197,7 @@
         document.querySelector("#guide-find-password-form").addEventListener("submit", async (event) => {
           event.preventDefault();
           const value = (id) => document.querySelector(`#${id}`).value;
-          const email = value("guide-find-email").trim();
+          const email = emailValue("guide-find-email");
           const phone = value("guide-find-phone").replace(/\D/g, "");
           const formError = document.querySelector("#guide-find-password-error");
           formError.hidden = true;
