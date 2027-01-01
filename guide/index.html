@@ -196,6 +196,7 @@
               <select class="guide-auth-input guide-email-domain" id="guide-find-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
               <input class="guide-auth-input guide-email-custom" id="guide-find-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
             </div>
+            <p class="guide-field-hint guide-email-hangul-hint" id="guide-find-email-hangul-hint" role="alert" hidden>※ 한글 입력 불가합니다.</p>
             <p class="guide-field-error" id="guide-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-find-phone">전화번호</label>
             <input class="guide-auth-input" id="guide-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
@@ -240,6 +241,7 @@
                 <select class="guide-auth-input guide-email-domain" id="guide-mypage-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
                 <input class="guide-auth-input guide-email-custom" id="guide-mypage-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
               </div>
+            <p class="guide-field-hint guide-email-hangul-hint" id="guide-mypage-email-hangul-hint" role="alert" hidden>※ 한글 입력 불가합니다.</p>
               <p class="guide-field-error" id="guide-mypage-email-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-password">현재 비밀번호</label>
               <input class="guide-auth-input" id="guide-mypage-password" type="password" placeholder="정보 변경 시 입력해 주세요" autocomplete="current-password" maxlength="32" />
@@ -283,6 +285,7 @@
             <select class="guide-auth-input guide-email-domain" id="guide-auth-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
             <input class="guide-auth-input guide-email-custom" id="guide-auth-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
           </div>
+            <p class="guide-field-hint guide-email-hangul-hint" id="guide-auth-email-hangul-hint" role="alert" hidden>※ 한글 입력 불가합니다.</p>
           <p class="guide-field-error" id="guide-auth-email-error" role="alert" hidden></p>
           <label class="guide-gate-label" for="guide-auth-member-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-member-password" type="password" placeholder="영문·숫자 조합 8~32자" autocomplete="current-password" maxlength="32" />
@@ -312,6 +315,7 @@
               <select class="guide-auth-input guide-email-domain" id="guide-auth-find-email-domain" aria-label="이메일 도메인 선택"><option value="naver.com">naver.com</option><option value="gmail.com">gmail.com</option><option value="kakao.com">kakao.com</option><option value="daum.net">daum.net</option><option value="hanmail.net">hanmail.net</option><option value="nate.com">nate.com</option><option value="outlook.com">outlook.com</option><option value="icloud.com">icloud.com</option><option value="custom">직접 입력</option></select>
               <input class="guide-auth-input guide-email-custom" id="guide-auth-find-email-domain-custom" type="text" placeholder="도메인을 입력해 주세요. (예: example.com)" autocomplete="off" maxlength="80" hidden />
             </div>
+            <p class="guide-field-hint guide-email-hangul-hint" id="guide-auth-find-email-hangul-hint" role="alert" hidden>※ 한글 입력 불가합니다.</p>
             <p class="guide-field-error" id="guide-auth-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-find-phone">전화번호</label>
             <input class="guide-auth-input" id="guide-auth-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
@@ -472,6 +476,20 @@
             if (custom) {
               custom.hidden = select.value !== "custom";
               if (!custom.hidden) custom.focus();
+            }
+          });
+        });
+
+
+        // 이메일 아이디에는 한글을 입력할 수 없습니다.
+        document.querySelectorAll(".guide-email-local").forEach((input) => {
+          const hint = document.querySelector(`#${input.id}-hangul-hint`);
+          input.addEventListener("input", () => {
+            if (/[\u3131-\u318E\uAC00-\uD7A3]/.test(input.value)) {
+              input.value = input.value.replace(/[\u3131-\u318E\uAC00-\uD7A3]/g, "");
+              if (hint) hint.hidden = false;
+            } else if (hint) {
+              hint.hidden = true;
             }
           });
         });
