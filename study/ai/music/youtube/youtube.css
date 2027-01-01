@@ -1,0 +1,133 @@
+/* 유튜브 1시간 BGM 플레이리스트 제작 실무 가이드 전용 스타일 | 공통 style.css, music.css 확장 */
+.youtube-guide { --amber: #d97706; --amber-s: #fef3c7; }
+.youtube-guide .slide-header { margin-bottom: clamp(16px, 2.6vh, 26px); padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.youtube-guide .slide-header:has(h1) { margin-bottom: 32px; padding-bottom: 0; border-bottom: 0; }
+.youtube-guide .slide-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.youtube-guide .slide-head h2 { margin-bottom: 0; font-size: clamp(24px, 2.6vw, 34px); }
+.youtube-guide .badge-pill { display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; background: #fff; box-shadow: var(--sh); color: var(--soft); font-size: 13px; font-weight: 700; white-space: nowrap; }
+
+/* 카드 타이포그래피와 내부 요소 보정 */
+.youtube-guide .g.compact { gap: clamp(12px, 1.5vw, 18px); }
+.youtube-guide .card { padding: clamp(16px, 1.8vw, 22px); gap: 10px; }
+.youtube-guide .card-heading { gap: 10px; }
+.youtube-guide .card-heading h3 { display: flex; align-items: center; gap: 8px; font-size: clamp(15.5px, 1.35vw, 18px); line-height: 1.35; }
+.youtube-guide .card p, .youtube-guide .card li { font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.62; }
+.youtube-guide .card ul { gap: 5px; }
+.youtube-guide code { display: inline; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--gray); color: var(--ind); font-family: Pretendard, monospace; font-size: 0.9em; font-weight: 700; }
+.youtube-guide .foot-note { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 12.5px; line-height: 1.55; }
+.youtube-guide .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.youtube-guide .mini-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--soft); font-size: 11.5px; font-weight: 700; }
+.youtube-guide .mini-pill.is-ind { border-color: transparent; background: var(--ind-s); color: var(--ind); }
+.youtube-guide .mini-pill.is-teal { border-color: transparent; background: var(--teal-s); color: var(--teal); }
+.youtube-guide .mini-pill.is-amber { border-color: transparent; background: var(--amber-s); color: var(--amber); }
+.youtube-guide .mini-pill.is-green { border-color: transparent; background: var(--green-s); color: var(--green); }
+
+/* 목업 및 타임라인 다이어그램 컴포넌트 */
+.youtube-guide .mockbox { margin-top: auto; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fbfbfd; }
+.youtube-guide .mockbox-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: var(--soft); font-size: 11.5px; font-weight: 700; }
+.youtube-guide .mockbox-head b { color: var(--ink); }
+.youtube-guide .mockbox-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--soft); font-size: 11px; font-weight: 600; }
+.youtube-guide .mockbox-foot .accent-txt { color: var(--teal); font-weight: 700; }
+.youtube-guide .al-frame { padding: 10px 13px; border: 1.5px dashed var(--ind); border-radius: 10px; background: var(--tint); }
+.youtube-guide .al-frame-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; color: var(--ind); font-size: 11.5px; font-weight: 700; }
+.youtube-guide .al-col-row, .youtube-guide .mini-frame-row { display: flex; gap: 8px; }
+.youtube-guide .al-col { flex: 1; padding: 10px 8px; border: 1px solid #d7d3f8; border-radius: 8px; background: #e9e7fc; color: var(--ink); font-size: 11.5px; font-weight: 700; text-align: center; }
+.youtube-guide .al-col span { display: block; margin-top: 2px; color: var(--soft); font-size: 10.5px; font-weight: 500; }
+.youtube-guide .dashed-box { padding: 10px 12px; border: 1.5px dashed var(--teal); border-radius: 10px; background: #f0fbfc; }
+.youtube-guide .dashed-box .tag-teal { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border: 1px solid var(--teal); border-radius: 6px; background: #fff; color: var(--teal); font-size: 11px; font-weight: 700; }
+.youtube-guide .mini-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+}
+.youtube-guide .mini-frame b { color: var(--ind); }
+.youtube-guide .mini-frame.is-teal b { color: var(--teal); }
+.youtube-guide .timeline-track { display: flex; align-items: center; gap: 5px; margin: 4px 0; }
+.youtube-guide .clip-block { flex: 1; padding: 8px 10px; border: 1px solid transparent; border-radius: 8px; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.4; }
+.youtube-guide .clip-block.a { border-color: #d7d3f8; background: var(--ind-s); color: var(--ind); }
+.youtube-guide .clip-block.b { border-color: #bae6fd; background: var(--teal-s); color: var(--teal); }
+.youtube-guide .clip-block.xfade { flex: 0 0 auto; padding: 6px 8px; border-color: #fde68a; background: var(--amber-s); color: var(--amber); font-size: 10.5px; }
+.youtube-guide .clip-block.gap { flex: 0 0 auto; padding: 6px 8px; border: 1px dashed #cbd5e1; background: #f3f4f6; color: var(--soft); font-size: 10.5px; }
+
+/* 다이어그램 패널 및 오디오 마스터링 표 */
+.youtube-guide .diagram-panel { display: flex; flex-direction: column; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--sh); }
+.youtube-guide .diagram-panel.is-spaced { margin-bottom: 16px; }
+.youtube-guide .diagram-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; color: var(--soft); font-size: 12px; font-weight: 700; }
+.youtube-guide .yt-table-wrap { border: 1px solid var(--line); border-radius: 16px; background: #fff; box-shadow: var(--sh); overflow: hidden; }
+.youtube-guide .yt-table-wrap table { width: 100%; border-collapse: collapse; }
+.youtube-guide .yt-table-wrap th { padding: 11px 14px; border-bottom: 1px solid var(--line); background: #fbfbfd; color: var(--soft); font-size: 12.5px; font-weight: 700; text-align: left; }
+.youtube-guide .yt-table-wrap td { padding: 12px 14px; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 13.2px; line-height: 1.58; vertical-align: middle; }
+.youtube-guide .yt-table-wrap tbody tr:last-child td { border-bottom: 0; }
+.youtube-guide .yt-table-wrap td b { color: var(--ink); }
+.youtube-guide .token { display: inline-block; padding: 3px 9px; border-radius: 7px; background: var(--ind-s); color: var(--ind); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.youtube-guide .token.teal { background: var(--teal-s); color: var(--teal); }
+.youtube-guide .token.green { background: var(--green-s); color: var(--green); }
+.youtube-guide .token.amber { background: var(--amber-s); color: var(--amber); }
+
+/* 8번 슬라이드 업로드 & SEO 스택/프리뷰 */
+.youtube-guide .yt-stack { display: flex; flex-direction: column; gap: 12px; }
+.youtube-guide .yt-stack > .card { padding: 15px 18px; gap: 8px; }
+.youtube-guide .yt-stack > .card:nth-child(1) { --bar: var(--ind); }
+.youtube-guide .yt-stack > .card:nth-child(2) { --bar: var(--teal); }
+.youtube-guide .yt-stack > .card:nth-child(3) { --bar: var(--green); }
+.youtube-guide .yt-box { padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: #fbfbfd; color: var(--soft); font-size: 12.5px; line-height: 1.6; }
+.youtube-guide .yt-box b { color: var(--ink); }
+.youtube-guide .yt-desc-label { margin-top: 8px; }
+.youtube-guide .yt-desc-intro { margin-top: 2px; font-size: 12px; }
+.youtube-guide .yt-ts { margin-top: 8px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-family: Pretendard, monospace; font-size: 12px; line-height: 1.6; }
+.youtube-guide .yt-ts.is-compact { margin-top: 0; }
+.youtube-guide .yt-hashtags { margin-top: 8px; color: var(--ind); font-size: 12px; font-weight: 700; }
+.youtube-guide .yt-tags-wrap { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.youtube-guide .yt-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.youtube-guide .yt-tag { padding: 3px 9px; border-radius: 6px; background: var(--ind-s); color: var(--ind); font-size: 11.5px; font-weight: 600; }
+
+/* 9번 슬라이드 트러블슈팅 비교 행 */
+.youtube-guide .trouble-rows { margin-top: 4px; }
+.youtube-guide .trouble-row { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; padding: 9px 12px; border-radius: 10px; font-size: 12.2px; font-weight: 700; }
+.youtube-guide .trouble-row.bad { background: var(--red-s); color: var(--red); }
+.youtube-guide .trouble-row.good { background: var(--green-s); color: var(--green); }
+.youtube-guide .trouble-row .tagr { margin-left: auto; font-size: 10.5px; font-weight: 700; opacity: 0.78; }
+
+/* 10번 슬라이드 인터랙티브 체크리스트 */
+.youtube-guide .progress-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.youtube-guide .progress-bar-bg { width: 140px; height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.youtube-guide .progress-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, var(--ind), var(--green)); transition: width 0.25s ease; }
+.youtube-guide .reset-btn {
+  padding: 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--soft);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.youtube-guide .reset-btn:hover, .youtube-guide .reset-btn:focus-visible { border-color: var(--ind); color: var(--ind); }
+.youtube-guide .card ul.chk-list { display: flex; flex-direction: column; gap: 5px; margin: 0; padding-left: 0; list-style: none; }
+.youtube-guide .chk-item { display: flex; align-items: flex-start; gap: 9px; padding: 4px 6px; border-radius: 8px; color: var(--soft); font-size: 12.5px; line-height: 1.48; cursor: pointer; user-select: none; transition: background 0.15s ease; }
+.youtube-guide .chk-item:hover { background: var(--tint); }
+.youtube-guide .chk-item input { flex: none; width: 15px; height: 15px; margin-top: 2px; accent-color: var(--ind); cursor: pointer; }
+.youtube-guide .chk-item b { color: var(--ink); }
+.youtube-guide .chk-item.done { color: #9ca3af; text-decoration: line-through; }
+.youtube-guide .chk-item.done b { color: #9ca3af; }
+@media (max-width: 980px) {
+  .youtube-guide .slide-head { align-items: flex-start; }
+  .youtube-guide .timeline-track, .youtube-guide .al-col-row, .youtube-guide .mini-frame-row { flex-direction: column; align-items: stretch; }
+  .youtube-guide .yt-table-wrap { overflow: visible; border: 0; background: transparent; box-shadow: none; }
+  .youtube-guide .yt-table-wrap table, .youtube-guide .yt-table-wrap thead, .youtube-guide .yt-table-wrap tbody, .youtube-guide .yt-table-wrap tr, .youtube-guide .yt-table-wrap th, .youtube-guide .yt-table-wrap td { display: block; }
+  .youtube-guide .yt-table-wrap thead { display: none; }
+  .youtube-guide .yt-table-wrap tr { margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: var(--sh); }
+  .youtube-guide .yt-table-wrap td { padding: 3px 0; border-bottom: 0; }
+}

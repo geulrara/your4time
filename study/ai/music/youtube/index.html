@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>유튜브 1시간 BGM 플레이리스트 제작 가이드 | 소중한네시간</title>
+    <meta
+      name="description"
+      content="프롬프트 설계부터 SUNO AI 음원 생성, 16:9 루프 비주얼 제작, -14 LUFS 오디오 마스터링 및 크로스페이드 편집, 유튜브 스튜디오 SEO 업로드까지 4단계 실무 가이드입니다." />
+    <meta name="keywords" content="소중한네시간, 유튜브 플레이리스트, BGM 제작, SUNO, -14 LUFS, 크로스페이드, 유튜브 SEO, 타임스탬프" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <meta name="application-name" content="소중한네시간" />
+    <meta name="apple-mobile-web-app-title" content="소중한네시간" />
+    <link rel="canonical" href="https://geulrara.github.io/your4time/study/ai/music/youtube/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="소중한네시간" />
+    <meta property="og:title" content="유튜브 1시간 BGM 플레이리스트 제작 가이드 | 소중한네시간" />
+    <meta property="og:description" content="YOUTUBE × AI BGM 플레이리스트 기획, 음원 생성, 루프 영상, 마스터링, SEO 업로드 전 과정을 정리했습니다." />
+    <meta property="og:url" content="https://geulrara.github.io/your4time/study/ai/music/youtube/" />
+    <meta property="og:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <meta property="og:image:width" content="406" />
+    <meta property="og:image:height" content="432" />
+    <meta property="og:image:alt" content="소중한네시간 로고 심볼" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="유튜브 1시간 BGM 플레이리스트 제작 가이드 | 소중한네시간" />
+    <meta name="twitter:description" content="기획부터 SUNO 음원, 비주얼 제작, 오디오 마스터링, 유튜브 SEO 업로드와 체크리스트까지 확인하세요." />
+    <meta name="twitter:image" content="https://geulrara.github.io/your4time/assets/img/logo_symbol.png" />
+    <link rel="stylesheet" href="../../../../assets/css/style.css" />
+    <link rel="stylesheet" href="../music.css" />
+    <link rel="stylesheet" href="youtube.css" />
+    <link rel="icon" type="image/png" href="../../../../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../../../../assets/img/logo_symbol.png" />
+  </head>
+  <body>
+    <div class="bar"></div>
+    <a class="brand-mark" href="../../../../index.html" aria-label="소중한네시간 홈"><img src="../../../../assets/img/logo.svg" alt="" /></a>
+
+    <main class="deck music-guide youtube-guide" id="deck">
+      <!-- [START] 01 표지 -->
+      <section class="slide on">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              YOUTUBE × AI / BGM PLAYLIST
+            </p>
+            <h1>BGM 플레이리스트<br /><em>생성부터 편집까지</em></h1>
+            <p class="lede">AI 음원·비주얼 생성부터 오디오 편집, 유튜브 SEO 업로드까지 전 과정을 순서대로 실습합니다.</p>
+          </header>
+          <div class="chips">
+            <span class="chip"
+              ><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              기획 &amp; SUNO 음원</span
+            >
+            <span class="chip"
+              ><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              16:9 이미지 &amp; 루프 영상</span
+            >
+            <span class="chip"
+              ><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              -14 LUFS 마스터링 &amp; 렌더링</span
+            >
+            <span class="chip"
+              ><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              타임스탬프 &amp; SEO 업로드</span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- [END] 01 표지 -->
+
+      <!-- [START] 02 전체 로드맵 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+              </svg>
+              WORKFLOW OVERVIEW
+            </p>
+            <div class="slide-head">
+              <h2>BGM 제작 진행 로드맵</h2>
+              <div class="badge-pill">핵심 체크포인트</div>
+            </div>
+          </header>
+          <div class="g g4 compact">
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag">STAGE 01 · 1~2단계</span>
+                <h3>기획 및 음원 생성</h3>
+              </div>
+              <ul>
+                <li>참고 유튜브 링크 및 사용 목적(테마) 확정</li>
+                <li><b>1단계 프롬프트</b>로 테마 A·B·C·D 영문 프롬프트 확보</li>
+                <li><b>2단계 프롬프트</b>로 곡 수 및 25곡 배치표 확보</li>
+                <li>SUNO Custom Mode 음원 생성(25곡/13곡) 및 <code>[Outro]</code> 점검</li>
+              </ul>
+              <div class="foot-note">핵심 산출물: 25곡 배치표 + 마스터 음원 파일</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag t">STAGE 02 · 3단계</span>
+                <h3>비주얼 제작</h3>
+              </div>
+              <ul>
+                <li><b>3단계 프롬프트</b>로 이미지·영상 프롬프트 및 제목 추천 확보</li>
+                <li>이미지 생성 AI로 <b>16:9 메인 이미지</b> 생성 (텍스트 여백 확인)</li>
+                <li>Image-to-Video로 <b>5~10초 루프 영상</b> 생성</li>
+                <li>썸네일 텍스트 얹기 및 최종 썸네일 저장</li>
+              </ul>
+              <div class="foot-note">핵심 산출물: 5~10초 루프 영상 + 최종 썸네일</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag g">STAGE 03 · 편집</span>
+                <h3>영상 편집 및 렌더링</h3>
+              </div>
+              <ul>
+                <li>모든 음원 앞뒤 무음(Silence) 제거</li>
+                <li>전체 음원 음량 평준화 (<b>-14 LUFS</b> 기준)</li>
+                <li>크로스페이드(<b>2~4초, Constant Power</b>) / 여백(<b>0.5~1초</b>)</li>
+                <li>루프 1시간 반복 배치, 렌더링 및 실제 시작 시간 메모</li>
+              </ul>
+              <div class="foot-note">핵심 산출물: 1시간 마스터 영상 + 실측 타임코드</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag n">STAGE 04 · 4단계</span>
+                <h3>업로드 및 SEO 최적화</h3>
+              </div>
+              <ul>
+                <li><b>4단계 프롬프트</b>로 설명란·타임스탬프·SEO 태그 확보</li>
+                <li>첫 줄 <code>00:00</code> 확인 및 실측 시작 시간 반영</li>
+                <li>제목, 썸네일, 설명란(도입부+타임스탬프+해시태그) 입력</li>
+                <li>스튜디오 태그 입력, 공개 설정 및 챕터 표시 점검</li>
+              </ul>
+              <div class="foot-note">핵심 산출물: SEO 최적화 완료 유튜브 게시물</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 02 전체 로드맵 -->
+
+      <!-- [START] 03 기획 확정 및 1~2단계 프롬프트 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              STAGE 01: PLANNING &amp; PROMPTING
+            </p>
+            <div class="slide-head">
+              <h2>기획 확정 및 1~2단계 프롬프트 설계</h2>
+              <div class="badge-pill">테마 A·B·C·D &amp; 25곡 배치표</div>
+            </div>
+          </header>
+          <div class="g g3 compact">
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <circle cx="12" cy="12" r="6" />
+                  <circle cx="12" cy="12" r="2" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>01 / 레퍼런스 및 테마 확정</h3>
+                <p>
+                  제작의 기준점이 되는 <b>참고 유튜브 링크</b>와 시청자의 <b>사용 목적(테마)</b>을 먼저 확정합니다. 작업·독서·카페·수면 등 타깃 상황이 명확해야 이후 프롬프트의 톤이 흔들리지 않습니다.
+                </p>
+              </div>
+              <div class="pill-row">
+                <span class="mini-pill">참고 링크 분석</span>
+                <span class="mini-pill">청취 목적 확정</span>
+              </div>
+              <div class="foot-note">체크포인트: 참고 유튜브 링크 및 사용 목적(테마) 확정</div>
+            </div>
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>02 / 1단계 프롬프트 (테마 A~D)</h3>
+                <p>1단계 프롬프트를 입력해 1시간 동안 지루하지 않게 분위기를 이끌어갈 <b>테마 A, B, C, D 4가지 영문 프롬프트</b>를 확보합니다.</p>
+              </div>
+              <div class="pill-row">
+                <span class="mini-pill is-ind">Theme A</span>
+                <span class="mini-pill is-teal">Theme B</span>
+                <span class="mini-pill is-amber">Theme C</span>
+                <span class="mini-pill is-green">Theme D</span>
+              </div>
+              <div class="foot-note">체크포인트: 1단계 프롬프트 입력 후 테마 A, B, C, D 영문 프롬프트 확보</div>
+            </div>
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6" />
+                  <line x1="8" y1="12" x2="21" y2="12" />
+                  <line x1="8" y1="18" x2="21" y2="18" />
+                  <line x1="3" y1="6" x2="3.01" y2="6" />
+                  <line x1="3" y1="12" x2="3.01" y2="12" />
+                  <line x1="3" y1="18" x2="3.01" y2="18" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>03 / 2단계 프롬프트 (25곡 배치표)</h3>
+                <p>2단계 프롬프트를 입력해 <b>테마별 필요 곡 수</b>와 전체 흐름이 설계된 <b>25곡 배치표</b>를 확보합니다. 편집 단계의 트랙 정렬과 크로스페이드/여백 구간의 설계도가 됩니다.</p>
+              </div>
+              <div class="pill-row">
+                <span class="mini-pill">테마별 곡 수 산정</span>
+                <span class="mini-pill">25곡 순서 배치표</span>
+              </div>
+              <div class="foot-note">체크포인트: 2단계 프롬프트 입력 후 테마별 필요 곡 수 및 25곡 배치표 확보</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 03 기획 확정 및 1~2단계 프롬프트 -->
+
+      <!-- [START] 04 SUNO 음원 생성 및 검수 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18V5l12-2v13" />
+                <circle cx="6" cy="18" r="3" />
+                <circle cx="18" cy="16" r="3" />
+              </svg>
+              STAGE 01: AUDIO GENERATION
+            </p>
+            <div class="slide-head">
+              <h2>SUNO Custom Mode 음원 생성 및 엔딩 검수</h2>
+              <div class="badge-pill">25곡 풀세트 / 13곡 루프 전략</div>
+            </div>
+          </header>
+          <div class="g g2 compact">
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag">01 / SUNO Custom Mode</span>
+                <h3>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 18V5l12-2v13" />
+                    <circle cx="6" cy="18" r="3" />
+                    <circle cx="18" cy="16" r="3" />
+                  </svg>
+                  테마별 음원 생성 및 다운로드
+                </h3>
+              </div>
+              <ul>
+                <li><b>Custom Mode 활용:</b> 1단계에서 확보한 테마 A~D 영문 프롬프트를 Style 입력란에 정확히 적용</li>
+                <li><b>목표 곡 수 확보:</b> 1시간 기준 <b>총 25곡</b>(전곡 신규) 또는 <b>13곡</b>(효율 구성)을 테마별 필요 수량에 맞춰 생성 및 다운로드</li>
+                <li><b>파일 정리:</b> 다운로드 시 테마명과 트랙 번호를 파일명에 반영하면 3단계 편집 속도가 빨라짐</li>
+              </ul>
+              <div class="mockbox">
+                <div class="mockbox-head"><b>SUNO Custom Mode 생성 규모 선택</b><span>1 Hour Target</span></div>
+                <div class="al-frame">
+                  <div class="al-frame-head"><span>테마 A · B · C · D 분배</span><span>Custom Mode</span></div>
+                  <div class="al-col-row">
+                    <div class="al-col">풀 오리지널 구성<span>총 25곡 생성 (약 60분+)</span></div>
+                    <div class="al-col">효율 반복 구성<span>총 13곡 생성 (전반+후반)</span></div>
+                  </div>
+                </div>
+                <div class="mockbox-foot"><span>↳ 2단계 배치표의 테마별 곡 수와 일치 여부 확인</span><span class="accent-txt">WAV / MP3 확보</span></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag t">02 / Transition Quality Check</span>
+                <h3>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  여백 전환 구간 직전 곡 [Outro] 검수
+                </h3>
+              </div>
+              <ul>
+                <li><b>숨 고르기 구간:</b> 분위기(테마)가 크게 전환되는 지점에는 크로스페이드 대신 <b>0.5~1초 여백</b>을 배치</li>
+                <li><b>깔끔한 엔딩 필수:</b> 여백 직전 곡이 뚝 끊기지 않도록 곡 말미에 자연스러운 페이드·종지(<code>[Outro]</code>)가 있는지 반드시 청음 검수</li>
+                <li><b>불량 트랙 교체:</b> 끝부분이 급격히 잘리거나 노이즈가 섞인 음원은 즉시 재생성 또는 트랙 위치 조정</li>
+              </ul>
+              <div class="mockbox">
+                <div class="mockbox-head"><b>전환 구간 직전 트랙 검수 구조</b><span>[Outro] Check</span></div>
+                <div class="dashed-box">
+                  <span class="tag-teal">Theme A 마지막 곡 → 여백(숨 고르기) → Theme B 첫 곡</span>
+                  <div class="timeline-track">
+                    <div class="clip-block a">Track #06<br />[Outro] 깔끔한 종지</div>
+                    <div class="clip-block gap">0.5~1초<br />여백</div>
+                    <div class="clip-block b">Track #07<br />새 테마 시작</div>
+                  </div>
+                </div>
+                <div class="mockbox-foot"><span>↳ 갑작스러운 끊김 없는 자연스러운 분위기 환기</span><span class="accent-txt">Quality Pass</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 04 SUNO 음원 생성 및 검수 -->
+
+      <!-- [START] 05 비주얼 제작 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              STAGE 02: VISUAL PRODUCTION
+            </p>
+            <div class="slide-head">
+              <h2>비주얼 제작 4단계 프로세스 (3단계)</h2>
+              <div class="badge-pill">16:9 이미지 · 루프 영상 · 썸네일</div>
+            </div>
+          </header>
+          <div class="g g4 compact">
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag">STEP 01 · 3단계 프롬프트</span>
+                <h3>비주얼 &amp; 제목 기획</h3>
+              </div>
+              <ul>
+                <li><b>3단계 프롬프트</b> 입력으로 이미지·영상용 영문 프롬프트 확보</li>
+                <li>클릭률(CTR)을 고려한 <b>유튜브 제목 추천안</b> 함께 확보</li>
+                <li>음원 분위기와 시각적 톤앤매너 일치 여부 점검</li>
+              </ul>
+              <div class="foot-note">확보 항목: 이미지·영상 프롬프트 + 제목 추천</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag t">STEP 02 · 16:9 Ratio</span>
+                <h3>메인 이미지 생성</h3>
+              </div>
+              <ul>
+                <li>이미지 생성 AI로 유튜브 표준 <b>16:9 비율</b> 메인 이미지 생성</li>
+                <li><b>텍스트 여백 확인:</b> 썸네일 문구가 들어갈 상단·좌우 빈 공간(Negative Space) 필수 확보</li>
+                <li>고해상도 원본 저장</li>
+              </ul>
+              <div class="foot-note">핵심 체크: 16:9 비율 &amp; 텍스트 안전 여백</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag g">STEP 03 · Image-to-Video</span>
+                <h3>5~10초 루프 영상 생성</h3>
+              </div>
+              <ul>
+                <li>생성된 메인 이미지를 영상 생성 AI(<b>Image-to-Video</b>)에 입력</li>
+                <li>눈·비·촛불·김·조명 흔들림 등 은은한 움직임의 <b>5~10초 클립</b> 생성</li>
+                <li>과한 카메라 이동을 피해 1시간 반복 시 이질감 최소화</li>
+              </ul>
+              <div class="foot-note">목표 분량: 자연스러운 5~10초 모션 클립</div>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag n">STEP 04 · Thumbnail</span>
+                <h3>썸네일 텍스트 &amp; 저장</h3>
+              </div>
+              <ul>
+                <li>메인 이미지의 확보된 여백 위에 핵심 타이틀 텍스트 배치</li>
+                <li>모바일 작은 화면에서도 읽히는 <b>명도 대비와 가독성</b> 확인</li>
+                <li>최종 썸네일 파일(PNG/JPG) 저장 및 별도 보관</li>
+              </ul>
+              <div class="foot-note">최종 산출물: 업로드용 최종 썸네일 이미지</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 05 비주얼 제작 -->
+
+      <!-- [START] 06 오디오 정제 및 음량 평준화 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              STAGE 03: AUDIO MASTERING &amp; SEQUENCING
+            </p>
+            <div class="slide-head">
+              <h2>오디오 정제, 음량 평준화 및 트랙 배치 규격</h2>
+              <div class="badge-pill">유튜브 표준 -14 LUFS</div>
+            </div>
+          </header>
+          <div class="slide-scroll-body">
+            <div class="diagram-panel is-spaced">
+              <div class="diagram-title"><span>타임라인 오디오 연결 구조 (크로스페이드 vs 숨 고르기 여백)</span><span>-14 LUFS Normalized</span></div>
+              <div class="timeline-track">
+                <div class="clip-block a">Track 01 (무음 제거)</div>
+                <div class="clip-block xfade">Crossfade<br />2~4초 (Constant Power)</div>
+                <div class="clip-block a">Track 02 ([Outro])</div>
+                <div class="clip-block gap">숨 고르기 여백<br />0.5~1초</div>
+                <div class="clip-block b">Track 03 (새 테마)</div>
+              </div>
+            </div>
+            <div class="yt-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>편집 단계</th>
+                    <th>핵심 기준값</th>
+                    <th>작업 내용 및 목적</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><b>1. 무음(Silence) 제거</b></td>
+                    <td><span class="token">앞뒤 0초 정밀 트리밍</span></td>
+                    <td>모든 음원 파일의 시작과 끝에 불필요하게 남은 무음 구간을 잘라내어 트랙 간 리듬 처짐을 방지</td>
+                  </tr>
+                  <tr>
+                    <td><b>2. 음량 평준화</b></td>
+                    <td><span class="token teal">-14 LUFS 기준</span></td>
+                    <td>유튜브 표준 라우드니스(-14 LUFS)로 전체 트랙 볼륨을 통일해 곡이 바뀔 때 소리가 튀거나 작아지는 현상 제거</td>
+                  </tr>
+                  <tr>
+                    <td><b>3. 크로스페이드 연결</b></td>
+                    <td><span class="token amber">2~4초 · Constant Power</span></td>
+                    <td>2단계 배치표 순서대로 정렬 후 동일 분위기 곡 사이는 Constant Power 커브로 2~4초 부드럽게 중첩 연결</td>
+                  </tr>
+                  <tr>
+                    <td><b>4. 여백(숨 고르기)</b></td>
+                    <td><span class="token green">0.5~1초 간격</span></td>
+                    <td>테마가 전환되는 구간은 <code>[Outro]</code> 확인된 곡 뒤에 0.5~1초 짧은 여백을 두어 청각적 리셋 유도</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 06 오디오 정제 및 음량 평준화 -->
+
+      <!-- [START] 07 배경 루프 영상 및 최종 렌더링 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+              STAGE 03: VIDEO LOOPING &amp; RENDERING
+            </p>
+            <div class="slide-head">
+              <h2>1시간 배경 루프 배치 및 최종 렌더링</h2>
+              <div class="badge-pill">이음새 없는 루프 + 타임코드 기록</div>
+            </div>
+          </header>
+          <div class="g g2 compact">
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag">01 / Background Video Loop</span>
+                <h3>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="17 1 21 5 17 9" />
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                    <polyline points="7 23 3 19 7 15" />
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                  </svg>
+                  배경 루프 영상 1시간 반복 배치
+                </h3>
+              </div>
+              <ul>
+                <li><b>방법 A — 크로스 디졸브:</b> 클립과 클립 이음새에 <b>0.5~1초 크로스 디졸브(Cross Dissolve)</b>를 적용해 화면 전환을 부드럽게 녹임</li>
+                <li><b>방법 B — 정방향 + 역재생:</b> 원본 클립 뒤에 역재생(Reverse) 클립을 번갈아 이어 붙여 핑퐁(Ping-Pong) 루프 구현</li>
+                <li><b>1시간 확장:</b> 이음새가 자연스러운 기본 루프 세트를 만든 뒤 1시간 오디오 길이에 맞춰 반복 복제</li>
+              </ul>
+              <div class="mockbox">
+                <div class="mockbox-head"><b>루프 이음새 처리 2가지 표준 기법</b><span>Seamless 1H Loop</span></div>
+                <div class="mini-frame-row">
+                  <div class="mini-frame"><b>크로스 디졸브 방식</b><span>클립 + [0.5~1초 디졸브] + 클립</span></div>
+                  <div class="mini-frame is-teal"><b>정방향 + 역재생 방식</b><span>정방향(▶) + 역재생(◀) 반복</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag t">02 / Final Render &amp; Timestamp Log</span>
+                <h3>
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  최종 렌더링 및 실측 시작 시간 메모
+                </h3>
+              </div>
+              <ul>
+                <li><b>최종 1시간 렌더링:</b> 오디오 트랙과 1시간 루프 영상을 동기화해 최종 마스터 영상 파일로 출력</li>
+                <li><b>실제 시작 시간(분:초) 메모:</b> 크로스페이드(2~4초)와 무음 제거로 인해 곡 시작 시점이 당겨지므로, <b>타임라인 기준 각 곡의 실제 시작 시간</b>을 정확히 기록</li>
+                <li><b>4단계 연동:</b> 메모한 실측 시간은 다음 단계 유튜브 설명란 타임스탬프 수정에 즉시 사용</li>
+              </ul>
+              <div class="mockbox">
+                <div class="mockbox-head"><b>타임라인 실측 시작 시간 메모 예시</b><span>MM:SS Format</span></div>
+                <div class="yt-ts is-compact">
+                  00:00 Track 01 (첫 곡은 반드시 00:00)<br />
+                  02:34 Track 02 (크로스페이드 반영 실측값)<br />
+                  05:12 Track 03 ... → 25곡 전체 분:초 기록
+                </div>
+                <div class="mockbox-foot"><span>↳ 편집 프로그램 닫기 전 타임코드 메모 완료 필수</span><span class="accent-txt">Render Done</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 07 배경 루프 영상 및 최종 렌더링 -->
+
+      <!-- [START] 08 유튜브 업로드 및 SEO 최적화 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              STAGE 04: YOUTUBE UPLOAD &amp; SEO
+            </p>
+            <div class="slide-head">
+              <h2>유튜브 업로드 및 SEO 최적화 (4단계)</h2>
+              <div class="badge-pill">설명란 · 타임스탬프 · 태그 · 챕터 점검</div>
+            </div>
+          </header>
+          <div class="g g2 compact">
+            <div class="yt-stack">
+              <div class="card">
+                <div class="card-heading">
+                  <span class="tag">01 / 4단계 프롬프트 &amp; 실측 타임스탬프</span>
+                  <h3>메타데이터 확보 및 시간 보정</h3>
+                  <p>
+                    <b>4단계 프롬프트</b>를 입력해 설명란 도입부, 25곡 타임스탬프 초안, SEO 태그 세트를 확보합니다. 이후 타임스탬프 첫 줄이 <code>00:00</code>인지 확인하고
+                    <b>실제 편집본 기준 시작 시간</b>으로 모두 수정합니다.
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-heading">
+                  <span class="tag t">02 / 유튜브 스튜디오 입력</span>
+                  <h3>제목 · 썸네일 · 설명란 · 태그 등록</h3>
+                  <p>
+                    유튜브 스튜디오에서 <b>영상 제목</b>과 <b>최종 썸네일</b>을 등록하고, 설명란에 <b>[도입부 + 타임스탬프 + 해시태그]</b>를 입력합니다. 하단 <b>'태그(Tags)' 입력란</b>에는 확보한 SEO
+                    키워드 세트를 붙여넣습니다.
+                  </p>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-heading">
+                  <span class="tag g">03 / 공개 설정 &amp; 최종 검수</span>
+                  <h3>업로드 및 챕터 정상 표시 점검</h3>
+                  <p>공개 설정(공개 / 예약 / 일부공개)을 최종 확인한 뒤 게시하고, 재생바(Scrubber)에 <b>25곡 챕터 구간이 정상적으로 분할 표시</b>되는지 직접 재생하여 점검합니다.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card diagram-panel">
+              <div class="diagram-title"><span>YouTube Studio 입력 구조 프리뷰</span><span>SEO Checklist</span></div>
+              <div class="yt-box">
+                <div><b>제목:</b> [3단계 추천 제목 중 최적안 선택 입력]</div>
+                <div class="yt-desc-label"><b>설명란 구성:</b></div>
+                <div class="yt-desc-intro">① 도입부 (청취 상황·무드 안내 및 핵심 키워드 포함)</div>
+                <div class="yt-ts">
+                  ② 타임스탬프 (챕터 활성화 조건)<br />
+                  <b>00:00</b> 01. Opening Track Title<br />
+                  <b>02:34</b> 02. Second Track Title<br />
+                  ... (실제 편집본 기준 분:초 수정 완료)
+                </div>
+                <div class="yt-hashtags">③ #플레이리스트 #작업BGM #1시간음악</div>
+                <div class="yt-tags-wrap">
+                  <b>스튜디오 '태그(Tags)' 입력란:</b>
+                  <div class="yt-tags">
+                    <span class="yt-tag">SEO 키워드 1</span>
+                    <span class="yt-tag">SEO 키워드 2</span>
+                    <span class="yt-tag">장르/분위기 키워드</span>
+                    <span class="yt-tag">상황별 키워드</span>
+                  </div>
+                </div>
+              </div>
+              <div class="foot-note">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                게시 직후 영상 하단 타임스탬프 클릭 및 재생바 챕터 분할 정상 작동 여부 필수 확인
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 08 유튜브 업로드 및 SEO 최적화 -->
+
+      <!-- [START] 09 제작 실수 방지 핵심 점검 TOP 3 -->
+      <section class="slide">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+              QUALITY CONTROL
+            </p>
+            <div class="slide-head">
+              <h2>제작 실수 방지 핵심 점검 TOP 3</h2>
+              <div class="badge-pill">완성도 결정 포인트</div>
+            </div>
+          </header>
+          <div class="g g3 compact">
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>01 / 음량 튐 &amp; 부자연스러운 전환</h3>
+                <p><b>원인:</b> 곡별 볼륨 편차를 방치하거나 무음 제거 없이 연결해 전환 구간이 어색한 경우</p>
+              </div>
+              <div class="trouble-rows">
+                <div class="trouble-row bad">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  원본 그대로 배치<span class="tagr">주의</span>
+                </div>
+                <div class="trouble-row good">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  -14 LUFS + Constant Power<span class="tagr">권장</span>
+                </div>
+              </div>
+              <div class="foot-note"><b>해결책:</b> 앞뒤 무음 제거 후 <span class="token">-14 LUFS</span> 평준화 및 2~4초 크로스페이드 / 0.5~1초 여백을 정확히 구분 적용하세요.</div>
+            </div>
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="17 1 21 5 17 9" />
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                  <polyline points="7 23 3 19 7 15" />
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>02 / 배경 루프 이음새 끊김</h3>
+                <p><b>원인:</b> 5~10초 루프 영상을 단순 복사·붙여넣기만 하여 매 주기마다 화면이 뚝 끊기는 경우</p>
+              </div>
+              <div class="trouble-rows">
+                <div class="trouble-row bad">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  단순 컷 반복 배치<span class="tagr">주의</span>
+                </div>
+                <div class="trouble-row good">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  디졸브 / 정방향+역재생<span class="tagr">권장</span>
+                </div>
+              </div>
+              <div class="foot-note">
+                <b>해결책:</b> 이음새에 <span class="token teal">0.5~1초 크로스 디졸브</span> 또는 <span class="token teal">정방향+역재생</span>을 적용해 시선 방해를 없애세요.
+              </div>
+            </div>
+            <div class="card">
+              <div class="icon-badge">
+                <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+              </div>
+              <div class="card-heading">
+                <h3>03 / 유튜브 챕터 미표시 오류</h3>
+                <p><b>원인:</b> 타임스탬프 첫 줄이 00:00으로 시작하지 않거나, AI 추정 시간을 그대로 붙여넣은 경우</p>
+              </div>
+              <div class="trouble-rows">
+                <div class="trouble-row bad">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                  </svg>
+                  00:00 누락 / 오차 시간<span class="tagr">오류</span>
+                </div>
+                <div class="trouble-row good">
+                  <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  00:00 시작 + 실측 분:초<span class="tagr">해결</span>
+                </div>
+              </div>
+              <div class="foot-note"><b>해결책:</b> 첫 줄 <code>00:00</code>을 반드시 유지하고 최종 편집 타임라인의 <span class="token green">실제 시작 시간</span>으로 보정하세요.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 09 제작 실수 방지 핵심 점검 TOP 3 -->
+
+      <!-- [START] 10 인터랙티브 제작 진행 체크리스트 -->
+      <section class="slide" id="checklist">
+        <div class="in">
+          <header class="slide-header">
+            <p class="eb">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+              INTERACTIVE CHECKLIST
+            </p>
+            <div class="slide-head">
+              <h2>제작 진행 체크리스트 (실무 점검표)</h2>
+              <div class="progress-wrap">
+                <div class="badge-pill" id="progressText">0 / 19 완료 (0%)</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progressFill"></div></div>
+                <button class="reset-btn" id="resetChk" type="button">초기화</button>
+              </div>
+            </div>
+          </header>
+          <div class="g g2 compact">
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag">1. 기획 및 음원 생성 (1~2단계)</span>
+              </div>
+              <ul class="chk-list">
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c1" /><span>참고 유튜브 링크 및 사용 목적(테마) 확정</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c2" /><span><b>1단계 프롬프트</b> 입력 후 테마 A, B, C, D 영문 프롬프트 확보</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c3" /><span><b>2단계 프롬프트</b> 입력 후 테마별 필요 곡 수 및 25곡 배치표 확보</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c4" /><span>SUNO Custom Mode에서 테마별 음원 생성 및 다운로드 (총 25곡 또는 13곡)</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c5" /><span>여백(숨 고르기) 전환 구간 직전 곡은 깔끔한 엔딩(<code>[Outro]</code>) 확인</span></label>
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag t">2. 비주얼 제작 (3단계)</span>
+              </div>
+              <ul class="chk-list">
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c6" /><span><b>3단계 프롬프트</b> 입력 후 이미지·영상 프롬프트 및 제목 추천 확보</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c7" /><span>이미지 생성 AI로 16:9 메인 이미지 생성 (텍스트 여백 확인)</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c8" /><span>생성된 이미지를 영상 생성 AI(Image-to-Video)에 넣어 5~10초 루프 영상 생성</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c9" /><span>썸네일 텍스트 얹기 및 최종 썸네일 저장</span></label>
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag g">3. 영상 편집 및 렌더링</span>
+              </div>
+              <ul class="chk-list">
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c10" /><span>모든 음원 앞뒤 무음(Silence) 제거</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c11" /><span>전체 음원 음량 평준화 (<b>-14 LUFS</b> 기준)</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c12" /><span>2단계 배치표대로 트랙 정렬 및 크로스페이드(<b>2~4초, Constant Power</b>) / 여백(<b>0.5~1초</b>) 적용</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c13" /><span>배경 루프 영상 1시간 반복 배치 (이음새 <b>0.5~1초 크로스 디졸브</b> 또는 <b>정방향+역재생</b>)</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c14" /><span>최종 1시간 영상 렌더링 및 각 곡의 실제 시작 시간(분:초) 메모</span></label>
+                </li>
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-heading">
+                <span class="tag n">4. 유튜브 업로드 및 SEO 최적화 (4단계)</span>
+              </div>
+              <ul class="chk-list">
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c15" /><span><b>4단계 프롬프트</b> 입력 후 설명란, 25곡 타임스탬프, SEO 태그 확보</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"
+                    ><input type="checkbox" data-id="c16" /><span>타임스탬프 첫 줄 <code>00:00</code> 확인 및 실제 편집본 기준 시작 시간으로 수정</span></label
+                  >
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c17" /><span>유튜브 영상 제목, 썸네일, 설명란(도입부 + 타임스탬프 + 해시태그) 입력</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c18" /><span>유튜브 스튜디오 '태그(Tags)' 입력란에 SEO 키워드 세트 붙여넣기</span></label>
+                </li>
+                <li>
+                  <label class="chk-item"><input type="checkbox" data-id="c19" /><span>공개 설정 확인 후 최종 업로드 및 챕터 정상 표시 여부 점검</span></label>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- [END] 10 인터랙티브 제작 진행 체크리스트 -->
+    </main>
+
+    <button class="ab p" aria-label="이전 슬라이드">←</button>
+    <button class="ab n" aria-label="다음 슬라이드">→</button>
+    <div class="ft">AI × MUSIC · YOUTUBE BGM GUIDE</div>
+    <div class="pg"></div>
+    <nav class="nav" aria-label="슬라이드 이동"></nav>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="../../../../assets/js/slides.js"></script>
+    <script>
+      (() => {
+        const STORAGE_KEY = "yt_bgm_checklist_v1";
+        const checkboxes = [...document.querySelectorAll('.chk-item input[type="checkbox"]')];
+        const progressText = document.getElementById("progressText");
+        const progressFill = document.getElementById("progressFill");
+        const resetBtn = document.getElementById("resetChk");
+
+        function updateProgress() {
+          const doneCount = checkboxes.filter((cb) => cb.checked).length;
+          const pct = checkboxes.length ? Math.round((doneCount / checkboxes.length) * 100) : 0;
+          progressText.textContent = `${doneCount} / ${checkboxes.length} 완료 (${pct}%)`;
+          progressFill.style.width = `${pct}%`;
+          const state = {};
+          checkboxes.forEach((cb) => {
+            state[cb.dataset.id] = cb.checked;
+            cb.closest(".chk-item")?.classList.toggle("done", cb.checked);
+          });
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch {
+            // 저장이 차단된 환경에서도 체크 상태 표시는 계속 작동합니다.
+          }
+        }
+
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          checkboxes.forEach((cb) => {
+            if (saved[cb.dataset.id]) cb.checked = true;
+          });
+        } catch {
+          // 저장된 진행 상태가 없으면 기본 상태에서 시작합니다.
+        }
+
+        checkboxes.forEach((cb) => cb.addEventListener("change", updateProgress));
+        resetBtn?.addEventListener("click", () => {
+          checkboxes.forEach((cb) => {
+            cb.checked = false;
+          });
+          updateProgress();
+        });
+
+        updateProgress();
+      })();
+    </script>
+  </body>
+</html>
