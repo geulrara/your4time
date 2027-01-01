@@ -190,10 +190,10 @@
         <form id="guide-find-password-form" novalidate>
           <div id="guide-find-password-step1">
             <label class="guide-gate-label" for="guide-find-email">이메일 주소</label>
-            <input class="guide-auth-input" id="guide-find-email" type="email" placeholder="name@email.com" autocomplete="email" maxlength="120" />
+            <input class="guide-auth-input" id="guide-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
             <p class="guide-field-error" id="guide-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-find-phone">전화번호</label>
-            <input class="guide-auth-input" id="guide-find-phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20" />
+            <input class="guide-auth-input" id="guide-find-phone" type="tel" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="20" />
             <p class="guide-field-error" id="guide-find-phone-error" role="alert" hidden></p>
           </div>
           <div id="guide-find-password-step2" hidden>
@@ -269,7 +269,7 @@
           <label class="guide-gate-label" for="guide-auth-member-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-member-password" type="password" placeholder="영문·숫자 조합 8~32자" autocomplete="current-password" maxlength="32" />
           <p class="guide-field-error" id="guide-auth-member-password-error" role="alert" hidden></p>
-          <button class="guide-find-password-button" id="guide-auth-find-password" type="button" data-open-find-password hidden>비밀번호 찾기</button>
+          <button class="guide-find-password-button" id="guide-auth-find-password" type="button" hidden>비밀번호 찾기</button>
           <div id="guide-auth-password-confirm-field">
             <label class="guide-gate-label" for="guide-auth-password-confirm">비밀번호 확인</label>
             <input class="guide-auth-input" id="guide-auth-password-confirm" type="password" placeholder="비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
@@ -284,6 +284,25 @@
           <label class="guide-gate-label" for="guide-auth-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-password" type="password" placeholder="비밀번호" autocomplete="current-password" maxlength="80" />
           <p class="guide-field-error" id="guide-auth-password-error" role="alert" hidden></p>
+        </div>
+        <div id="guide-auth-find-fields" hidden>
+          <div id="guide-auth-find-step1">
+            <label class="guide-gate-label" for="guide-auth-find-email">이메일 주소</label>
+            <input class="guide-auth-input" id="guide-auth-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
+            <p class="guide-field-error" id="guide-auth-find-email-error" role="alert" hidden></p>
+            <label class="guide-gate-label" for="guide-auth-find-phone">전화번호</label>
+            <input class="guide-auth-input" id="guide-auth-find-phone" type="tel" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="20" />
+            <p class="guide-field-error" id="guide-auth-find-phone-error" role="alert" hidden></p>
+          </div>
+          <div id="guide-auth-find-step2" hidden>
+            <label class="guide-gate-label" for="guide-auth-find-new-password">새 비밀번호</label>
+            <input class="guide-auth-input" id="guide-auth-find-new-password" type="password" placeholder="영문·숫자 조합 8~32자" autocomplete="new-password" maxlength="32" />
+            <p class="guide-field-error" id="guide-auth-find-new-password-error" role="alert" hidden></p>
+            <label class="guide-gate-label" for="guide-auth-find-new-password-confirm">새 비밀번호 확인</label>
+            <input class="guide-auth-input" id="guide-auth-find-new-password-confirm" type="password" placeholder="새 비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
+            <p class="guide-field-error" id="guide-auth-find-new-password-confirm-error" role="alert" hidden></p>
+          </div>
+          <button class="guide-find-password-button" id="guide-auth-find-back" type="button">로그인으로 돌아가기</button>
         </div>
         <p class="guide-gate-error" id="guide-auth-error" role="alert" hidden></p>
         <div class="guide-gate-actions">
@@ -591,6 +610,7 @@
         const memberFields = document.querySelector("#guide-auth-member-fields");
         const adminFields = document.querySelector("#guide-auth-admin-fields");
         let authMode = "signup";
+        let authFindStep = 1;
 
 
         const fieldError = (id, message) => {
@@ -682,12 +702,21 @@
             signup: ["회원가입", "이름과 연락처, 이메일, 비밀번호를 입력하면 가입돼요.", "가입하기"],
             login: ["로그인", "가입한 이메일과 비밀번호를 입력해 주세요.", "로그인"],
             admin: ["관리자 로그인", "관리자 아이디와 비밀번호를 입력해 주세요.", "관리자 로그인"],
+            find: ["비밀번호 찾기", "가입할 때 작성한 이메일 주소와 전화번호를 입력해 주세요.", "정보 확인하기"],
           }[mode];
           authTitle.textContent = config[0];
           authDesc.textContent = config[1];
           authSubmit.textContent = config[2];
-          memberFields.hidden = mode === "admin";
+          memberFields.hidden = mode === "admin" || mode === "find";
           adminFields.hidden = mode !== "admin";
+          document.querySelector("#guide-auth-find-fields").hidden = mode !== "find";
+          if (mode === "find") {
+            authFindStep = 1;
+            document.querySelector("#guide-auth-find-step1").hidden = false;
+            document.querySelector("#guide-auth-find-step2").hidden = true;
+            ["guide-auth-find-email", "guide-auth-find-phone", "guide-auth-find-new-password", "guide-auth-find-new-password-confirm"]
+              .forEach((id) => { document.querySelector(`#${id}`).value = ""; });
+          }
           document.querySelector("#guide-auth-signup-fields").hidden = mode !== "signup";
           document.querySelector("#guide-auth-find-password").hidden = mode !== "login";
           document.querySelector("#guide-auth-password-confirm-field").hidden = mode !== "signup";
@@ -697,15 +726,83 @@
           clearFieldErrors();
           authPopup.hidden = false;
           const first = authPopup.querySelector(
-            mode === "admin" ? "#guide-auth-login-id" : mode === "signup" ? "#guide-auth-name" : "#guide-auth-email",
+            mode === "admin" ? "#guide-auth-login-id" : mode === "signup" ? "#guide-auth-name" : mode === "find" ? "#guide-auth-find-email" : "#guide-auth-email",
           );
           first.focus();
         };
         const closeAuth = () => { authPopup.hidden = true; };
+        document.querySelector("#guide-auth-find-password").addEventListener("click", () => openAuth("find"));
+        document.querySelector("#guide-auth-find-back").addEventListener("click", () => openAuth("login"));
 
         authForm.addEventListener("submit", async (event) => {
           event.preventDefault();
           authError.hidden = true;
+
+          if (authMode === "find") {
+            const value = (id) => document.querySelector(`#${id}`).value;
+            const email = value("guide-auth-find-email").trim();
+            const phone = value("guide-auth-find-phone").replace(/\D/g, "");
+            authSubmit.disabled = true;
+            try {
+              if (authFindStep === 1) {
+                const checks = [
+                  ["guide-auth-find-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "올바른 이메일 형식이 아니에요. (예: name@email.com)" : ""],
+                  ["guide-auth-find-phone", !/^01[016789]\d{8}$/.test(phone) ? "올바른 전화번호 11자리를 입력해 주세요." : ""],
+                ];
+                let firstInvalid = null;
+                checks.forEach(([id, message]) => {
+                  if (!fieldError(id, message) && !firstInvalid) firstInvalid = id;
+                });
+                if (firstInvalid) {
+                  document.querySelector(`#${firstInvalid}`).focus();
+                  return;
+                }
+                await api("/password-reset/verify", {
+                  method: "POST",
+                  body: JSON.stringify({ email, phone }),
+                });
+                authFindStep = 2;
+                document.querySelector("#guide-auth-find-step1").hidden = true;
+                document.querySelector("#guide-auth-find-step2").hidden = false;
+                authDesc.textContent = "정보가 일치해요. 사용할 새 비밀번호를 입력해 주세요.";
+                authSubmit.textContent = "비밀번호 변경하기";
+                document.querySelector("#guide-auth-find-new-password").focus();
+              } else {
+                const newPassword = value("guide-auth-find-new-password");
+                const newConfirm = value("guide-auth-find-new-password-confirm");
+                const checks = [
+                  ["guide-auth-find-new-password",
+                    !/^(?=.*[A-Za-z])(?=.*\d)\S{8,32}$/.test(newPassword)
+                      ? "비밀번호는 영문과 숫자를 조합해 8~32자로 입력해 주세요."
+                      : ""],
+                  ["guide-auth-find-new-password-confirm",
+                    newConfirm !== newPassword ? "입력하신 비밀번호와 일치하지 않아요." : ""],
+                ];
+                let firstInvalid = null;
+                checks.forEach(([id, message]) => {
+                  if (!fieldError(id, message) && !firstInvalid) firstInvalid = id;
+                });
+                if (firstInvalid) {
+                  document.querySelector(`#${firstInvalid}`).focus();
+                  return;
+                }
+                await api("/password-reset", {
+                  method: "POST",
+                  body: JSON.stringify({
+                    email, phone, newPassword, newPasswordConfirmation: newConfirm,
+                  }),
+                });
+                showToast("비밀번호가 변경됐어요. 새 비밀번호로 로그인해 주세요.");
+                openAuth("login");
+              }
+            } catch (error) {
+              authError.textContent = error.message;
+              authError.hidden = false;
+            } finally {
+              authSubmit.disabled = false;
+            }
+            return;
+          }
           if (!validateAuthFields()) return;
           authSubmit.disabled = true;
           try {
@@ -1003,10 +1100,8 @@
             error.hidden = true;
           });
           findPasswordPopup.querySelectorAll(".is-invalid").forEach((input) => input.classList.remove("is-invalid"));
-          if (member) {
-            document.querySelector("#guide-find-email").value = member.email;
-            document.querySelector("#guide-find-phone").value = member.phone;
-          }
+          document.querySelector("#guide-find-email").value = "";
+          document.querySelector("#guide-find-phone").value = "";
           mypage.hidden = true;
           findPasswordPopup.hidden = false;
           document.querySelector("#guide-find-email").focus();
