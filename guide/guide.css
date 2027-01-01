@@ -1029,3 +1029,20 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.guide-field-error {
+  margin: -8px 0 16px;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.guide-auth-input.is-invalid {
+  border-color: #dc2626;
+}
+
+.guide-auth-input.is-invalid:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px #fee2e2;
+}

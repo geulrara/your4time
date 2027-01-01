@@ -163,7 +163,7 @@
     </div>
 
     <div class="guide-gate" id="guide-auth" hidden>
-      <form class="guide-gate-panel" id="guide-auth-form" role="dialog" aria-modal="true" aria-labelledby="guide-auth-title">
+      <form class="guide-gate-panel" id="guide-auth-form" novalidate role="dialog" aria-modal="true" aria-labelledby="guide-auth-title">
         <div class="guide-admin-head">
           <div>
             <h2 id="guide-auth-title">회원가입</h2>
@@ -175,24 +175,31 @@
           <div id="guide-auth-signup-fields">
             <label class="guide-gate-label" for="guide-auth-name">이름</label>
             <input class="guide-auth-input" id="guide-auth-name" type="text" placeholder="이름" autocomplete="name" maxlength="40" />
+          <p class="guide-field-error" id="guide-auth-name-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-phone">연락처</label>
             <input class="guide-auth-input" id="guide-auth-phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20" />
+          <p class="guide-field-error" id="guide-auth-phone-error" role="alert" hidden></p>
           </div>
           <label class="guide-gate-label" for="guide-auth-email">이메일</label>
           <input class="guide-auth-input" id="guide-auth-email" type="email" placeholder="name@email.com" autocomplete="email" maxlength="120" />
+          <p class="guide-field-error" id="guide-auth-email-error" role="alert" hidden></p>
           <label class="guide-gate-label" for="guide-auth-member-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-member-password" type="password" placeholder="영문·숫자 조합 8~32자" autocomplete="current-password" maxlength="32" />
+          <p class="guide-field-error" id="guide-auth-member-password-error" role="alert" hidden></p>
           <div id="guide-auth-password-confirm-field">
             <label class="guide-gate-label" for="guide-auth-password-confirm">비밀번호 확인</label>
             <input class="guide-auth-input" id="guide-auth-password-confirm" type="password" placeholder="비밀번호를 한 번 더 입력해 주세요" autocomplete="new-password" maxlength="32" />
+          <p class="guide-field-error" id="guide-auth-password-confirm-error" role="alert" hidden></p>
           </div>
           <p class="guide-auth-privacy">이름·연락처·이메일은 회원 확인과 코드 권한 관리에만 사용해요.</p>
         </div>
         <div id="guide-auth-admin-fields" hidden>
           <label class="guide-gate-label" for="guide-auth-login-id">관리자 아이디</label>
           <input class="guide-auth-input" id="guide-auth-login-id" type="text" placeholder="아이디" autocomplete="username" maxlength="40" />
+          <p class="guide-field-error" id="guide-auth-login-id-error" role="alert" hidden></p>
           <label class="guide-gate-label" for="guide-auth-password">비밀번호</label>
           <input class="guide-auth-input" id="guide-auth-password" type="password" placeholder="비밀번호" autocomplete="current-password" maxlength="80" />
+          <p class="guide-field-error" id="guide-auth-password-error" role="alert" hidden></p>
         </div>
         <p class="guide-gate-error" id="guide-auth-error" role="alert" hidden></p>
         <div class="guide-gate-actions">
@@ -498,6 +505,90 @@
         const adminFields = document.querySelector("#guide-auth-admin-fields");
         let authMode = "signup";
 
+
+        const fieldError = (id, message) => {
+          const input = document.querySelector(`#${id}`);
+          const error = document.querySelector(`#${id}-error`);
+          if (message) {
+            error.textContent = message;
+            error.hidden = false;
+            input.classList.add("is-invalid");
+            input.setAttribute("aria-invalid", "true");
+          } else {
+            error.textContent = "";
+            error.hidden = true;
+            input.classList.remove("is-invalid");
+            input.removeAttribute("aria-invalid");
+          }
+          return !message;
+        };
+        const clearFieldErrors = () => {
+          authPopup.querySelectorAll(".guide-field-error").forEach((error) => {
+            error.textContent = "";
+            error.hidden = true;
+          });
+          authPopup.querySelectorAll(".guide-auth-input.is-invalid").forEach((input) => {
+            input.classList.remove("is-invalid");
+            input.removeAttribute("aria-invalid");
+          });
+        };
+        const validateAuthFields = () => {
+          const value = (id) => document.querySelector(`#${id}`).value;
+          const checks = [];
+          if (authMode === "signup") {
+            const name = value("guide-auth-name").trim();
+            checks.push(["guide-auth-name", !name ? "이름을 입력해 주세요." : name.length > 40 ? "이름은 40자 이내로 입력해 주세요." : ""]);
+            const phone = value("guide-auth-phone").replace(/\D/g, "");
+            checks.push(["guide-auth-phone", !phone ? "연락처를 입력해 주세요." : !/^01[016789]\d{8}$/.test(phone) ? "올바른 휴대폰 번호 11자리를 입력해 주세요." : ""]);
+          }
+          if (authMode === "admin") {
+            checks.push(["guide-auth-login-id", value("guide-auth-login-id").trim() ? "" : "관리자 아이디를 입력해 주세요."]);
+            checks.push(["guide-auth-password", value("guide-auth-password") ? "" : "비밀번호를 입력해 주세요."]);
+          } else {
+            const email = value("guide-auth-email").trim();
+            checks.push(["guide-auth-email", !email ? "이메일을 입력해 주세요." : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "올바른 이메일 형식이 아니에요. (예: name@email.com)" : ""]);
+            const password = value("guide-auth-member-password");
+            checks.push(["guide-auth-member-password",
+              !password ? "비밀번호를 입력해 주세요."
+              : authMode === "signup" && !/^(?=.*[A-Za-z])(?=.*\d)\S{8,32}$/.test(password)
+                ? "비밀번호는 영문과 숫자를 조합해 8~32자로 입력해 주세요."
+                : ""]);
+            if (authMode === "signup") {
+              const confirm = value("guide-auth-password-confirm");
+              checks.push(["guide-auth-password-confirm",
+                !confirm ? "비밀번호를 한 번 더 입력해 주세요."
+                : confirm !== password ? "입력하신 비밀번호와 일치하지 않아요."
+                : ""]);
+            }
+          }
+          let firstInvalid = null;
+          checks.forEach(([id, message]) => {
+            if (!fieldError(id, message) && !firstInvalid) firstInvalid = id;
+          });
+          if (firstInvalid) document.querySelector(`#${firstInvalid}`).focus();
+          return !firstInvalid;
+        };
+        const showServerFieldError = (message) => {
+          const target =
+            /이름/.test(message) ? "guide-auth-name"
+            : /연락처|휴대폰/.test(message) ? "guide-auth-phone"
+            : /이메일/.test(message) ? "guide-auth-email"
+            : /비밀번호/.test(message)
+              ? (authMode === "admin" ? "guide-auth-password" : "guide-auth-member-password")
+              : null;
+          if (target && authMode !== "admin") {
+            fieldError(target, message);
+            document.querySelector(`#${target}`).focus();
+            return true;
+          }
+          return false;
+        };
+        authPopup.querySelectorAll(".guide-auth-input").forEach((input) => {
+          input.addEventListener("input", () => fieldError(input.id, ""));
+          input.addEventListener("blur", () => {
+            if (input.value && input.classList.contains("is-invalid")) validateAuthFields();
+          });
+        });
         const openAuth = (mode) => {
           authMode = mode;
           const config = {
@@ -515,6 +606,7 @@
           document.querySelector("#guide-auth-member-password").autocomplete = mode === "signup" ? "new-password" : "current-password";
           authError.hidden = true;
           authError.textContent = "";
+          clearFieldErrors();
           authPopup.hidden = false;
           const first = authPopup.querySelector(
             mode === "admin" ? "#guide-auth-login-id" : mode === "signup" ? "#guide-auth-name" : "#guide-auth-email",
@@ -526,6 +618,7 @@
         authForm.addEventListener("submit", async (event) => {
           event.preventDefault();
           authError.hidden = true;
+          if (!validateAuthFields()) return;
           authSubmit.disabled = true;
           try {
             if (authMode === "admin") {
@@ -562,8 +655,10 @@
               showToast(authMode === "signup" ? "회원가입이 완료됐어요. 코드 요청으로 정회원 신청을 해 주세요." : "로그인했어요.");
             }
           } catch (error) {
-            authError.textContent = error.message;
-            authError.hidden = false;
+            if (!showServerFieldError(error.message)) {
+              authError.textContent = error.message;
+              authError.hidden = false;
+            }
           } finally {
             authSubmit.disabled = false;
           }
