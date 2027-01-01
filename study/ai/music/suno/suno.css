@@ -139,7 +139,7 @@
   margin: 0;
 }
 .music-guide .workflow-grid > .card code:not(.code-prompt code) { padding: 2px 6px; border-radius: 5px; background: var(--ind-s); color: var(--ind); font-size: 0.91em; font-weight: 650; }
-.music-guide .slide:not(#prompt-examples, .suno-prompt-writing) .workflow-grid > .card .tag { margin-bottom: 2px; }
+.music-guide .slide:not(#prompt-examples, .suno-prompt-writing, #gemini-tips) .workflow-grid > .card .tag { margin-bottom: 2px; }
 .music-guide .badge-pro { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; margin: 0; padding: 3px 8px; border: 0; border-radius: 6px; background: var(--ind-s); color: var(--ind); font-family: inherit; font-size: 12px; font-weight: 750; line-height: 1.4; vertical-align: middle; }
 .music-guide .heading-pro-title { display: inline-flex; align-items: center; gap: 8px; }
 .music-guide .heading-new-title { display: inline-flex; align-items: center; gap: 8px; }

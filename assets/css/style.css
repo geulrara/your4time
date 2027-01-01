@@ -93,8 +93,8 @@ h1 + .lede { font-size: clamp(18px, 1.9vw, 26px); margin: 26px 0 34px; }
 .card-heading > .tag { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
 .card-heading h3 .tag { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; vertical-align: middle; }
 /* 카드 헤딩 내 h3 안의 태그: 세로 버전 (다른 버전 - tag를 block으로 처리하여 세로 정렬) */
-.card-heading.signup-card-heading h3, .slide:not(#prompt-examples, .suno-prompt-writing) .workflow-grid .card-heading h3, .tempo-card-heading h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-.card-heading.signup-card-heading h3 .tag, .slide:not(#prompt-examples, .suno-prompt-writing) .workflow-grid .card-heading h3 .tag, .tempo-card-heading h3 .tag { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.card-heading.signup-card-heading h3, .slide:not(#prompt-examples, .suno-prompt-writing, #gemini-tips) .workflow-grid .card-heading h3, .tempo-card-heading h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.card-heading.signup-card-heading h3 .tag, .slide:not(#prompt-examples, .suno-prompt-writing, #gemini-tips) .workflow-grid .card-heading h3 .tag, .tempo-card-heading h3 .tag { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
 :is(.g, .two, .sched, .road, .ba, .phones) > .card:nth-child(6n + 1) > .card-heading > .tag:not(.n, .g, .d, .t, .r) { background: var(--ind-s); color: var(--ind); }
 :is(.g, .two, .sched, .road, .ba, .phones) > .card:nth-child(6n + 2) > .card-heading > .tag:not(.n, .g, .d, .t, .r) { background: var(--teal-s); color: var(--teal); }
 :is(.g, .two, .sched, .road, .ba, .phones) > .card:nth-child(6n + 3) > .card-heading > .tag:not(.n, .g, .d, .t, .r) { background: var(--green-s); color: var(--green); }
