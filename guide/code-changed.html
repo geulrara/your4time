@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>접속코드 변경 안내 | 소중한네시간</title>
+    <meta name="description" content="접속코드가 변경 되었습니다. 관리자에게 확인해주세요." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#1d7fc4" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+    <link rel="icon" type="image/png" href="../assets/img/logo_symbol.png" />
+    <link rel="apple-touch-icon" href="../assets/img/logo_symbol.png" />
+    <style>
+      .code-changed-wrap {
+        width: min(880px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 40px 0 80px;
+      }
+      .code-changed-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 72px;
+      }
+      .code-changed-brand {
+        display: inline-flex;
+        height: 28px;
+      }
+      .code-changed-brand img {
+        width: auto;
+        height: 100%;
+        object-fit: contain;
+      }
+      .code-changed-home {
+        color: var(--soft);
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .code-changed-home:hover {
+        color: var(--ind);
+      }
+      .code-changed-card {
+        padding: 56px 48px;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: #fff;
+        box-shadow: var(--sh);
+        text-align: center;
+      }
+      .code-changed-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 28px;
+        border-radius: 999px;
+        background: #fef3c7;
+        color: #d97706;
+        font-size: 36px;
+        font-weight: 800;
+        line-height: 1;
+      }
+      .code-changed-eyebrow {
+        display: inline-flex;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--ind-s);
+        color: var(--ind);
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .code-changed-card h1 {
+        margin: 24px 0 0;
+        font-size: clamp(34px, 6vw, 52px);
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        word-break: keep-all;
+      }
+      .code-changed-page {
+        margin: 24px 0 0;
+        color: var(--ind);
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+      .code-changed-message {
+        margin: 16px 0 0;
+        color: var(--soft);
+        font-size: 18px;
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+      .code-changed-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 40px;
+      }
+      .code-changed-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 14px 24px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: #fff;
+        color: var(--soft);
+        font-size: 15px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .code-changed-button-primary {
+        border-color: var(--ind);
+        background: var(--ind);
+        color: #fff;
+      }
+      .code-changed-button:hover {
+        border-color: var(--ind);
+        color: var(--ind);
+      }
+      .code-changed-button-primary:hover {
+        background: #4338ca;
+        color: #fff;
+      }
+      @media (max-width: 640px) {
+        .code-changed-wrap {
+          width: calc(100% - 32px);
+          padding-top: 32px;
+        }
+        .code-changed-top {
+          margin-bottom: 48px;
+        }
+        .code-changed-card {
+          padding: 40px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar" aria-hidden="true"></div>
+    <div class="code-changed-wrap">
+      <header class="code-changed-top">
+        <a class="code-changed-brand" href="../" aria-label="소중한네시간 홈으로 이동">
+          <img src="../assets/img/logo.svg" alt="소중한네시간" />
+        </a>
+        <a class="code-changed-home" href="../">홈으로 가기 <span aria-hidden="true">→</span></a>
+      </header>
+
+      <main class="code-changed-card">
+        <div class="code-changed-icon" aria-hidden="true">!</div>
+        <div><span class="code-changed-eyebrow">접속 코드 안내</span></div>
+        <h1>접속코드가 변경 되었습니다.</h1>
+        <p class="code-changed-page" id="code-changed-page" hidden></p>
+        <p class="code-changed-message">관리자에게 확인해주세요.</p>
+        <div class="code-changed-actions">
+          <a class="code-changed-button code-changed-button-primary" href="./">가이드로 돌아가기</a>
+          <a class="code-changed-button" href="../">홈으로 가기</a>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      (() => {
+        const title = new URLSearchParams(window.location.search).get("title");
+        if (!title) return;
+        const page = document.querySelector("#code-changed-page");
+        page.textContent = title;
+        page.hidden = false;
+      })();
+    </script>
+  </body>
+</html>
