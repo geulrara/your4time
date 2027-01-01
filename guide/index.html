@@ -193,7 +193,7 @@
             <input class="guide-auth-input" id="guide-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
             <p class="guide-field-error" id="guide-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-find-phone">전화번호</label>
-            <input class="guide-auth-input" id="guide-find-phone" type="tel" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="20" />
+            <input class="guide-auth-input" id="guide-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
             <p class="guide-field-error" id="guide-find-phone-error" role="alert" hidden></p>
           </div>
           <div id="guide-find-password-step2" hidden>
@@ -224,7 +224,7 @@
               <input class="guide-auth-input" id="guide-mypage-name" type="text" autocomplete="name" maxlength="40" />
               <p class="guide-field-error" id="guide-mypage-name-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-phone">연락처</label>
-              <input class="guide-auth-input" id="guide-mypage-phone" type="tel" autocomplete="tel" maxlength="20" />
+              <input class="guide-auth-input" id="guide-mypage-phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" />
               <p class="guide-field-error" id="guide-mypage-phone-error" role="alert" hidden></p>
               <label class="guide-gate-label" for="guide-mypage-email">이메일</label>
               <input class="guide-auth-input" id="guide-mypage-email" type="email" autocomplete="email" maxlength="120" />
@@ -260,7 +260,7 @@
             <input class="guide-auth-input" id="guide-auth-name" type="text" placeholder="이름" autocomplete="name" maxlength="40" />
           <p class="guide-field-error" id="guide-auth-name-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-phone">연락처</label>
-            <input class="guide-auth-input" id="guide-auth-phone" type="tel" placeholder="010-0000-0000" autocomplete="tel" maxlength="20" />
+            <input class="guide-auth-input" id="guide-auth-phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" autocomplete="tel" maxlength="13" />
           <p class="guide-field-error" id="guide-auth-phone-error" role="alert" hidden></p>
           </div>
           <label class="guide-gate-label" for="guide-auth-email">이메일</label>
@@ -291,7 +291,7 @@
             <input class="guide-auth-input" id="guide-auth-find-email" type="email" placeholder="가입할 때 작성한 이메일 주소" autocomplete="off" maxlength="120" />
             <p class="guide-field-error" id="guide-auth-find-email-error" role="alert" hidden></p>
             <label class="guide-gate-label" for="guide-auth-find-phone">전화번호</label>
-            <input class="guide-auth-input" id="guide-auth-find-phone" type="tel" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="20" />
+            <input class="guide-auth-input" id="guide-auth-find-phone" type="tel" inputmode="numeric" placeholder="가입할 때 작성한 전화번호" autocomplete="off" maxlength="13" />
             <p class="guide-field-error" id="guide-auth-find-phone-error" role="alert" hidden></p>
           </div>
           <div id="guide-auth-find-step2" hidden>
@@ -399,6 +399,20 @@
           regular: "정회원",
           expelled: "강제추방",
         };
+
+
+        // 전화번호 입력: 숫자만 받아 대시를 자동으로 넣습니다.
+        const formatPhone = (value) => {
+          const digits = String(value).replace(/\D/g, "").slice(0, 11);
+          if (digits.length <= 3) return digits;
+          if (digits.length <= 7) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+          return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+        };
+        document.querySelectorAll('input[type="tel"]').forEach((input) => {
+          input.addEventListener("input", () => {
+            input.value = formatPhone(input.value);
+          });
+        });
 
         const cards = [...document.querySelectorAll(".guide-card")];
         const filters = [...document.querySelectorAll(".guide-filter")];
@@ -954,7 +968,7 @@
           }
           document.querySelector("#guide-mypage-gate-password").value = "";
           document.querySelector("#guide-mypage-name").value = member.name;
-          document.querySelector("#guide-mypage-phone").value = member.phone;
+          document.querySelector("#guide-mypage-phone").value = formatPhone(member.phone);
           document.querySelector("#guide-mypage-email").value = member.email;
           ["guide-mypage-password", "guide-mypage-new-password", "guide-mypage-new-password-confirm"]
             .forEach((id) => { document.querySelector(`#${id}`).value = ""; });
